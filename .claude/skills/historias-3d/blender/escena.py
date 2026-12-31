@@ -1,4 +1,5 @@
 """Luz, cielo, cámara y render."""
+import os
 from nucleo import *
 JUEGO_EXPO = -.25  # las ciudades de juego usan colores puros, sin el lavado de cine
 HORAS = {  # elevación del sol, azimut, fuerza cielo, sol, color sol, exposición, bruma
@@ -49,7 +50,7 @@ def camara(pos, a, lente=35, foco_en=None, f=2.8, rollo=0):
 def ajustes(w=1280, h=720, muestras=48, rebotes=4, expo=.2, look='AgX - High Contrast'):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; r = s.render; r.resolution_x = w; r.resolution_y = h; r.resolution_percentage = 100; c = s.cycles; c.samples = muestras; c.use_adaptive_sampling = True; c.adaptive_threshold = .03
     c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = rebotes; c.diffuse_bounces = min(3, rebotes); c.glossy_bounces = 2; c.transmission_bounces = 3; c.transparent_max_bounces = 6; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
-    r.use_persistent_data = True; r.threads_mode = 'AUTO'; juego = bool(s.get('juego')); s.view_settings.view_transform = 'Khronos PBR Neutral' if juego else 'AgX'; s.view_settings.look = 'None' if juego else look; s.view_settings.exposure = expo + JUEGO_EXPO if juego else expo; r.image_settings.file_format = 'PNG'
+    r.use_persistent_data = True; h = int(os.environ.get('HILOS', 0)); r.threads_mode = 'FIXED' if h else 'AUTO'; r.threads = h or r.threads; juego = bool(s.get('juego')); s.view_settings.view_transform = 'Khronos PBR Neutral' if juego else 'AgX'; s.view_settings.look = 'None' if juego else look; s.view_settings.exposure = expo + JUEGO_EXPO if juego else expo; r.image_settings.file_format = 'PNG'
 
 
 def render(ruta):

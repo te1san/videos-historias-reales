@@ -1,0 +1,1423 @@
+{
+ "titulo": "Mi ABOGADO es un AJOLOTE y puede REGRESAR el TIEMPO",
+ "formato": "9:16",
+ "calidad": "rapida",
+ "escenas": [
+  {
+   "lugar": "pueblo",
+   "hora": "atardecer",
+   "musica": "tension",
+   "tomas": [
+    {
+     "voz": "taco",
+     "texto": "¡Objeción!",
+     "camara": "bajo",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "enojo",
+       "accion": "senalar"
+      }
+     ],
+     "fx": "golpe",
+     "temblor": 1.4,
+     "zoom": [
+      1.05,
+      1.25
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "Mi abogado es un ajolote,",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.7,
+       "y": 0,
+       "giro": 12,
+       "expr": "panico",
+       "accion": "hablar"
+      },
+      {
+       "quien": "taco",
+       "x": 0.75,
+       "y": -0.1,
+       "giro": -8,
+       "expr": "serio",
+       "accion": "quieto"
+      }
+     ],
+     "zoom": [
+      1,
+      1.08
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "y acaba de regresar el tiempo.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "susto",
+       "accion": "asustado"
+      }
+     ],
+     "fx": "brillo",
+     "zoom": [
+      1,
+      1.14
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "Cuando grita, todo vuelve diez segundos atrás.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "orgullo",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "taco",
+     "fx": "pop",
+     "zoom": [
+      1.12,
+      1
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "Pero solo puede hacerlo tres veces al día.",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.7,
+       "y": 0,
+       "giro": 12,
+       "expr": "serio",
+       "accion": "hablar"
+      },
+      {
+       "quien": "taco",
+       "x": 0.75,
+       "y": -0.1,
+       "giro": -8,
+       "expr": "serio",
+       "accion": "quieto"
+      }
+     ],
+     "cartel": "SOLO 3 AL DÍA",
+     "fx": "golpe",
+     "zoom": [
+      1.08,
+      1
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "Y hoy… las necesito todas.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "decidido",
+       "accion": "quieto"
+      }
+     ],
+     "zoom": [
+      1,
+      1.18
+     ]
+    }
+   ]
+  },
+  {
+   "lugar": "metropoli",
+   "hora": "dia",
+   "musica": "alegre",
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "Para entender cómo llegué aquí: ayer le regalé media torta.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.8,
+       "y": 0,
+       "giro": 12,
+       "expr": "feliz",
+       "accion": "hablar"
+      },
+      {
+       "quien": "taco",
+       "x": 0.8,
+       "y": 0,
+       "giro": -14,
+       "expr": "neutral",
+       "accion": "quieto"
+      }
+     ],
+     "objetos": [
+      {
+       "tipo": "torta",
+       "x": 0.35,
+       "y": -0.95,
+       "z": 0,
+       "esc": 2.6,
+       "giro": -20
+      }
+     ],
+     "fx": "pop"
+    },
+    {
+     "voz": "taco",
+     "texto": "Acepto su caso. Cobro en tortas.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0.8,
+       "y": 0,
+       "giro": -6,
+       "expr": "serio",
+       "accion": "hablar"
+      }
+     ],
+     "enfoca": "taco"
+    },
+    {
+     "voz": "santi",
+     "texto": "Pero… yo no tengo ningún caso.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.8,
+       "y": 0,
+       "giro": 8,
+       "expr": "duda",
+       "accion": "pensar"
+      }
+     ]
+    },
+    {
+     "voz": "taco",
+     "texto": "Ya lo tendrá.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0.8,
+       "y": 0,
+       "giro": -6,
+       "expr": "orgullo",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "taco",
+     "fx": "brillo",
+     "zoom": [
+      1.06,
+      1.22
+     ],
+     "pausa": 0.25
+    }
+   ]
+  },
+  {
+   "lugar": "pueblo",
+   "hora": "atardecer",
+   "musica": "alegre",
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "Mi caso: invitar a Vale al festival…",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0,
+       "y": 0,
+       "giro": -4,
+       "expr": "feliz",
+       "accion": "saludar"
+      }
+     ],
+     "enfoca": "vale",
+     "fx": "brillo"
+    },
+    {
+     "voz": "santi",
+     "texto": "antes de que Bruno la invite, a las seis.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": -0.5,
+       "y": 0,
+       "giro": 8,
+       "expr": "orgullo",
+       "accion": "cadera"
+      }
+     ],
+     "enfoca": "bruno",
+     "objetos": [
+      {
+       "tipo": "auto",
+       "modelo": "deportivo",
+       "color": "#ff1f2e",
+       "raya": "#ffffff",
+       "x": 1.0,
+       "y": 2.6,
+       "giro": -125
+      }
+     ],
+     "fx": "golpe"
+    },
+    {
+     "voz": "santi",
+     "texto": "Intento uno. Vale… ¿quieres ir conmigo al… refrigerador?",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 12,
+       "expr": [
+        [
+         0,
+         "decidido"
+        ],
+        [
+         1.6,
+         "pena"
+        ]
+       ],
+       "accion": "hablar"
+      },
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -12,
+       "expr": [
+        [
+         0,
+         "feliz"
+        ],
+        [
+         2.6,
+         "duda"
+        ]
+       ],
+       "accion": "quieto"
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 3,
+      "a": 3
+     }
+    },
+    {
+     "voz": "vale",
+     "texto": "¿Al refrigerador?",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -6,
+       "expr": "duda",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "vale",
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 3,
+      "a": 3
+     },
+     "pausa": 0.3
+    },
+    {
+     "voz": "chelo",
+     "texto": "Ay, mijo… ni para eso.",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "chelo",
+       "x": 0,
+       "y": 0,
+       "giro": 6,
+       "expr": "pena",
+       "accion": "cadera"
+      }
+     ],
+     "enfoca": "chelo",
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 3,
+      "a": 3
+     },
+     "fx": "pop",
+     "pausa": 0.2
+    },
+    {
+     "voz": "taco",
+     "texto": "¡Objeción!",
+     "camara": "bajo",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "enojo",
+       "accion": "senalar"
+      }
+     ],
+     "enfoca": "taco",
+     "fx": "golpe",
+     "temblor": 1.2,
+     "zoom": [
+      1,
+      1.16
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 3,
+      "a": 3
+     }
+    },
+    {
+     "rebobina": 3,
+     "dur": 0.95,
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 3,
+      "a": 2
+     }
+    },
+    {
+     "voz": "santi",
+     "texto": "Intento dos: un regalo elegante.",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 12,
+       "expr": "orgullo",
+       "accion": "cadera"
+      },
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -12,
+       "expr": "feliz",
+       "accion": "quieto"
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 2,
+      "a": 2
+     }
+    },
+    {
+     "voz": "vale",
+     "texto": "¿Me regalas… una gallina?",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -1.0,
+       "y": 0,
+       "giro": 12,
+       "expr": "pena",
+       "accion": "quieto"
+      },
+      {
+       "quien": "vale",
+       "x": 1.0,
+       "y": 0,
+       "giro": -12,
+       "expr": "duda",
+       "accion": "quieto"
+      }
+     ],
+     "objetos": [
+      {
+       "tipo": "gallina",
+       "x": 0,
+       "y": -0.7,
+       "giro": 0,
+       "esc": 2.4
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 2,
+      "a": 2
+     },
+     "fx": "gallina"
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Me odia! ¡Me odia! ¡Quítenmela!",
+     "camara": {
+      "pos": [
+       0,
+       -6.6,
+       1.7
+      ],
+      "mira": [
+       0,
+       0,
+       1.25
+      ],
+      "lente": 40
+     },
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.9,
+       "y": 0,
+       "giro": 12,
+       "expr": "panico",
+       "accion": "correr",
+       "hacia": [
+        2.6,
+        0
+       ],
+       "en": 2.4
+      },
+      {
+       "quien": "vale",
+       "x": 0.3,
+       "y": 2.4,
+       "giro": 0,
+       "expr": "risa",
+       "accion": "reir"
+      }
+     ],
+     "objetos": [
+      {
+       "tipo": "gallina",
+       "x": -2.6,
+       "y": 0,
+       "giro": 90,
+       "esc": 2.4,
+       "hacia": [
+        2.8,
+        0
+       ],
+       "en": 2.4,
+       "brinca": 0.35
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 2,
+      "a": 2
+     },
+     "fx": [
+      "whoosh",
+      "gallina"
+     ]
+    },
+    {
+     "voz": "taco",
+     "texto": "¡Objeción!",
+     "camara": "bajo",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "enojo",
+       "accion": "senalar"
+      }
+     ],
+     "enfoca": "taco",
+     "fx": "golpe",
+     "temblor": 1.2,
+     "zoom": [
+      1,
+      1.16
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 2,
+      "a": 2
+     }
+    },
+    {
+     "rebobina": 3,
+     "dur": 0.95,
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 2,
+      "a": 1
+     }
+    },
+    {
+     "voz": "santi",
+     "texto": "Qué raro… esta vez, Vale ya traía palomitas para la gallina.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -1.0,
+       "y": 0,
+       "giro": 12,
+       "expr": "duda",
+       "accion": "pensar"
+      },
+      {
+       "quien": "vale",
+       "x": 1.0,
+       "y": 0,
+       "giro": -12,
+       "expr": "feliz",
+       "accion": "quieto"
+      }
+     ],
+     "objetos": [
+      {
+       "tipo": "gallina",
+       "x": -0.25,
+       "y": -0.6,
+       "giro": 45,
+       "esc": 2.3
+      },
+      {
+       "tipo": "palomitas",
+       "x": 0.4,
+       "y": -0.9,
+       "esc": 2.4
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     },
+     "fx": "brillo"
+    }
+   ]
+  },
+  {
+   "lugar": "pueblo",
+   "hora": "atardecer",
+   "musica": "tension",
+   "tono": "alegre",
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "Cinco cincuenta y nueve. Y llega Bruno.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": -0.5,
+       "y": 0,
+       "giro": 8,
+       "expr": "orgullo",
+       "accion": "saludar"
+      }
+     ],
+     "enfoca": "bruno",
+     "objetos": [
+      {
+       "tipo": "auto",
+       "modelo": "deportivo",
+       "color": "#ff1f2e",
+       "raya": "#ffffff",
+       "x": 1.0,
+       "y": 2.6,
+       "giro": -125
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     },
+     "cartel": "5:59",
+     "fx": "golpe"
+    },
+    {
+     "voz": "bruno",
+     "texto": "Quítate, Santi. Vale va conmigo.",
+     "camara": "bajo",
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "malvado",
+       "accion": "cadera"
+      }
+     ],
+     "enfoca": "bruno",
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     }
+    },
+    {
+     "voz": "santi",
+     "texto": "Pero la gallina… tenía otros planes.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": -0.5,
+       "y": 0,
+       "giro": 20,
+       "expr": [
+        [
+         0,
+         "orgullo"
+        ],
+        [
+         1.2,
+         "panico"
+        ]
+       ],
+       "accion": [
+        [
+         0,
+         "cadera"
+        ],
+        [
+         1.2,
+         "asustado"
+        ]
+       ]
+      }
+     ],
+     "enfoca": "bruno",
+     "objetos": [
+      {
+       "tipo": "gallina",
+       "x": 1.0,
+       "y": -0.9,
+       "giro": -60,
+       "esc": 2.4,
+       "hacia": [
+        -0.8,
+        0
+       ],
+       "en": 0.9,
+       "brinca": 0.35
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     },
+     "fx": "gallina"
+    },
+    {
+     "voz": "bruno",
+     "texto": "¡Mi peinado!",
+     "camara": {
+      "pos": [
+       0,
+       14.6,
+       2.6
+      ],
+      "mira": [
+       0,
+       24,
+       1.35
+      ],
+      "lente": 34
+     },
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": 0,
+       "y": 23.9,
+       "giro": 0,
+       "expr": "llora",
+       "accion": "asustado",
+       "z": 0.05
+      }
+     ],
+     "enfoca": "bruno",
+     "fx": "splash",
+     "temblor": 1.3,
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     },
+     "zoom": [
+      1.1,
+      1
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "Todos se rieron. Yo había ganado.",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -1.05,
+       "y": -0.2,
+       "giro": 12,
+       "expr": "risa",
+       "accion": "reir"
+      },
+      {
+       "quien": "chelo",
+       "x": 0.1,
+       "y": 0.3,
+       "giro": 0,
+       "expr": "risa",
+       "accion": "reir"
+      },
+      {
+       "quien": "cuadros",
+       "x": 1.2,
+       "y": 0.1,
+       "giro": -8,
+       "expr": "risa",
+       "accion": "reir"
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     },
+     "fx": "risas"
+    }
+   ]
+  },
+  {
+   "lugar": "pueblo",
+   "hora": "atardecer",
+   "musica": "triste",
+   "tono": "alegre",
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "Pero le vi la cara.",
+     "camara": {
+      "pos": [
+       0,
+       14.6,
+       2.6
+      ],
+      "mira": [
+       0,
+       24,
+       1.35
+      ],
+      "lente": 34
+     },
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": 0,
+       "y": 23.9,
+       "giro": 0,
+       "expr": "triste",
+       "accion": "triste",
+       "z": 0.05
+      }
+     ],
+     "enfoca": "bruno",
+     "zoom": [
+      1.35,
+      1.6
+     ],
+     "pausa": 0.35
+    },
+    {
+     "voz": "santi",
+     "texto": "Taco… regrésalo.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "serio",
+       "accion": "quieto"
+      }
+     ],
+     "zoom": [
+      1,
+      1.08
+     ]
+    },
+    {
+     "voz": "taco",
+     "texto": "Es la última.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "serio",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "taco",
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     }
+    },
+    {
+     "voz": "santi",
+     "texto": "Ya lo sé.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "triste",
+       "accion": "quieto"
+      }
+     ],
+     "zoom": [
+      1.08,
+      1.16
+     ],
+     "pausa": 0.3
+    },
+    {
+     "voz": "taco",
+     "texto": "Objeción.",
+     "camara": "bajo",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "feliz",
+       "accion": "senalar"
+      }
+     ],
+     "enfoca": "taco",
+     "fx": "brillo",
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 1
+     }
+    },
+    {
+     "rebobina": 4,
+     "dur": 1.1,
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 1,
+      "a": 0
+     }
+    }
+   ]
+  },
+  {
+   "lugar": "pueblo",
+   "hora": "atardecer",
+   "musica": "misterio",
+   "tono": "alegre",
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "Esta vez, detuve a la gallina.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.55,
+       "y": 0,
+       "giro": 14,
+       "expr": "decidido",
+       "accion": "cadera"
+      }
+     ],
+     "enfoca": "santi",
+     "objetos": [
+      {
+       "tipo": "gallina",
+       "x": 0.2,
+       "y": -1.0,
+       "giro": -35,
+       "esc": 2.4
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 0,
+      "a": 0
+     },
+     "fx": "gallina"
+    },
+    {
+     "voz": "santi",
+     "texto": "Bruno pasó de largo. Ni cuenta se dio.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "bruno",
+       "x": -0.5,
+       "y": 0,
+       "giro": 8,
+       "expr": "orgullo",
+       "accion": "saludar"
+      }
+     ],
+     "enfoca": "bruno",
+     "objetos": [
+      {
+       "tipo": "auto",
+       "modelo": "deportivo",
+       "color": "#ff1f2e",
+       "raya": "#ffffff",
+       "x": 1.0,
+       "y": 2.6,
+       "giro": -125
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 0,
+      "a": 0
+     }
+    },
+    {
+     "voz": "santi",
+     "texto": "Y yo me quedé… sin objeciones.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": 0,
+       "y": 0,
+       "giro": 0,
+       "expr": "triste",
+       "accion": "quieto"
+      }
+     ],
+     "contador": {
+      "titulo": "OBJECIONES",
+      "de": 0,
+      "a": 0
+     },
+     "pausa": 0.3
+    }
+   ]
+  },
+  {
+   "lugar": "festival",
+   "hora": "noche",
+   "musica": "no",
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "Seis en punto. Sin abogado. Sin trucos.",
+     "camara": "general",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 12,
+       "expr": "decidido",
+       "accion": "quieto"
+      },
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -12,
+       "expr": "neutral",
+       "accion": "quieto"
+      }
+     ],
+     "fx": "brillo",
+     "zoom": [
+      1,
+      1.1
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "Vale… ¿vienes al festival conmigo?",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 12,
+       "expr": "pena",
+       "accion": "hablar"
+      },
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -12,
+       "expr": "neutral",
+       "accion": "quieto"
+      }
+     ],
+     "zoom": [
+      1,
+      1.06
+     ]
+    },
+    {
+     "voz": "vale",
+     "texto": "",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -4,
+       "expr": "neutral",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "vale",
+     "dur": 0.9,
+     "zoom": [
+      1,
+      1.05
+     ]
+    },
+    {
+     "voz": "vale",
+     "texto": "¡Por fin! Ya era la cuarta vez.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -4,
+       "expr": "feliz",
+       "accion": "hablar"
+      }
+     ],
+     "enfoca": "vale",
+     "zoom": [
+      1.05,
+      1.12
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "¿La… cuarta?",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 4,
+       "expr": "panico",
+       "accion": "asustado"
+      }
+     ],
+     "fx": "golpe",
+     "zoom": [
+      1,
+      1.22
+     ],
+     "pausa": 0.2
+    }
+   ]
+  },
+  {
+   "lugar": "festival",
+   "hora": "noche",
+   "musica": "alegre",
+   "tomas": [
+    {
+     "voz": "vale",
+     "texto": "La del refrigerador fue mi favorita.",
+     "camara": "medio",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 12,
+       "expr": "pena",
+       "accion": "quieto"
+      },
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -12,
+       "expr": "risa",
+       "accion": "reir"
+      }
+     ],
+     "fx": "risas"
+    },
+    {
+     "voz": "vale",
+     "texto": "Y lo que hiciste por Bruno… también lo vi.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -4,
+       "expr": "feliz",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "vale",
+     "zoom": [
+      1.12,
+      1.24
+     ],
+     "pausa": 0.25
+    },
+    {
+     "voz": "santi",
+     "texto": "Pero… ¿cómo te acuerdas?",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 4,
+       "expr": "duda",
+       "accion": "hablar"
+      }
+     ]
+    },
+    {
+     "voz": "vale",
+     "texto": "Porque Taco también es mi abogado.",
+     "camara": {
+      "pos": [
+       0,
+       -6.3,
+       1.7
+      ],
+      "mira": [
+       0,
+       1,
+       1.75
+      ],
+      "lente": 33
+     },
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -1.5,
+       "y": -0.3,
+       "giro": 14,
+       "expr": "susto",
+       "accion": "asustado"
+      },
+      {
+       "quien": "vale",
+       "x": 1.5,
+       "y": -0.3,
+       "giro": -14,
+       "expr": "orgullo",
+       "accion": "cadera"
+      },
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 1.0,
+       "giro": 0,
+       "expr": "orgullo",
+       "accion": "quieto",
+       "z": 1.52
+      }
+     ],
+     "objetos": [
+      {
+       "tipo": "tortas",
+       "x": 0,
+       "y": 1.0,
+       "esc": 1.0
+      }
+     ],
+     "fx": "golpe",
+     "zoom": [
+      1.14,
+      1
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "¿¡No eran solo tres al día!?",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 4,
+       "expr": "enojo",
+       "accion": "enojado"
+      }
+     ],
+     "temblor": 0.6
+    },
+    {
+     "voz": "taco",
+     "texto": "Ella paga mejor.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "taco",
+       "x": 0,
+       "y": 1.0,
+       "giro": 0,
+       "expr": "serio",
+       "accion": "quieto",
+       "z": 1.52
+      }
+     ],
+     "enfoca": "taco",
+     "objetos": [
+      {
+       "tipo": "tortas",
+       "x": 0,
+       "y": 1.0,
+       "esc": 1.0
+      }
+     ],
+     "fx": "pop",
+     "pausa": 0.3
+    }
+   ]
+  },
+  {
+   "lugar": "festival",
+   "hora": "noche",
+   "musica": "misterio",
+   "tono": "alegre",
+   "tomas": [
+    {
+     "voz": "vale",
+     "texto": "Hoy llevo cuarenta y siete.",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -4,
+       "expr": "serio",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "vale",
+     "cartel": "47",
+     "zoom": [
+      1,
+      1.08
+     ]
+    },
+    {
+     "voz": "santi",
+     "texto": "¿Cuarenta y siete? ¿Para qué?",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "santi",
+       "x": -0.75,
+       "y": 0,
+       "giro": 4,
+       "expr": "susto",
+       "accion": "quieto"
+      }
+     ],
+     "zoom": [
+      1.05,
+      1.15
+     ]
+    },
+    {
+     "voz": "vale",
+     "texto": "Porque en todas las demás… tú…",
+     "camara": "cerca",
+     "actores": [
+      {
+       "quien": "vale",
+       "x": 0.8,
+       "y": 0,
+       "giro": -4,
+       "expr": "pena",
+       "accion": "quieto"
+      }
+     ],
+     "enfoca": "vale",
+     "zoom": [
+      1.1,
+      1.35
+     ],
+     "pausa": 0.1
+    },
+    {
+     "rebobina": 4,
+     "dur": 0.8,
+     "contador": {
+      "titulo": "VALE",
+      "de": 47,
+      "a": 48
+     }
+    }
+   ]
+  }
+ ]
+}

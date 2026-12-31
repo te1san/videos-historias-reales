@@ -208,6 +208,24 @@ def _(p):
     [p.y(.026, .026, .008, plastico('#e8301f', .2), (math.cos(a) * .033, math.sin(a) * .033, .08)) for a in (0, 2.1, 4.2)]; p.k([(.0605, .087), (.064, .096), (.058, .118), (.04, .134), (.018, .141), (0, .1425)], b); [p.e(.0022, plastico('#fff0cc', .5), (math.cos(a) * d * .05, math.sin(a) * d * .05, .1415 - d ** 3 * .021), (1, 1.7, .7), 8, (0, 0, a)) for a, d in [(r.random() * 6.28, math.sqrt(r.random())) for _ in range(75)]]
 
 
+@cosa('torta', grupo=FO)
+def _(p):
+    """Torta mexicana: bolillo con jamón, queso, jitomate y lechuga. Con ella cobra Taco."""
+    b = masa('#e09a44', '#b0641f', .35); p.e(1, b, (0, 0, .03), (.17, .1, .036)); r = random.Random(2)
+    p.pl([(math.cos(a) * (.178 + .012 * math.sin(a * 9)), math.sin(a) * (.108 + .01 * math.sin(a * 11)), .052 + .008 * math.sin(a * 7)) for a in [i / 80 * math.tau for i in range(80)]], [tuple(range(80))], plastico('#5fc82f', .4), .006)
+    p.b((.31, .19, .012), plastico('#ff9a9a', .35), (0, 0, .064), n=.6); p.b((.3, .2, .008), plastico('#ffc81f', .3), (.01, 0, .074), (0, 0, .12), n=.3); [p.y(.045, .045, .01, plastico('#f0301f', .2), (x, y, .083)) for x, y in ((-.1, -.05), (0, -.065), (.1, -.05), (-.05, .05), (.06, .05))]
+    p.e(1, b, (0, 0, .1), (.172, .102, .066)); p.e(1, masa('#f2c47a', '#d99a4a', .4), (0, -.006, .13), (.1, .018, .04))
+
+
+@cosa('tortas', grupo=FO)
+def _(p, n=7, tam=2.6):
+    """Montaña de tortas de 1.5 m, para que Taco se pare encima."""
+    base = p.sub('torta', (0, 0, 0), 0, tam); r = random.Random(5); h = .215
+    for c in range(n):
+        R1 = 1.25 * (1 - c / (n + 1.2)); z = c * h
+        for a, q in [(i / max(1, int(R1 * 9)) * math.tau + c * .4, R1) for i in range(max(1, int(R1 * 9)))] + ([(i * 1.9, R1 * .5) for i in range(int(R1 * 4))]): mundos.copiar(base, (math.cos(a) * q, math.sin(a) * q * .8, z), a + r.uniform(-.5, .5) + 1.57, tam)
+
+
 @cosa('pizza', grupo=FO)
 def _(p, rebanada=True):
     N_ = 7 if rebanada else 8; q = material('queso', lambda n: pbr(n, n.mezcla(n.rampa(n.ruido(n.coord('Object'), 26, 5), [(.42, 0.), (.62, 1.)]), rgb('#ffcb52'), n.mezcla(n.rampa(n.ruido(n.coord('Object'), 60, 3), [(.55, 0.), (.7, 1.)]), rgb('#f08a24'), rgb('#a8481a'))), .3, n.bump(n.ruido(n.coord('Object'), 32, 5), .8, .008), Coat__Weight=.4)); m = masa('#e0a050', '#b0682a'); r = random.Random(2)

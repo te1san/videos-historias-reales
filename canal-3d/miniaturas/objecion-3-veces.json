@@ -1,0 +1,5 @@
+{"lugar":"pueblo","hora":"atardecer","acento":"#ffb02e","contra":"#d65cff","efectos":["rayos","chispas","velocidad",{"portal":[0.40,0.52,1.05]}],
+ "objetos":[{"tipo":"gallina","x":0.40,"y":0.62,"alto":0.42,"giro":-25,"atras":true}],
+ "actores":[{"quien":"santi","expr":"panico","accion":"asustado","plano":"busto","x":0.17,"alto":0.80,"y":1.03,"giro":14,"inclina":-10},
+            {"quien":"taco","expr":"enojo","accion":"quieto","plano":"cara","x":0.755,"alto":1.0,"y":1.06,"giro":-10}],
+ "texto":[{"t":"¡REGRÉSALO!","x":0.36,"y":0.14,"tam":0.2,"giro":-3}]}

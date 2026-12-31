@@ -12,7 +12,7 @@ CAL = next((a.split('=')[1] for a in sys.argv if a.startswith('--calidad=')), EP
 if BOR: W, H = W // 3, H // 3
 FPS, DIB = 24, 6 if BOR else 12; TMP = OUT + '/tomas'; os.makedirs(TMP, exist_ok=True); F = os.path.expanduser('~/.cache/historias3d/fuentes/sub.ttf')
 if not os.path.exists(F): F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-VER = 9
+VER = 11; RELOJ = [0]; TOPE = int(os.environ.get('TOPE', 0))  # TOPE=6: solo los primeros dibujos, para medir
 
 
 def tiempos(T, i):
@@ -26,9 +26,9 @@ def tiempos(T, i):
 
 def camara(T, I, acs):
     c = T.get('camara', 'medio'); q = T.get('enfoca'); foc = [a for a in acs if a.p['id'] == q] or acs
-    P = [a.raiz.location for a in foc]; x = sum(p.x for p in P) / len(P); y = sum(p.y for p in P) / len(P); z0 = I['suelo']; ab = max(p.x for p in P) - min(p.x for p in P)
+    P = [Vector((0, 0, 0)) + a.raiz.location for a in foc] if not T.get('camFija') else [Vector((I.get('centro', (0, 0))[0], a.raiz.location.y, a.raiz.location.z)) for a in foc]; x = sum(p.x for p in P) / len(P); y = sum(p.y for p in P) / len(P); z0 = I['suelo'] + min(a.d.get('z', 0) for a in foc) * (T.get('camara') in ('cerca', 'medio')); ab = max(p.x for p in P) - min(p.x for p in P)
     alto = max(a.raiz.scale.x * (3.2 if a.p.get('especie') else 5.5) for a in foc); f = 1.0 if not VERT else .95
-    if isinstance(c, dict): return escena.camara(c['pos'], c['mira'], c.get('lente', 28), tuple(P[0]), c.get('f', 4), c.get('rollo', 0))
+    if isinstance(c, dict): return escena.camara(c['pos'], c['mira'], c.get('lente', 28), tuple(P[0]), c.get('f', 8), c.get('rollo', 0))
     k = {'general': (2.3, .62, 24), 'medio': (1.0, .7, 38), 'cerca': (.62, .8, 50), 'bajo': (1.45, .62, 22), 'alto': (2.0, .5, 26), 'lado': (1.3, .65, 32)}[c]
     alt_v = alto * k[0]; an = (ab + 1.25) * (1.0 if c != 'general' else 1.35); sen = 36; Lh = k[2]
     d = max(alt_v * Lh / (sen * (9 / 16) if not VERT else sen) , an * Lh / (sen if not VERT else sen * 9 / 16)) * f; m = z0 + alto * (k[1] - (.13 if c == 'medio' and min(a.raiz.scale.x * (3.2 if a.p.get('especie') else 5.5) for a in foc) < alto * .7 else 0))
@@ -84,7 +84,7 @@ def cartel(im, txt, edad):
     """Letrero grande arriba para comparar: "$1 VS $1,000,000". Entra con un rebote."""
     e = min(1, edad / .22); k = e * (1 + .18 * math.sin(math.pi * e)); tam = max(8, int(min(W, H) * .15 * k)); f = ImageFont.truetype(FT, tam); d = ImageDraw.Draw(im); b = d.textbbox((0, 0), txt, font=f)
     if b[2] > W * .88: tam = int(tam * W * .88 / b[2]); f = ImageFont.truetype(FT, tam)
-    d.text((W / 2, H * (.15 if not VERT else .3)), txt, font=f, anchor='mm', fill='#ffd23f', stroke_width=max(2, tam // 9), stroke_fill='#0b0a12')
+    d.text((W / 2, H * (.15 if not VERT else .215)), txt, font=f, anchor='mm', fill='#ffd23f', stroke_width=max(2, tam // 9), stroke_fill='#0b0a12')
 
 
 _ag = {}
@@ -123,15 +123,15 @@ def agua_viva(im, mundo, I):
 def toma(T, i, esc, I, mundo):
     P, dur = tiempos(T, i); cl = hashlib.sha1(json.dumps([VER, CAL, T, esc.get('lugar'), esc.get('hora'), esc.get('op'), esc.get('objetos'), look.tono(esc), EP.get('contorno'), P, dur, W, H, DIB, FOTO], sort_keys=True).encode()).hexdigest()[:12]; fin = f'{TMP}/{i:03d}-{cl}.' + ('jpg' if FOTO else 'mp4')
     if os.path.exists(fin): return print('lista', i)
-    t0 = time.time(); cx, cy = I.get('centro', (0, 0)); acs = []
+    RELOJ[0] = 0; t0 = time.time(); cx, cy = I.get('centro', (0, 0)); acs = []
     n = len(T['actores'])
     for j, a in enumerate(T['actores']):
         x = a.get('x', (j - (n - 1) / 2) * 1.35); A_ = Actor(a['quien'], a.get('traje', EP.get('trajes', {}).get(a['quien'])), (cx + x, cy + a.get('y', 0), I['suelo'] + a.get('z', 0)), math.radians(a.get('giro', -x * 9)), plan(a.get('expr', 'neutral'), 0)[0]); A_.d = a; A_.ini = A_.raiz.location.copy(); A_.g0 = A_.raiz.rotation_euler.z; acs.append(A_)
     objs = []
     for d in T.get('objetos', []):  # objetos que se mueven dentro de la toma (un auto que pasa)
-        d = dict(d); h, en = d.pop('hacia', None), d.pop('en', dur); d.setdefault('giro', math.degrees(math.atan2(h[1], h[0])) if h else 0); g = objetos.crear(d, (cx, cy, I['suelo'])); objs.append((g, g.location.copy(), h, en, [q for q in g.children if q.name.startswith('rueda')]))
+        d = dict(d); h, en, br = d.pop('hacia', None), d.pop('en', dur), d.pop('brinca', 0); d.setdefault('giro', math.degrees(math.atan2(h[1], h[0])) if h else 0); g = objetos.crear(d, (cx, cy, I['suelo'])); objs.append((g, g.location.copy(), h, en, [q for q in g.children if q.name.startswith('rueda')], br))
     todos = set(bpy.context.scene.objects) - mundo; camara(T, I, acs)
-    if I.get('interior') is None: q = acs[0].ini; fo = escena.foco((q.x - 3, q.y - 4.5, 3.4), (q.x, q.y, 1.1), 110, '#fff1de', 2); todos.add(fo)
+    if I.get('interior') is None: q = acs[0].ini; fo = escena.foco((q.x - 3, q.y - 4.5, q.z + 3.4), (q.x, q.y, q.z + 1.1), 110 if esc.get('hora') != 'noche' else 330, '#fff1de', 2); todos.add(fo)
     # luz de contorno: solo toca a los personajes
     s = bpy.context.scene; col = bpy.data.collections.new('act'); [col.objects.link(o) for o in todos if o.type == 'MESH']
     hr = esc.get('hora', 'dia')
@@ -140,9 +140,10 @@ def toma(T, i, esc, I, mundo):
     sol = [o for o in mundo if o.name.startswith('sol')]
     cam = s.camera; cf = hashlib.sha1(json.dumps([VER, CAL, esc.get('lugar'), hr, esc.get('op'), esc.get('objetos'), [round(v, 3) for q in cam.matrix_world for v in q], cam.data.lens, cam.data.dof.aperture_fstop, round(cam.data.dof.focus_distance, 2), W, H], sort_keys=True).encode()).hexdigest()[:12]; fondo = f'{TMP}/fondo-{cf}.png'  # misma cámara y lugar = mismo fondo, no se repite
     for o in todos: o.hide_render = True
-    s.render.film_transparent = False; escena.ajustes(W, H, 8 if BOR else MF); s.render.use_border = False; s.cycles.denoising_quality = 'HIGH'; os.path.exists(fondo) or (escena.render(fondo + '.p.png'), os.replace(fondo + '.p.png', fondo)); tf = time.time() - t0; bg = Image.open(fondo).convert('RGB'); viva = None if FOTO else agua_viva(bg, mundo, I)
+    s.render.film_transparent = False; escena.ajustes(W, H, 8 if BOR else MF); s.render.use_border = False; s.cycles.denoising_quality = 'HIGH'; os.path.exists(fondo) or (escena.render(fondo + f'.{os.getpid()}.png'), os.replace(fondo + f'.{os.getpid()}.png', fondo)); tf = time.time() - t0; bg = Image.open(fondo).convert('RGB'); viva = None if FOTO else agua_viva(bg, mundo, I)
     for o in todos: o.hide_render = False
-    esconde = []
+    esconde = []; LC = bpy.context.view_layer.layer_collection.children.get('mundo')
+    if LC: LC.exclude = True
     for o in mundo:
         if o.get('frente'): o.is_holdout = True
         elif o.type not in ('LIGHT', 'CAMERA', 'EMPTY') or o in sol and I.get('interior'): esconde.append((o, o.hide_render)); o.hide_render = True
@@ -150,7 +151,7 @@ def toma(T, i, esc, I, mundo):
     if I.get('interior'): w = bpy.data.worlds.new('amb'); w.use_nodes = True; bgn = w.node_tree.nodes.get('Background'); bgn.inputs[0].default_value, bgn.inputs[1].default_value = I.get('amb', ((.95, .9, .84, 1), .42)); s.world = w
     r = 14; pl = poli([(cx - r, cy - r, I['suelo'] + .004), (cx + r, cy - r, I['suelo'] + .004), (cx + r, cy + r, I['suelo'] + .004), (cx - r, cy + r, I['suelo'] + .004)], [(0, 1, 2, 3)], plastico('#888888')); pl.is_shadow_catcher = True
     s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; escena.ajustes(W, H, 4 if BOR else max(24, MA) if FOTO else MA, 2); s.cycles.adaptive_threshold = .08; s.cycles.denoising_quality = 'HIGH' if FOTO or CAL != 'rapida' else 'FAST'; s.render.resolution_percentage = 100 if FOTO or BOR else PA; s.render.use_border = True; to = look.tono(esc); co = T.get('contorno', esc.get('contorno', EP.get('contorno', .35)))
-    N = 1 if FOTO else max(1, math.ceil(dur * DIB)); z0, z1 = T.get('zoom', [1.0, 1.07]); hab = T.get('voz', 'santi'); fr = None
+    N = 1 if FOTO else max(1, math.ceil(dur * DIB)); N = min(N, TOPE) if TOPE else N; z0, z1 = T.get('zoom', [1.0, 1.07]); hab = T.get('voz', 'santi'); fr = None
     if not FOTO: ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', fin + '.p.mp4'], stdin=subprocess.PIPE)
     tot = round(dur * FPS)
     for k in range(N):
@@ -167,14 +168,13 @@ def toma(T, i, esc, I, mundo):
                 for w, a, b in P:
                     if a <= t < b: hb = .35 + .65 * abs(math.sin((t - a) * 17 + len(w)))
             tb = (t + j * 1.3) % 3.1; A_.cara(plan(d.get('expr', 'neutral'), t)[0], hb, 1 if tb < .1 else 0)
-        for g, p0, h, en, ru in objs:
-            if h: u = min(1, t / en); g.location = p0 + Vector((h[0], h[1], 0)) * u; [setattr(q, 'rotation_euler', (0, math.hypot(h[0], h[1]) * u / max(.1, q.location.z), 0)) for q in ru]
-        encuadre(acs, [q[0] for q in objs]); f = f'{TMP}/{i:03d}-{cl}-a.png'; escena.render(f); capa = Image.open(f).convert('RGBA'); capa = capa if capa.size == (W, H) else capa.resize((W, H), Image.LANCZOS); capa = suave(capa); fr = look.pegar(viva.cuadro(t) if viva else bg, capa, esc.get('brillo', look.BRILLO[hr]), co)
+        for g, p0, h, en, ru, br in objs:
+            if h: u = min(1, t / en); g.location = p0 + Vector((h[0], h[1], br * abs(math.sin(t * 9)) if u < 1 else 0)) * 1 - Vector((h[0], h[1], 0)) * (1 - u); g.rotation_euler.y = (br > 0 and u < 1) * .16 * math.sin(t * 18); [setattr(q, 'rotation_euler', (0, math.hypot(h[0], h[1]) * u / max(.1, q.location.z), 0)) for q in ru]
+        encuadre(acs, [q[0] for q in objs]); f = f'{TMP}/{i:03d}-{cl}-a.png'; _t = time.time(); escena.render(f); RELOJ[0] += time.time() - _t; capa = Image.open(f).convert('RGBA'); capa = capa if capa.size == (W, H) else capa.resize((W, H), Image.LANCZOS); capa = suave(capa); fr = look.pegar(viva.cuadro(t) if viva else bg, capa, esc.get('brillo', look.BRILLO[hr]), co); fr = look.acabado(fr, to, .35 if bpy.context.scene.get('juego') else 1)  # una vez por dibujo
         for q in range(FPS // DIB if not FOTO else 1):
             nf = k * (FPS // DIB) + q; tt = nf / FPS if not FOTO else t
             if nf >= tot and not FOTO: break
             z = z0 + (z1 - z0) * (tt / dur); cw, ch = W / z, H / z; sx = T.get('temblor', 0) * W * .006 * math.sin(tt * 61); x0 = (W - cw) / 2 + sx; y0 = (H - ch) * .42; x0 = max(0, min(W - cw, x0)); im = fr.resize((W, H), Image.LANCZOS, (x0, y0, x0 + cw, y0 + ch)) if z != 1 or sx else fr.copy()
-            im = look.acabado(im, to, .35 if bpy.context.scene.get('juego') else 1)
             if T.get('contador'): marcador(im, T['contador'], tt / dur if not FOTO else 1)
             if T.get('cartel'): cartel(im, T['cartel'], tt)
             w = next((p for p in reversed(P) if p[1] <= tt), None)
@@ -183,13 +183,14 @@ def toma(T, i, esc, I, mundo):
             else: ff.stdin.write(im.tobytes())
     if not FOTO: ff.stdin.close(); ff.wait(); os.replace(fin + '.p.mp4', fin)
     s.world = w0; s.render.use_border = False
+    if LC: LC.exclude = False
     os.path.exists(f) and os.remove(f)
     for o, v in esconde: o.hide_render = v
     for o in mundo: o.is_holdout = False
     for o in list(todos) + [pl]:
         try: bpy.data.objects.remove(o, do_unlink=True)
         except ReferenceError: pass
-    s.render.film_transparent = False; print(f'toma {i}: fondo {tf:.0f}s, {N} dibujos en {time.time() - t0 - tf:.0f}s', flush=True)
+    s.render.film_transparent = False; print(f'toma {i}: fondo {tf:.0f}s, {N} dibujos en {time.time() - t0 - tf:.0f}s (Blender {RELOJ[0]:.0f}s)', flush=True)
 
 
 i = 0
@@ -197,5 +198,9 @@ for esc in EP['escenas']:
     idx = list(range(i, i + len(esc['tomas']))); i += len(esc['tomas'])
     if SOLO and not SOLO & set(idx): continue
     limpiar(); actores.CAJAS.clear() if hasattr(actores, 'CAJAS') else None; I = lugares.crear(esc['lugar'], esc.get('hora', 'dia'), **esc.get('op', {}), objetos=esc.get('objetos', [])); mundo = set(bpy.context.scene.objects)
+    CM = bpy.data.collections.new('mundo'); raizc = bpy.context.scene.collection; raizc.children.link(CM)  # la ciudad va aparte: al dibujar a los actores ni se carga
+    for o in mundo:
+        if o.type not in ('LIGHT', 'CAMERA') and not o.get('frente') and o.name in raizc.objects: CM.objects.link(o); raizc.objects.unlink(o)
     for j, T in zip(idx, esc['tomas']):
+        if 'rebobina' in T: continue  # la arma montar.py con las tomas ya dibujadas
         if not SOLO or j in SOLO: toma(T, j, esc, I, mundo)
