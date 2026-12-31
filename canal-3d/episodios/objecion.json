@@ -968,7 +968,19 @@
     {
      "voz": "santi",
      "texto": "Esta vez, detuve a la gallina.",
-     "camara": "general",
+     "camara": {
+      "pos": [
+       0,
+       -6.6,
+       1.7
+      ],
+      "mira": [
+       0,
+       0,
+       1.25
+      ],
+      "lente": 40
+     },
      "actores": [
       {
        "quien": "santi",
