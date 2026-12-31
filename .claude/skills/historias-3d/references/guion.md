@@ -20,6 +20,7 @@ Santi (plan para todo, ninguno sale bien) · Vale (inventora, dice la verdad) ·
 ```
 - `formato`: 16:9 | 9:16. `hora`: dia | atardecer | noche. `musica`: alegre | tension | misterio | triste | no. `fx`: pop | golpe | brillo | whoosh.
 - `camara`: general | medio | cerca | bajo | alto | lado, o `{"pos": [x,y,z], "mira": [x,y,z], "lente": 35}`. `enfoca`: a quién. `temblor`: 0 a 2.
+- `contador` (marcador fijo arriba a la izquierda) y `cartel` (letrero grande): ver `retos.md`.
 - `expr` (también lista con tiempos): neutral feliz risa triste llora enojo susto pena duda orgullo serio decidido malvado amor dormido.
 - `accion`: quieto hablar saludar caminar correr brincar celebrar senalar pensar cruzado cadera reir llorar asustado enojado salir triste poder saludo_militar caer. Para moverse: `"hacia": [dx, dy], "en": segundos`.
 - Metros: x derecha, y hacia el fondo. Sin `x`, los actores se reparten solos.

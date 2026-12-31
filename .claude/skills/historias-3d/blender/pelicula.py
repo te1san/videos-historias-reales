@@ -10,7 +10,7 @@ VERT = EP.get('formato') == '9:16'; W, H = ((720, 1280) if VERT else (1280, 720)
 if BOR: W, H = W // 2, H // 2
 FPS, DIB = 24, 6 if BOR else 12; TMP = OUT + '/tomas'; os.makedirs(TMP, exist_ok=True); F = os.path.expanduser('~/.cache/historias3d/fuentes/sub.ttf')
 if not os.path.exists(F): F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-VER = 6
+VER = 7
 
 
 def tiempos(T, i):
@@ -43,8 +43,15 @@ def encuadre(acs):
         for dx in (-r, r):
             for dy in (-r, r):
                 for z in (0, 8.2 * k): P.append(pr(s, s.camera, b + Vector((dx, dy, z))))
-        P += [pr(s, s.camera, b + Vector((dx, 1.5, 0))) for dx in (-1, 2)]
+        P += [pr(s, s.camera, b + Vector((dx, dy, 0))) for dx in (-2.6, 2.6) for dy in (-2.4, 2.6)]  # sombras y reflejos en el piso
     P = [p for p in P if p.z > .05]; c = lambda v: min(1, max(0, v)); R = s.render; R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = c(min(p.x for p in P)), c(max(p.x for p in P)), c(min(p.y for p in P)), c(max(p.y for p in P))
+
+
+def suave(capa):
+    """Desvanece la orilla del recuadro dibujado para que ninguna sombra termine en línea recta."""
+    import numpy as np
+    R = bpy.context.scene.render; w, h = capa.size; al = np.asarray(capa.getchannel('A'), np.float32); X = np.arange(w) / w; Y = 1 - np.arange(h) / h; g = .06; r = lambda v, a, b: np.clip((v - a) / g if a > .001 else 1 + 0 * v, 0, 1) * np.clip((b - v) / g if b < .999 else 1 + 0 * v, 0, 1)
+    m = r(Y, R.border_min_y, R.border_max_y)[:, None] * r(X, R.border_min_x, R.border_max_x)[None]; m = m * m * (3 - 2 * m); capa.putalpha(Image.fromarray((al * m).astype('uint8'))); return capa
 
 
 def plan(lst, t):  # [[0,'a'],[1.2,'b']] o 'a'
@@ -56,6 +63,25 @@ def rotulo(im, txt, edad):
     e = min(1, edad / .1); k = 1.0 + .16 * math.sin(math.pi * min(1, edad / .16)) if e >= 1 else .7 + .3 * e; tam = int((.088 if not VERT else .092) * (H if not VERT else W) * k); f = ImageFont.truetype(F, tam); d = ImageDraw.Draw(im); b = d.textbbox((0, 0), txt, font=f)
     if b[2] > W * .9: f = ImageFont.truetype(F, int(tam * W * .9 / b[2]))
     d.text((W / 2, H * (.85 if not VERT else .7)), txt, font=f, anchor='mm', fill='white', stroke_width=max(2, tam // 9), stroke_fill='#0b0a12')
+
+
+FT = os.path.expanduser('~/.cache/historias3d/fuentes/titulo.ttf'); FT = FT if os.path.exists(FT) else F
+
+
+def marcador(im, c, u):
+    """Contador fijo de los retos: {"titulo": "DÍA 12", "de": 110000, "a": 120000, "antes": "$", "despues": "", "color": "#ffd23f"}. u = avance de la toma (0 a 1)."""
+    m = min(W, H); d = ImageDraw.Draw(im); x, y = int(m * .045), int(m * (.045 if not VERT else .2)); L = []
+    if c.get('titulo'): L.append((c['titulo'], .062, 'white'))
+    if 'a' in c: q = 1 - (1 - min(1, u / .55)) ** 3; n = c.get('de', c['a']); L.append((f"{c.get('antes', '')}{round(n + (c['a'] - n) * q):,}{c.get('despues', '')}", .1, c.get('color', '#ffd23f')))
+    for t, k, col in L:
+        f = ImageFont.truetype(FT, int(m * k)); g = max(2, int(m * k / 8)); d.text((x + g, y + g), t, font=f, anchor='lt', fill=col, stroke_width=g, stroke_fill='#0b0a12'); y += int(m * k * 1.12)
+
+
+def cartel(im, txt, edad):
+    """Letrero grande arriba para comparar: "$1 VS $1,000,000". Entra con un rebote."""
+    e = min(1, edad / .22); k = e * (1 + .18 * math.sin(math.pi * e)); tam = max(8, int(min(W, H) * .15 * k)); f = ImageFont.truetype(FT, tam); d = ImageDraw.Draw(im); b = d.textbbox((0, 0), txt, font=f)
+    if b[2] > W * .88: tam = int(tam * W * .88 / b[2]); f = ImageFont.truetype(FT, tam)
+    d.text((W / 2, H * (.15 if not VERT else .3)), txt, font=f, anchor='mm', fill='#ffd23f', stroke_width=max(2, tam // 9), stroke_fill='#0b0a12')
 
 
 _v = None
@@ -114,12 +140,14 @@ def toma(T, i, esc, I, mundo):
                 for w, a, b in P:
                     if a <= t < b: hb = .35 + .65 * abs(math.sin((t - a) * 17 + len(w)))
             tb = (t + j * 1.3) % 3.1; A_.cara(plan(d.get('expr', 'neutral'), t)[0], hb, 1 if tb < .1 else 0)
-        encuadre(acs); f = f'{TMP}/{i:03d}-{cl}-a.png'; escena.render(f); capa = Image.open(f).convert('RGBA'); capa = capa if capa.size == (W, H) else capa.resize((W, H), Image.LANCZOS); fr = bg.copy(); fr.paste(capa, (0, 0), capa)
+        encuadre(acs); f = f'{TMP}/{i:03d}-{cl}-a.png'; escena.render(f); capa = Image.open(f).convert('RGBA'); capa = capa if capa.size == (W, H) else capa.resize((W, H), Image.LANCZOS); capa = suave(capa); fr = bg.copy(); fr.paste(capa, (0, 0), capa)
         for q in range(FPS // DIB if not FOTO else 1):
             nf = k * (FPS // DIB) + q; tt = nf / FPS if not FOTO else t
             if nf >= tot and not FOTO: break
             z = z0 + (z1 - z0) * (tt / dur); cw, ch = W / z, H / z; sx = T.get('temblor', 0) * W * .006 * math.sin(tt * 61); x0 = (W - cw) / 2 + sx; y0 = (H - ch) * .42; x0 = max(0, min(W - cw, x0)); im = fr.resize((W, H), Image.LANCZOS, (x0, y0, x0 + cw, y0 + ch)) if z != 1 or sx else fr.copy()
             im = cine(im)
+            if T.get('contador'): marcador(im, T['contador'], tt / dur if not FOTO else 1)
+            if T.get('cartel'): cartel(im, T['cartel'], tt)
             w = next((p for p in reversed(P) if p[1] <= tt), None)
             if w and tt < w[2] + .25: rotulo(im, w[0].strip('¡!¿?.,;:…"“”') if not EP.get('puntuacion') else w[0], tt - w[1])
             if FOTO: im.save(fin, quality=93)

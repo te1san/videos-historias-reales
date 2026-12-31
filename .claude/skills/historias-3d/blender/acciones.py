@@ -12,7 +12,7 @@ def base(t, p):
 def accion(n, t, dur=3, fase=0):
     b = base(t, fase); e = {}; k = facil(t / .28)
     def m(**q):
-        for a, v in q.items(): o = b[a]; b[a] = tuple(x + (y - x) * k for x, y in zip(o, v)) if isinstance(v, tuple) else o + (v - (o if not isinstance(o, tuple) else 0)) * k
+        for a, v in q.items(): o = b[a]; o = (o, 0, 0) if isinstance(v, tuple) and not isinstance(o, tuple) else o; b[a] = tuple(x + (y - x) * k for x, y in zip(o, v)) if isinstance(v, tuple) else o + (v - (o if not isinstance(o, tuple) else 0)) * k
     if n == 'quieto': pass
     elif n == 'hablar': g = S(t, .9, fase); h = S(t, .55, fase + .3); m(brazoD=(34 + 12 * g, 10, 8), codoD=62 + 20 * h, brazoI=(22 + 10 * h, -10, -6), codoI=50 + 16 * g, cabeza=(3 * S(t, 1.7), 3 * h, 6 * g), torso=(0, 1.5 * g, 3 * h))
     elif n == 'saludar': m(brazoD=(168, 16 + 14 * S(t, 2.2), 0), codoD=14, cabeza=(0, -6, 0), torso=(0, -2, 0))

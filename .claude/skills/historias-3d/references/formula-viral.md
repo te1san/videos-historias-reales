@@ -1,7 +1,7 @@
 # Fórmula de los videos de referencia
 
 Úsala en **toda** idea o guion. Los ejemplos muestran el patrón: no se repiten ni se copian. Cada video lleva una historia original de Santi y su elenco.
-Para videos largos, sigue con `guion-largo.md`.
+Para videos largos, sigue con `guion-largo.md`. Para retos, con `retos.md`.
 Datos de vidIQ, 31 dic 2026 (@Frabyesp y @maaresitoR). La fórmula sube las probabilidades; no garantiza vistas.
 
 ## 1. Los primeros 2 segundos
