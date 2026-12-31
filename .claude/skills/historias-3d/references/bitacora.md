@@ -2,22 +2,29 @@
 Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arriba de cada lista. Solo hechos: lo que dijo el usuario, lo que se vio en una imagen o un dato real.
 
 ## Lo que le gusta
+- **Aclaración clave (31 dic 2026):** "realista en 3D" = estilo videojuego como sus videos de referencia (también Kozzi, https://youtu.be/WikyH7Z0BO4), "no un árbol como es de real". En 1080 y todo propio, sin plagio ni créditos a nadie.
 - Miniaturas nítidas, con letras doradas de borde morado, contorno de luz, chispas y fondo de película. Aprobó "¡OBJECIÓN!" y "¡ES ÉL!" (31 dic 2026).
 - Quiere miniaturas cada vez más locas y más profesionales, y esa misma nitidez en los videos.
 - Todo realista en 3D, alegre, colorido y "wow": un mar bonito, un carro llamativo.
 - El banner y la foto de perfil del canal.
+- Quiere que el motor traiga ya listas **ciudades de videojuego** para sus futuros videos, creadas por mí. Pidió parar los objetos sueltos (31 dic 2026).
 
 ## Lo que no le gusta
+- Objetos sueltos sobre fondo gris: le parecieron feos. Enséñale siempre una escena completa, con cielo, luces y personajes.
+- Animales con pelo real y árboles de foto.
 - El render simple: "muy básico", "feo".
 - Mares tristes, carros superficiales, fondos sin vida.
 - Que se hagan pruebas o videos sin que los pida.
 
 ## Lo aprendido
+- Color puro + cielo pintado + muchas luces acerca más al estilo de sus referencias que agregar textura.
+- El halo del sol y la saturación del acabado se suman: en ciudades de juego el acabado va a un tercio.
 - Brazos estirados hacia la cámara se ven como bloques; no usarlos en miniaturas.
 - La pose `cruzado` deja las manos como puños al frente; falta mejorarla.
 
 ## Sin ver todavía
 Construido el 31 dic 2026 y revisado solo en código y medidas, no en imagen, porque el usuario pidió no hacer pruebas. La primera vez que una idea los use, mira la foto con cuidado y corrige antes de enseñarla:
+- Las seis ciudades nuevas y la biblioteca sí se vieron en foto, pero nunca en video.
 - Lugares `mar`, `arrecife`, `carretera` y el mar nuevo de `playa`.
 - Autos nuevos (también en `ciudad`), lancha, velero, delfín, dinero, cofre, trofeo, ovni, regalo.
 - Acabado nítido y contorno de luz en video, agua en movimiento, autos que avanzan.

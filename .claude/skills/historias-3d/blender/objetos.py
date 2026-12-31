@@ -208,8 +208,12 @@ def regalo(pos=(0, 0, 0), giro=0, esc=1, color='#7a2bff', color2='#ffd23f', **_)
 TIPOS = dict(auto=auto, lancha=lancha, velero=velero, delfin=delfin, dinero=dinero, cofre=cofre, trofeo=trofeo, ovni=ovni, regalo=regalo)
 
 
+def biblioteca():
+    import cosas, hogar, naturaleza; [TIPOS.setdefault(n, f) for n, (f, _, _) in cosas.CATALOGO.items()]
+
+
 def crear(d, base=(0, 0, 0)):
     """d viene del guion: {"tipo": "auto", "modelo": "deportivo", "color": "#ff1f2e", "x": 2, "y": 3, "z": 0, "giro": 20}"""
-    d = dict(d); t = d.pop('tipo')
+    d = dict(d); t = d.pop('tipo'); biblioteca()
     if t not in TIPOS: raise ValueError(f'objeto "{t}" no existe; hay: ' + ', '.join(TIPOS) + '. Constrúyelo en objetos.py.')
     return TIPOS[t](pos=(base[0] + d.pop('x', 0), base[1] + d.pop('y', 2.5), base[2] + d.pop('z', 3 if t == 'ovni' else 0)), giro=R(d.pop('giro', 0)), **d)

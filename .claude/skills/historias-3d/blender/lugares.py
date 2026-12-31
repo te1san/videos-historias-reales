@@ -173,8 +173,12 @@ import fantasia, marino, objetos
 LUGARES = dict(mar=marino.mar, arrecife=marino.arrecife, carretera=marino.carretera, castillo=fantasia.castillo, cueva=fantasia.cueva, ciudad=ciudad, campo=campo, bosque=bosque, playa=playa, salon=salon, sala=sala, recamara=recamara, tribunal=tribunal, comisaria=comisaria, hospital=hospital)
 
 
+import ciudades  # mundos de videojuego
+LUGARES.update(ciudades.CIUDADES)
+
+
 def crear(nombre, hora='dia', **k):
     if nombre not in LUGARES: raise ValueError(f'lugar "{nombre}" no existe; hay: ' + ', '.join(LUGARES) + '. Constrúyelo en lugares.py (ver references/lugares.md).')
-    ob = k.pop('objetos', []); I = LUGARES[nombre](hora, **k); c = I.get('centro', (0, 0))
+    bpy.context.scene.pop('juego', None); ob = k.pop('objetos', []); I = LUGARES[nombre](hora, **k); c = I.get('centro', (0, 0))
     for d in ob: objetos.crear(d, (c[0], c[1], I['suelo']))
     return I

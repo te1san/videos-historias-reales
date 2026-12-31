@@ -67,7 +67,12 @@ def m_corteza(c='#5a4433'):
 
 
 # ---------- vegetación ----------
+ARBOL_REAL = False  # el canal usa árboles de videojuego
+
+
 def arbol(pos, alto=8, semilla=0, hojas=('#1f5210', '#5e9a22'), dens=1., copa=1., tam=.34, col=None):
+    if not ARBOL_REAL:
+        import ciudades; o = random.Random(semilla).choice; a, b = o((('#1f8a3a', '#a8e04a'), ('#148a5a', '#8af07a'), ('#2a9a34', '#c8ec5a'))) if hojas[0] in ('#1f5210', '#2a6014', '#2f6a16') else hojas; return ciudades.arbol_j(pos, alto * .8, a, b, semilla + 1)
     r = random.Random(semilla); ramas, puntas = [], []; U = r.uniform
     def crecer(p, d, l, rad, niv):
         cam = [(p.copy(), rad)]; q = p.copy()

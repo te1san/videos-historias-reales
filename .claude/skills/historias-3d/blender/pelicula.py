@@ -12,7 +12,7 @@ CAL = next((a.split('=')[1] for a in sys.argv if a.startswith('--calidad=')), EP
 if BOR: W, H = W // 3, H // 3
 FPS, DIB = 24, 6 if BOR else 12; TMP = OUT + '/tomas'; os.makedirs(TMP, exist_ok=True); F = os.path.expanduser('~/.cache/historias3d/fuentes/sub.ttf')
 if not os.path.exists(F): F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-VER = 8
+VER = 9
 
 
 def tiempos(T, i):
@@ -174,7 +174,7 @@ def toma(T, i, esc, I, mundo):
             nf = k * (FPS // DIB) + q; tt = nf / FPS if not FOTO else t
             if nf >= tot and not FOTO: break
             z = z0 + (z1 - z0) * (tt / dur); cw, ch = W / z, H / z; sx = T.get('temblor', 0) * W * .006 * math.sin(tt * 61); x0 = (W - cw) / 2 + sx; y0 = (H - ch) * .42; x0 = max(0, min(W - cw, x0)); im = fr.resize((W, H), Image.LANCZOS, (x0, y0, x0 + cw, y0 + ch)) if z != 1 or sx else fr.copy()
-            im = look.acabado(im, to)
+            im = look.acabado(im, to, .35 if bpy.context.scene.get('juego') else 1)
             if T.get('contador'): marcador(im, T['contador'], tt / dur if not FOTO else 1)
             if T.get('cartel'): cartel(im, T['cartel'], tt)
             w = next((p for p in reversed(P) if p[1] <= tt), None)

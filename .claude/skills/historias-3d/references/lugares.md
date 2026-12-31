@@ -1,5 +1,7 @@
 # Crear lugares y trajes
 
+El estilo es de videojuego 3D, no de foto: lee antes `estilo-juego.md`, que también lista las ciudades nuevas y la biblioteca de cosas.
+
 ## Qué hace que un lugar se vea de película
 1. **Paleta:** un color dominante y un acento (azul con dorado, verde con rojo).
 2. **Capas:** algo cerca, algo en medio, algo lejos. Nunca una pared vacía detrás del actor.
@@ -19,7 +21,7 @@ Exteriores: `ciudad`, `campo`, `bosque`, `playa`, `mar` (yate en mar abierto con
 Usa `marino.py`: `m_agua(orilla)` es el material y `oceano(centro, z, material, ola=…)` simula las olas con espuma; `lejos` llega al horizonte; `isla`, `palma` y `gaviotas` lo visten. Todo objeto de agua debe llamarse `agua…`: así el video lo mueve solo. Tormenta: más `ola` y `viento`, hora `noche`.
 
 ## Autos y objetos
-`objetos.py`: `auto` (modelo `deportivo`, `clasico`, `camioneta`, `sedan`; `color`, `raya`, `patrulla`, `taxi`, `placa`), `lancha`, `velero`, `delfin`, `dinero`, `cofre`, `trofeo`, `ovni`, `regalo`. Color vivo siempre. No uses marcas ni logos reales. Si la idea pide otro (avión, moto, cohete, dinosaurio), constrúyelo ahí con el mismo nivel: forma curva, material brillante, detalles que se noten de cerca, y agrégalo a `TIPOS`.
+`objetos.py`: `auto` (modelo `deportivo`, `clasico`, `camioneta`, `sedan`; `color`, `raya`, `patrulla`, `taxi`, `placa`), `lancha`, `velero`, `delfin`, `dinero`, `cofre`, `trofeo`, `ovni`, `regalo`. Color vivo siempre. No uses marcas ni logos reales. Lo demás (muebles, animales, comida, transporte, edificios) está en la biblioteca de `estilo-juego.md`.
 
 ## Lugar nuevo
 Escribe una función en `lugares.py` (interiores, exteriores) o `fantasia.py` y agrégala a `LUGARES`. Actores en (0,0) mirando a -Y, cámara en -Y; deja libres 3 m alrededor. Devuelve `dict(suelo=z)`; en interiores suma `interior=True` y `amb=((r,g,b,1), fuerza)`.

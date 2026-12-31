@@ -12,9 +12,9 @@ _v = {}
 def tono(esc): return esc.get('tono') or {'tension': 'tension', 'misterio': 'misterio', 'triste': 'triste'}.get(esc.get('musica'), 'alegre')
 
 
-def acabado(im, t='alegre'):
+def acabado(im, t='alegre', color=1.):
     """Resplandor en las luces, contraste, color, claridad (relieve) y enfoque fino."""
-    s, c, cal, vi = TONOS[t]; W, H = im.size; a = np.asarray(im, np.float32) / 255; ch = im.resize((W // 4, H // 4), Image.BILINEAR)
+    s, c, cal, vi = TONOS[t]; s = 1 + (s - 1) * color; W, H = im.size; a = np.asarray(im, np.float32) / 255; ch = im.resize((W // 4, H // 4), Image.BILINEAR)
     luz = ch.point(lambda v: max(0, v - 184) * 3.6).filter(ImageFilter.GaussianBlur(W / 130)); med = ch.convert('L').filter(ImageFilter.GaussianBlur(W / 200)); up = lambda q: np.asarray(q.resize((W, H), Image.BICUBIC), np.float32) / 255
     a = 1 - (1 - a) * (1 - up(luz) * .22); l = a.mean(2, keepdims=True); a = a + .2 * (l - up(med)[..., None]) * (1 - np.abs(2 * l - 1))
     a = np.clip(a, 0, 1); a = a + c * (a * a * (3 - 2 * a) - a); l = a.mean(2, keepdims=True); a = l + (a - l) * s; a = a * (1 + np.array([cal, 0, -cal], np.float32))
