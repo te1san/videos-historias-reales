@@ -1,6 +1,7 @@
 # Guion y formato del episodio
 
 ## Cómo contar la historia
+La estructura completa está en `formula-viral.md`. En corto:
 - **Gancho:** empieza en el momento más tenso o absurdo; explica después cómo llegaron ahí.
 - Santi narra en primera persona, rápido y con frases cortas. Una idea absurda con **una regla estricta** que se repite.
 - Una toma = una frase corta (1.5 a 4 s). Cambia cámara, gesto o lugar en cada toma.
