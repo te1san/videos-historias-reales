@@ -10,7 +10,7 @@ Diez especialistas. Cada uno es un papel con su método y su lista de revisión;
 | 4 | Director | `director.md` | tomas, cámaras y ritmo |
 | 5 | Animador | `animador.md` | gestos y movimiento |
 | 6 | Voces y sonido | `sonido.md` | voces, música y efectos |
-| 7 | Diseñador | `disenador.md` | miniaturas estilo banner, sin créditos |
+| 7 | Diseñador | `disenador.md` | miniaturas estilo banner, cada vez más locas, sin créditos |
 | 8 | Títulos y SEO | `seo.md` | título, descripción y etiquetas |
 | 9 | Revisor | `revisor.md` | aprobado o lista de arreglos |
 | 10 | Analista | `analista.md` | qué repetir y qué cambiar |

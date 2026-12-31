@@ -9,6 +9,18 @@
 6. **Neblina y desenfoque** para dar profundidad.
 7. Detalles que cuentan la historia (letreros, objetos del papel).
 
+## Regla "wow"
+Antes de dar por bueno un lugar, responde: ¿qué es lo que hace decir "wow" al verlo? Si no hay nada, agrégalo (un atardecer, una isla, un auto rojo, delfines, una torre enorme). Usa de 3 a 5 colores vivos que combinen, no todos a la vez.
+
+## Lugares que ya existen
+Exteriores: `ciudad`, `campo`, `bosque`, `playa`, `mar` (yate en mar abierto con isla, veleros y delfines), `arrecife` (bajo el agua: corales, peces, rayos de sol), `carretera` (costera, con autos de colores). Interiores: `salon`, `sala`, `recamara`, `tribunal`, `comisaria`, `hospital`, `castillo`, `cueva`.
+
+## Mar y agua
+Usa `marino.py`: `m_agua(orilla)` es el material y `oceano(centro, z, material, ola=…)` simula las olas con espuma; `lejos` llega al horizonte; `isla`, `palma` y `gaviotas` lo visten. Todo objeto de agua debe llamarse `agua…`: así el video lo mueve solo. Tormenta: más `ola` y `viento`, hora `noche`.
+
+## Autos y objetos
+`objetos.py`: `auto` (modelo `deportivo`, `clasico`, `camioneta`, `sedan`; `color`, `raya`, `patrulla`, `taxi`, `placa`), `lancha`, `velero`, `delfin`, `dinero`, `cofre`, `trofeo`, `ovni`, `regalo`. Color vivo siempre. No uses marcas ni logos reales. Si la idea pide otro (avión, moto, cohete, dinosaurio), constrúyelo ahí con el mismo nivel: forma curva, material brillante, detalles que se noten de cerca, y agrégalo a `TIPOS`.
+
 ## Lugar nuevo
 Escribe una función en `lugares.py` (interiores, exteriores) o `fantasia.py` y agrégala a `LUGARES`. Actores en (0,0) mirando a -Y, cámara en -Y; deja libres 3 m alrededor. Devuelve `dict(suelo=z)`; en interiores suma `interior=True` y `amb=((r,g,b,1), fuerza)`.
 Piezas listas: `cuarto`, `mesa`, `silla`, `librero`, `cuadro`, `planta`, `lampara_pie`; `edificio`, `farola`, `coche`, `arbol`, `mata`; `columna`, `vitral`, `estandarte`, `brasero`, `candelabro`, `vela`, `fuego`, `torno`, `sillar`, `marmol`, `losa_pulida`. `regar` pone miles de copias (pasto, hojas) sin gastar memoria; `copiar` duplica grupos.

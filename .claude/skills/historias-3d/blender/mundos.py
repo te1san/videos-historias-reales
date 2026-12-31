@@ -165,7 +165,13 @@ def farola(x, y, noche, giro=0):
     return g
 
 
-def coche(x, y, c, giro=0, patrulla=False, noche=False):
+def coche(x, y, c, giro=0, patrulla=False, noche=False, modelo=None):
+    """Auto estacionado en la ciudad; el modelo sale de objetos.py (carrocería curva)."""
+    import objetos
+    return objetos.auto((x, y, 0), giro, modelo or ('sedan' if patrulla else ('deportivo', 'camioneta', 'clasico', 'sedan')[int(abs(x) * 2 + abs(y)) % 4]), c, None, noche, patrulla)
+
+
+def coche_simple(x, y, c, giro=0, patrulla=False, noche=False):
     g = vacio('coche', pos=(x, y, 0), rot=(0, 0, giro)); P = lambda q: material('pint' + q, lambda n: pbr(n, q, .28, Metallic=.25, Coat__Weight=1., Coat__Roughness=.03)); m = P('#f4f6fa' if patrulla else c); vid = m_vidrio_edificio(); ne = plastico('#0d0e11', .5); cr = metal('#d5dae0', .15)
     # perfil lateral extruido (largo en X)
     def ext(pts, w, mat, b=.09, z=0):
@@ -227,7 +233,7 @@ def ciudad(hora='dia', sem=3, patrulla=True, bruma=1.):
         for i in range(4): caja((1.8, .1, .045), w, (0, -.2 + i * .13, .46), r=.01, padre=g); caja((1.8, .04, .1), w, (0, .27 + i * .02, .6 + i * .13), r=.01, padre=g)
         for s in (-.75, .75): caja((.06, .5, .46), metal('#2b3036', .5), (s, 0, .23), padre=g); caja((.06, .06, .6), metal('#2b3036', .5), (s, .32, .75), padre=g)
     cil(.3, .26, .85, m_muro('#2f5a3e'), (7.9, 4.9, .58), bis=.03); cil(.33, .33, .07, metal('#3a4046', .5), (7.9, 4.9, 1.03))
-    coche(9.5, 2.9, '#c2201c', 0, noche=noche); coche(-22, 2.9, '#e0e2e4', 0, noche=noche); coche(21, 2.9, '#e8a41a', math.pi, noche=noche); coche(-3, 27, '#2a5fa8', -1.571, noche=noche); coche(3, 42, '#d8dade', 1.571, noche=noche); coche(-3, 60, '#b8322a', -1.571, noche=noche)
+    coche(9.5, 2.9, '#ff1f2e', 0, noche=noche); coche(-22, 2.9, '#00b7ff', 0, noche=noche); coche(21, 2.9, '#ffb400', math.pi, noche=noche); coche(-3, 27, '#2a5fa8', -1.571, noche=noche); coche(3, 42, '#7a2bff', 1.571, noche=noche); coche(-3, 60, '#b8322a', -1.571, noche=noche)
     if patrulla: coche(-5.6, 1.9, '#fff', -.32, True, noche)
 
 

@@ -161,28 +161,20 @@ def playa(hora='dia', **k):
     escena.preparar_bruma(hora, 3); escena.cielo(hora, 2); r = random.Random(5); from mathutils import noise as nz; alt = lambda x, y: .1 * nz.noise((x * .3, y * .3, 0)) * min(1, abs(y) + .2) - max(0, y - 5) * .11 + max(0, abs(x) - 9) * .05; A = 160; vs = [((i / A - .5) * 120, -20 + j / A * 60, 0) for j in range(A + 1) for i in range(A + 1)]; vs = [(x, y, alt(x, y)) for x, y, _ in vs]
     def ar(n): g = n('NewGeometry').outputs['Position']; s = n('SeparateXYZ', g).outputs[2]; seca = n.mezcla(n.ruido(g, 1.5, 8, .7), rgb('#d8b57a'), rgb('#f3dcab')); hum = n.rampa(n.math('ADD', s, .5), [(.08, 1.), (.32, 0.)]); return pbr(n, n.mezcla(hum, seca, rgb('#8f6c42')), n.math('SUBTRACT', .95, n.math('MULTIPLY', hum, .6)), n.bump(n.math('ADD', n.ruido(g, 7, 6), n.ruido(g, 60, 3)), .5, .03))
     poli(vs, [(j * (A + 1) + i, j * (A + 1) + i + 1, (j + 1) * (A + 1) + i + 1, (j + 1) * (A + 1) + i) for j in range(A) for i in range(A)], material('arena', ar), suave=True)
-    def mar(n):
-        g = n('NewGeometry').outputs['Position']; y = n('SeparateXYZ', g).outputs[1]; t = n.math('DIVIDE', n.math('SUBTRACT', y, 8), 60); o = n('TexWave', Vector=g, Scale=.12, Distortion=4, Detail=4, bands_direction_='Y').outputs[1]; b = n.ruido(n('Mapping', Vector=g, Scale=(.5, 1.2, 1)).outputs[0], 1.4, 8, .6)
-        esp = n.math('MULTIPLY', n.rampa(n.math('ADD', n.math('SUBTRACT', 1, n.math('DIVIDE', n.math('SUBTRACT', y, 8.4), 5)), n.math('MULTIPLY', n.math('SUBTRACT', n.ruido(g, 1.2, 8, .7), .5), 1.5)), [(.55, 0.), (.8, 1.)]), n.rampa(o, [(.3, .4), (.7, 1.)])); return pbr(n, n.mezcla(esp, n.rampa(t, [(0, '#2fc4bc'), (.2, '#0f8fb0'), (1, '#063a78')]), rgb('#ffffff')), n.math('ADD', .06, n.math('MULTIPLY', esp, .6)), n.bump(n.math('ADD', b, o), .35, .2))
-    poli([(-900, 7, -.42), (900, 7, -.42), (900, 2500, -.42), (-900, 2500, -.42)], [(0, 1, 2, 3)], material('mar', mar)); tr = mundos.m_corteza('#8a6a48'); ho = mundos.m_hoja('#2c7a22', '#8cc03a')
-    def palma(x, y, h, inc, s):
-        q = random.Random(s); g = vacio('palma', pos=(x, y, alt(x, y) - .1)); P = [Vector((inc * (i / 9) ** 1.7, 0, h * i / 9)) for i in range(10)]; tubos([[(p, .17 - .008 * i) for i, p in enumerate(P)]], tr, padre=g, seg=14); vs, fs = [], []; T = P[-1]
-        for f in range(17):
-            a = f * 2.4; L = q.uniform(2.3, 3.1); up = q.uniform(.1, .9)
-            for i in range(34):
-                t = (i + 1) / 34; d = Vector((math.cos(a), math.sin(a), 0)); c = T + d * L * t + Vector((0, 0, L * (up * t - 1.05 * t * t))); n = Vector((-d.y, d.x, 0)); l = .62 * math.sin(.35 + t * 2.6)
-                for w in (-1, 1): b = len(vs); e = c + n * w * l + d * .22 + Vector((0, 0, -.3 * l)); vs += [tuple(c - d * .035), tuple(c + d * .035), tuple(c.lerp(e, .55) + Vector((0, 0, .05)) + d * .03), tuple(e)]; fs.append((b, b + 1, b + 2, b + 3))
-        poli(vs, fs, ho, g); [esfera(.13, m_muro('#5a3a1c'), T + Vector((math.cos(i * 2) * .2, math.sin(i * 2) * .2, -.2)), padre=g, seg=14) for i in range(4)]
+    W = marino.m_agua(8.3); marino.oceano((0, 67, 0), -.44, W, 60, (3, 2), .75, 8, calma=(8, 34)); marino.lejos(-1.0, W, 126); [poli([(x * 89, 7, -.9), (x * 900, 7, -.9), (x * 900, 130, -.9), (x * 89, 130, -.9)], [(0, 1, 2, 3) if x > 0 else (3, 2, 1, 0)], W, nombre='agua_lado') for x in (-1, 1)]; marino.isla(-38, 105, 24, 11, 2, -1.2); objetos.velero((17, 58, -.4), 2.6, '#ff4a2e'); marino.gaviotas(8)
+    palma = lambda x, y, h, inc, s: marino.palma((x, y, alt(x, y) - .1), h, inc, s)
     for i, (x, y, h, n) in enumerate(((-5.2, 3, 6.4, 1.6), (-8.5, 1, 7.2, 1.1), (6.6, 4, 6, -1.7), (10, 0, 7, -.9))): palma(x, y, h, n, i)
     g = vacio('sombrilla', pos=(3.6, 2.4, 0), rot=(0, .14, 0)); cil(.025, .025, 2.3, metal('#e8e8e8'), (0, 0, 1.15), padre=g, seg=12)
     for i in range(12): a, b = i * .5236, (i + 1) * .5236; poli([(0, 0, 2.45), (math.cos(a) * 1.35, math.sin(a) * 1.35, 1.95), (math.cos(b) * 1.35, math.sin(b) * 1.35, 1.95)], [(0, 1, 2)], tela('#e8382c' if i % 2 else '#fff6e6'), g)
     caja((.95, 2, .03), tela('#2a9ad0', 'punto'), (3.5, 1.2, .05), (0, 0, .2), .01); return dict(suelo=.03)
 
 
-import fantasia
-LUGARES = dict(castillo=fantasia.castillo, cueva=fantasia.cueva, ciudad=ciudad, campo=campo, bosque=bosque, playa=playa, salon=salon, sala=sala, recamara=recamara, tribunal=tribunal, comisaria=comisaria, hospital=hospital)
+import fantasia, marino, objetos
+LUGARES = dict(mar=marino.mar, arrecife=marino.arrecife, carretera=marino.carretera, castillo=fantasia.castillo, cueva=fantasia.cueva, ciudad=ciudad, campo=campo, bosque=bosque, playa=playa, salon=salon, sala=sala, recamara=recamara, tribunal=tribunal, comisaria=comisaria, hospital=hospital)
 
 
 def crear(nombre, hora='dia', **k):
     if nombre not in LUGARES: raise ValueError(f'lugar "{nombre}" no existe; hay: ' + ', '.join(LUGARES) + '. Constrúyelo en lugares.py (ver references/lugares.md).')
-    return LUGARES[nombre](hora, **k)
+    ob = k.pop('objetos', []); I = LUGARES[nombre](hora, **k); c = I.get('centro', (0, 0))
+    for d in ob: objetos.crear(d, (c[0], c[1], I['suelo']))
+    return I

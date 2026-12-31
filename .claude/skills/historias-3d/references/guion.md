@@ -20,8 +20,11 @@ Santi (plan para todo, ninguno sale bien) · Vale (inventora, dice la verdad) ·
 ```
 - `formato`: 16:9 | 9:16. `hora`: dia | atardecer | noche. `musica`: alegre | tension | misterio | triste | no. `fx`: pop | golpe | brillo | whoosh.
 - `camara`: general | medio | cerca | bajo | alto | lado, o `{"pos": [x,y,z], "mira": [x,y,z], "lente": 35}`. `enfoca`: a quién. `temblor`: 0 a 2.
+- `objetos` de la escena (quietos) o de una toma (con movimiento): `{"tipo": "auto", "modelo": "deportivo", "color": "#ff1f2e", "raya": "#ffffff", "x": 2, "y": 4, "giro": -100}`. En una toma suma `"hacia": [dx, dy], "en": segundos` y el auto avanza con las llantas girando. `giro` 0 mira a la derecha y -90 a la cámara. Lista completa en `lugares.md`.
+- `tono` de la escena: alegre (lo normal) | aventura | magico | tension | misterio | triste. Cambia color y contraste; si falta, sale de la música.
+- `contorno` (0 a 1, normal 0.35): luz alrededor de los personajes. `calidad` del episodio: rapida | pro | cine.
 - `contador` (marcador fijo arriba a la izquierda) y `cartel` (letrero grande): ver `retos.md`.
 - `expr` (también lista con tiempos): neutral feliz risa triste llora enojo susto pena duda orgullo serio decidido malvado amor dormido panico.
 - `accion`: quieto hablar saludar caminar correr brincar celebrar senalar pensar cruzado cadera reir llorar asustado enojado salir triste poder saludo_militar caer. Para moverse: `"hacia": [dx, dy], "en": segundos`.
 - Metros: x derecha, y hacia el fondo. Sin `x`, los actores se reparten solos.
-- El fondo de cada toma es fijo; el movimiento de cámara es acercamiento y temblor.
+- El fondo de cada toma es fijo, menos el agua, que se mueve sola; el movimiento de cámara es acercamiento y temblor.

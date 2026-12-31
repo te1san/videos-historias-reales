@@ -8,5 +8,5 @@ Decides qué se ve en cada segundo.
 5. Acerca despacio (`zoom` [1, 1.07]) y guarda `temblor` y acercamientos fuertes para 3 o 4 momentos.
 6. La primera toma ya tiene acción y cara. Nunca un paisaje vacío.
 
-**Límites de hoy:** el fondo de cada toma es fijo y la cámara no viaja; los personajes no agarran objetos ni se tocan. Resuélvelo con cortes, reacciones y sonido fuera de cuadro, o avisa que hay que construirlo.
+**Límites de hoy:** el fondo de cada toma es fijo (solo se mueven el agua y los `objetos` de la toma) y la cámara no viaja; los personajes no agarran objetos ni se tocan. Resuélvelo con cortes, reacciones y sonido fuera de cuadro, o avisa que hay que construirlo.
 **Entrega:** `canal-3d/episodios/<nombre>.json` y una foto por toma con `--foto`.
