@@ -4,11 +4,11 @@
   "piel": "#ffcfa8",
   "ojos": "#7a3f14",
   "ojos2": "#2b1408",
-  "cejas": "#5a2208",
+  "cejas": "#43200c",
   "pelo": {
    "estilo": "picos",
-   "color": "#a33a0a",
-   "color2": "#e8661c"
+   "color": "#4a1f08",
+   "color2": "#a85c22"
   },
   "ropa": {
    "torso": "#0b6f73",

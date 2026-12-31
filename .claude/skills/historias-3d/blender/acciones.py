@@ -22,7 +22,7 @@ def accion(n, t, dur=3, fase=0):
     elif n == 'celebrar': m(brazoD=(165 + 10 * S(t, 2.4), 18, 0), brazoI=(165 - 10 * S(t, 2.4), -18, 0), codoD=20, codoI=20, cabeza=(10, 6 * S(t, 1.2), 0)); b['alto'] = .09 * abs(S(t, 1.2))
     elif n == 'senalar': m(brazoD=(88, 0, -10 + 2 * S(t, 1.5)), codoD=0, torso=(-5, 0, 10), brazoI=(-10, -12, 0), codoI=40)
     elif n == 'pensar': m(brazoD=(58, 0, 34), codoD=112, brazoI=(38, 0, -44), codoI=80, cabeza=(8, 9 + 2 * S(t, .4), 10))
-    elif n == 'cruzado': m(brazoD=(46, 0, 44), codoD=74, brazoI=(38, 0, -44), codoI=78, cabeza=(4, 0, 6 * S(t, .3)), torso=(4, 0, 0))
+    elif n == 'cruzado': m(brazoD=(66, 0, 0), codoD=(88, 0, 68), brazoI=(48, 0, 0), codoI=(88, 0, -68), cabeza=(4, 0, 6 * S(t, .3)), torso=(4, 0, 0))
     elif n == 'cadera': m(brazoD=(-14, 32, 0), codoD=(74, 0, 42), brazoI=(-14, -32, 0), codoI=(74, 0, -42), torso=(4, 0, 0))
     elif n == 'reir': q = abs(S(t, 2.6)); m(brazoD=(40, 0, 26), codoD=86, brazoI=(40, 0, -26), codoI=86, torso=(6 - 9 * q, 0, 0), cabeza=(14 - 8 * q, 0, 0)); b['alto'] = .02 * q
     elif n == 'llorar': q = S(t, 2.8); m(brazoD=(98, 0, 24), codoD=106, brazoI=(98, 0, -24), codoI=106, torso=(-10 + 2 * q, 0, 0), cabeza=(-10 + 3 * q, 0, 3 * q))

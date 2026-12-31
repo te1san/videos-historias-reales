@@ -80,14 +80,13 @@ def pelo(p, cab, gorro):
             L.append((P, w * U(.85, 1.2), g))
     k = .45 if gorro else 1
     if e == 'picos':
-        fl = lambda a: .1 + .05 * math.cos(a * 5) if abs(a) < .95 else (-.32 if abs(a) < 1.7 else -.72)
-        capa(26, 40, fl, .05, .2, .1, .2 * k, .05); capa(20, 62, lambda a: fl(a) + .32, .1, .23, .12, .3, .08) if not gorro else None
-        if not gorro:
-            capa(16, 66, lambda a: .5, .12, .23, .13, .3, .12, giro=.4)
-            for fy in range(4):
-                for fx in range(4):
-                    x = (fx - 1.5) / 1.5 + U(-.12, .12); y = (fy - 1.5) / 1.5 + U(-.1, .1); b = Vector((x * .42, y * .4, HZ - .02)); d = Vector((x * .42 + .08, y * .22 - .16, .62 - .16 * abs(x) - .06 * abs(y))) * U(.8, 1.2)
-                    L.append(([b, b + Vector((d.x * .1, .1, .26)), b + Vector((d.x * .5, d.y * .3 + .04, .5)), b + d], .2, .13))
+        fl = lambda a: .12 + .07 * math.cos(a * 4.3 + .6) if abs(a) < .95 else (-.34 if abs(a) < 1.7 else -.74)
+        capa(24, 40, fl, .05, .22, .11, .22 * k, .05, giro=.3); capa(17, 60, lambda a: fl(a) + .2, .1, .27, .14, .34 * k, .08, giro=.45)
+        if not gorro:  # volumen despeinado: capas que nacen en la coronilla y abren hacia afuera
+            capa(14, 76, lambda a: .42, .17, .29, .16, .4, .15, giro=.6); capa(10, 84, lambda a: .72, .27, .3, .17, .36, .2, giro=.7)
+            for i in range(9):
+                a = i / 9 * math.tau + U(-.25, .25); q = .16 + .2 * (i % 3) / 2; b = Vector((math.sin(a) * q, .06 + math.cos(a) * q, HZ + .1)); d = Vector((math.sin(a) * .34 + .16, math.cos(a) * .26 - .1, .34 * U(.8, 1.25)))
+                L.append(([b + Vector((0, 0, -.12)), b + Vector((d.x * .1, d.y * .1, .24)), b + Vector((d.x * .55, d.y * .55, .36)), b + d], .25, .15))
     elif e == 'bob':
         fl = lambda a: .12 if abs(a) < .8 else (-.35 if abs(a) < .98 else -.92)
         def larga(n, w, off, corte):

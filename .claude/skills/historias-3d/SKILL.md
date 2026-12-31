@@ -1,6 +1,6 @@
 ---
 name: historias-3d
-description: Motor del canal "Santi historia 3D". Convierte una idea o un guion en una historia animada 3D con acabado de película, usando siempre a los personajes fijos (Santi, Vale, Taco el ajolote, Bruno, Doña Chelo, Director Cuadros), vestidos según su papel y en lugares 3D realistas, con voces de ElevenLabs y subtítulos de una palabra. Úsala siempre que el usuario dé una idea de contenido, un guion o un tema para su canal, o pida un Short, un video largo, una escena, una imagen, una miniatura, un traje, un personaje o un lugar nuevo, o un video de reto tipo MrBeast en 3D, aunque no nombre la skill.
+description: Motor del canal "Santi historia 3D". Convierte una idea o un guion en una historia animada 3D con acabado de película, usando siempre a los personajes fijos (Santi, Vale, Taco el ajolote, Bruno, Doña Chelo, Director Cuadros), vestidos según su papel y en lugares 3D realistas, con voces de ElevenLabs y subtítulos de una palabra. Úsala siempre que el usuario dé una idea de contenido, un guion o un tema para su canal, o pida un Short, un video largo, una escena, una imagen, una miniatura, un traje, un personaje o un lugar nuevo, o un video de reto tipo MrBeast en 3D, o llame a un especialista del equipo (diseñador, guionista, director, SEO, analista…), aunque no nombre la skill.
 ---
 
 # Historias 3D: de una idea a un video
@@ -13,6 +13,9 @@ El usuario da solo la idea o el guion. Todo lo demás lo decides tú con estas r
 - **Referencias:** @Frabyesp y @maaresitoR marcan el nivel y el formato. No copies sus personajes, historias, logos ni escenarios.
 - No uses nada de la carpeta `videos/` (proyecto anterior). No uses vidIQ para generar imágenes salvo que lo pida.
 - Contenido apto para todo público; los personajes son menores: nada sexualizado.
+
+## El equipo
+Trabaja como un equipo de diez especialistas (`equipo/README.md`). Antes de cada parte lee el archivo de quien la hace: `productor`, `guionista`, `escenografo`, `director`, `animador`, `sonido`, `disenador`, `seo`, `revisor`, `analista`. Tú haces todos los papeles; si el usuario pide solo a uno, trabaja solo ese.
 
 ## Pasos
 1. `scripts/instalar.sh` (deja Blender en `~/.cache/historias3d/blender/venv/bin/python`, abajo `PY`).
@@ -30,4 +33,4 @@ Trabaja dentro de `blender/`. Corre una sola toma a la vez: cada una ya usa todo
 La clave vive en el entorno (Network secret `api.elevenlabs.io`, header `xi-api-key`); nunca la pidas en el chat. Si `assets/voces.json` no tiene `voice_id`, corre `voces.py listar`, propón una voz por personaje y guarda la que elija.
 
 ## Publicar
-No subas ni publiques nada en YouTube sin que lo pida. Entrega también título, descripción y texto de miniatura (1 a 4 palabras grandes).
+No subas ni publiques nada en YouTube sin que lo pida. Entrega también título y descripción (`equipo/seo.md`) y la miniatura con el estilo del banner (`equipo/disenador.md`, `blender/miniatura.py`), sin gastar créditos de vidIQ.
