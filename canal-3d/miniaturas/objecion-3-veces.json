@@ -1,5 +1,1 @@
-{"lugar":"pueblo","hora":"atardecer","acento":"#ffb02e","contra":"#d65cff","efectos":["rayos","chispas","velocidad",{"portal":[0.40,0.52,1.05]}],
- "objetos":[{"tipo":"gallina","x":0.40,"y":0.62,"alto":0.42,"giro":-25,"atras":true}],
- "actores":[{"quien":"santi","expr":"panico","accion":"asustado","plano":"busto","x":0.17,"alto":0.80,"y":1.03,"giro":14,"inclina":-10},
-            {"quien":"taco","expr":"enojo","accion":"quieto","plano":"cara","x":0.755,"alto":1.0,"y":1.06,"giro":-10}],
- "texto":[{"t":"¡REGRÉSALO!","x":0.36,"y":0.14,"tam":0.2,"giro":-3}]}
+{"fondo": "banner", "acento": "#ffb02e", "contra": "#d65cff", "desenfoque": 3, "centro": [0.5, 0.4], "efectos": ["rayos", "velocidad", "chispas", {"portal": [0.5, 0.42, 0.95]}], "actores": [{"quien": "taco", "expr": "enojo", "accion": "senalar", "plano": "busto", "x": 0.5, "alto": 0.66, "y": 0.8, "giro": 0, "atras": true}, {"quien": "santi", "expr": "panico", "accion": "asustado", "plano": "cara", "x": 0.2, "alto": 1.02, "y": 1.0, "giro": 20, "inclina": -8}], "objetos": [{"tipo": "gallina", "x": 0.8, "y": 1.27, "alto": 1.36, "giro": -34, "inclina": 6, "brillo": "#ff3a5a"}], "texto": [{"t": "¡REGRÉSALO!", "x": 0.5, "y": 0.88, "tam": 0.235, "giro": -2}], "tinteF": 0.05}

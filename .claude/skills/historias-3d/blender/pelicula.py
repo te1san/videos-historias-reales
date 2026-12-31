@@ -157,7 +157,8 @@ def toma(T, i, esc, I, mundo):
     for k in range(N):
         t = k / DIB if not FOTO else dur * .5
         for j, A_ in enumerate(acs):
-            d = A_.d; ac, ta = plan(d.get('accion', 'hablar' if A_.p['id'] == hab and T.get('texto') else 'quieto'), t); po, ex = acciones.accion(ac, t - ta, dur, j * .37); A_.pose(**po)
+            d = A_.d; ac, ta = plan(d.get('accion', 'hablar' if A_.p['id'] == hab and T.get('texto') else 'quieto'), t); po, ex = acciones.accion(ac, t - ta + (T.get('previo', .1) if not ta else 0), dur, j * .37)  # entra al corte con el gesto ya empezado
+            A_.pose(**po)
             v = Vector((0, 0, 0)); h = d.get('hacia')
             if h: u = min(1, t / d.get('en', dur)); v = Vector((h[0], h[1], 0)) * u
             A_.raiz.location = A_.ini + v + Vector((ex.get('dx', 0), 0, 0)); g = A_.g0 + ex.get('giro', 0)
@@ -167,7 +168,8 @@ def toma(T, i, esc, I, mundo):
             if A_.p['id'] == hab and not d.get('callado'):
                 for w, a, b in P:
                     if a <= t < b: hb = .35 + .65 * abs(math.sin((t - a) * 17 + len(w)))
-            tb = (t + j * 1.3) % 3.1; A_.cara(plan(d.get('expr', 'neutral'), t)[0], hb, 1 if tb < .1 else 0)
+            tb = (t + 1.1 + i * .37 + j * 1.3) % 3.1 if t > .2 else 1;  # nunca empieza un corte parpadeando
+            A_.cara(plan(d.get('expr', 'neutral'), t)[0], hb, 1 if tb < .1 else 0)
         for g, p0, h, en, ru, br in objs:
             if h: u = min(1, t / en); g.location = p0 + Vector((h[0], h[1], br * abs(math.sin(t * 9)) if u < 1 else 0)) * 1 - Vector((h[0], h[1], 0)) * (1 - u); g.rotation_euler.y = (br > 0 and u < 1) * .16 * math.sin(t * 18); [setattr(q, 'rotation_euler', (0, math.hypot(h[0], h[1]) * u / max(.1, q.location.z), 0)) for q in ru]
         encuadre(acs, [q[0] for q in objs]); f = f'{TMP}/{i:03d}-{cl}-a.png'; _t = time.time(); escena.render(f); RELOJ[0] += time.time() - _t; capa = Image.open(f).convert('RGBA'); capa = capa if capa.size == (W, H) else capa.resize((W, H), Image.LANCZOS); capa = suave(capa); fr = look.pegar(viva.cuadro(t) if viva else bg, capa, esc.get('brillo', look.BRILLO[hr]), co); fr = look.acabado(fr, to, .35 if bpy.context.scene.get('juego') else 1)  # una vez por dibujo

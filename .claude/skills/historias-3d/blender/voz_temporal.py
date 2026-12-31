@@ -1,5 +1,7 @@
 """Voces temporales gratis (Kokoro, Apache 2.0) mientras no haya clave de ElevenLabs. Mismo formato que voces.py.
-  ~/.cache/historias3d/voz/venv/bin/python voz_temporal.py episodio.json carpeta"""
+  ~/.cache/historias3d/voz/venv/bin/python voz_temporal.py episodio.json carpeta
+Instalar (una vez por sesión nueva): python3 -m venv ~/.cache/historias3d/voz/venv && ~/.cache/historias3d/voz/venv/bin/pip install 'sherpa-onnx<2' numpy soundfile
+De https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models baja kokoro-multi-lang-v1_0.tar.bz2 a ~/.cache/historias3d/voz/kokoro; de la etiqueta asr-models, el modelo NeMo transducer que entiende español a ~/.cache/historias3d/voz/oido (mide cada palabra)."""
 import sys, os, json, hashlib, subprocess, re, difflib, wave
 import numpy as np, sherpa_onnx as so
 C = os.path.expanduser('~/.cache/historias3d/voz/'); EP = json.load(open(sys.argv[1])); OUT = sys.argv[2] + '/audio'; os.makedirs(OUT, exist_ok=True); SR = 24000; VER = 2

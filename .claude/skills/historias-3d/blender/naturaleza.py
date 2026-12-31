@@ -96,7 +96,19 @@ def ave(p, c, alto=.42, pecho=None, cola=None, cresta='#e01f1f', pico='#f2a21f',
 
 
 @cosa('gallina', grupo=A_)
-def _(p, color='#b8622a'): ave(p, color, .42, '#d98f4a', '#3a2016', ala='#8f4318')
+def _(p, color='#fffaf0', cola='#ffd9a0', enojada=True):
+    """Gallina de bloques, propia del canal: blanca, cresta roja y cejas de villana."""
+    b, w, ro, na, ne = (plastico(c, .42) for c in (color, '#ffffff', '#ff2436', '#ffa51f', '#17120f')); q = plastico(cola, .45)
+    p.c((.24, .3, .19), b, (0, .02, .2), r=.055); p.c((.19, .16, .24), b, (0, -.1, .31), r=.05)  # cuerpo y cabeza
+    for s in (-1, 1):
+        p.c((.035, .2, .12), q, (s * .13, .03, .215), (-.15, 0, s * .06), r=.017); p.c((.03, .12, .07), b, (s * .142, .06, .19), (-.15, 0, s * .06), r=.014)
+        p.c((.062, .012, .07), w, (s * .048, -.182, .345), r=.006); p.c((.03, .012, .042), ne, (s * .042, -.189, .34), r=.005); p.c((.01, .008, .012), w, (s * .042 - .007, -.196, .352), r=.002)
+        if enojada: p.c((.078, .016, .02), ne, (s * .05, -.192, .39), (0, -s * .42, 0), r=.006)
+        p.c((.028, .028, .11), na, (s * .055, .02, .07), r=.008); p.c((.075, .1, .022), na, (s * .055, -.005, .011), r=.009)
+        p.c((.034, .02, .06), ro, (s * .02, -.187, .248), (0, 0, 0), r=.009)
+    p.c((.075, .075, .035), na, (0, -.212, .3), (.12, 0, 0), r=.011); p.c((.06, .05, .02), plastico('#e07f10', .45), (0, -.2, .277), (-.12, 0, 0), r=.008)
+    for i, (y, h) in enumerate(((-.155, .05), (-.11, .075), (-.062, .055))): p.c((.036, .046, h), ro, (0, y, .43 + h / 2 - .012), r=.014)
+    for i, a in enumerate((-.9, -.55, -.2)): p.c((.07 - i * .008, .045, .17), q if i % 2 else b, (0, .17 + (2 - i) * .012, .27 + i * .028), (a, 0, 0), r=.018)
 @cosa('gallo', grupo=A_)
 def _(p): ave(p, '#b5341a', .55, '#f0a030', '#12403a', cuello=.17, larga=.22, ala='#6a1f12')
 @cosa('pato', grupo=A_)

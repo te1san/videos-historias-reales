@@ -11,7 +11,7 @@ import sys, os, json, math, random, tempfile
 A = [a for a in sys.argv[1:] if a[:2] != '--']; M = json.load(open(A[0])); OUT = os.path.abspath(A[1]); RAP = '--rapido' in sys.argv
 import numpy as np, resvg_py, io
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
-W, H = 1280, 720; TMP = tempfile.mkdtemp(); AQUI = os.path.dirname(os.path.abspath(__file__)); ACE = M.get('acento', '#ffb02e'); FT = os.path.expanduser('~/.cache/historias3d/fuentes/titulo.ttf'); rnd = random.Random(M.get('semilla', 7))
+W, H = M.get('tam_px', [1280, 720]); TMP = tempfile.mkdtemp(); AQUI = os.path.dirname(os.path.abspath(__file__)); ACE = M.get('acento', '#ffb02e'); FT = os.path.expanduser('~/.cache/historias3d/fuentes/titulo.ttf'); rnd = random.Random(M.get('semilla', 7))
 hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 def buscar(f): return next((p for p in (f, os.path.join(os.path.dirname(os.path.abspath(A[0])), f)) if os.path.exists(p)), f)
 def llenar(im): k = max(W / im.width, H / im.height); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); x, y = (im.width - W) // 2, (im.height - H) // 2; return im.crop((x, y, x + W, y + H))
@@ -57,7 +57,7 @@ def poner(im, a, cap):
     g = al.filter(ImageFilter.MaxFilter(7)); luzc = Image.new('RGB', (W, H), hx(a.get('brillo', ACE)))
     for r, k in ((30, .75), (9, .95)): im = Image.composite(ImageChops.screen(im, luzc), im, g.filter(ImageFilter.GaussianBlur(r)).point(lambda v, k=k: int(v * k)))
     borde = ImageChops.subtract(al.filter(ImageFilter.MaxFilter(5)), al).filter(ImageFilter.GaussianBlur(.8)); im.paste(Image.new('RGB', (W, H), tuple(min(255, v + 90) for v in hx(a.get('brillo', ACE)))), (0, 0), borde)
-    rgb_ = ImageEnhance.Color(cap2.convert('RGB')).enhance(1.22); rgb_ = ImageEnhance.Contrast(rgb_).enhance(1.06); im.paste(rgb_, (0, 0), al); return im
+    gm = M.get('gama', 1.3); rgb_ = cap2.convert('RGB').point([round(255 * (v / 255) ** gm) for v in range(256)] * 3); rgb_ = ImageEnhance.Color(rgb_).enhance(1.25); rgb_ = ImageEnhance.Contrast(rgb_).enhance(1.06); im.paste(rgb_, (0, 0), al); return im
 
 
 # ---------- efectos ----------
@@ -158,7 +158,7 @@ else:
         b = Image.open(buscar(M.get('banner', AQUI + '/../../../../canal-3d/marca/banner-youtube-2560x1440.jpg'))).convert('RGB'); k = b.width / 2560; im = llenar(b.crop(tuple(int(v * k) for v in (840, 0, 1720, 495))))
     elif M.get('fondo'): im = llenar(Image.open(buscar(M['fondo'])).convert('RGB'))
     else: im = fondo3d()
-    im = ImageEnhance.Color(im.filter(ImageFilter.GaussianBlur(M.get('desenfoque', 2.2)))).enhance(1.25); im = Image.blend(im, ImageChops.screen(im, Image.new('RGB', (W, H), hx(M.get('tinte', '#5a2a90')))), M.get('tinteF', .22)); im = efectos(im, False)
+    im = ImageEnhance.Color(im.filter(ImageFilter.GaussianBlur(M.get('desenfoque', 2.2)))).enhance(1.25); im = Image.blend(im, ImageChops.screen(im, Image.new('RGB', (W, H), hx(M.get('tinte', '#5a2a90')))), M.get('tinteF', .22)); fo = M.get('oscuro', 1.25); im = im.point([round(255 * (v / 255) ** fo) for v in range(256)] * 3); im = efectos(im, False)
     for n, a in enumerate(sorted(M.get('objetos', []) + M.get('actores', []), key=lambda q: not q.get('atras'))): im = poner(im, a, objeto3d(a, n) if 'tipo' in a else actor3d(a, n))
     im = acabado(efectos(im, True)).filter(ImageFilter.UnsharpMask(1.2, 60, 2))
 for t in M.get('texto', []): im = letras(im, t)

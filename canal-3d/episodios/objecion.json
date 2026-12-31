@@ -24,6 +24,7 @@
      ],
      "fx": "golpe",
      "temblor": 1.4,
+     "previo": 0.3,
      "zoom": [
       1.05,
       1.25

@@ -1,5 +1,5 @@
 """Une las tomas con voz, música y efectos: python montar.py episodio.json carpeta [--sin-musica] -> carpeta/video.mp4
-Música y efectos se generan aquí (sin derechos de terceros). "musica" por escena: alegre | tension | misterio | triste | no. "fx" por toma: golpe | brillo | pop | whoosh."""
+Música y efectos se generan aquí (sin derechos de terceros). "musica" por escena: alegre | tension | misterio | triste | no. "fx" por toma: golpe | brillo | pop | whoosh | splash | gallina | risas (o una lista). Una toma con "rebobina" se crea aquí sola."""
 import sys, os, json, glob, subprocess, wave
 import numpy as np
 EP = json.load(open(sys.argv[1])); OUT = sys.argv[2]; SR = 44100; T = [(e, t) for e in EP['escenas'] for t in e['tomas']]; V = []
@@ -24,14 +24,14 @@ def rebobina(i, t):
             for a in range(26): A = a * 2.4 + u * 3; s0 = rr * (1.15 + .5 * ((a * .37 + u * 1.5) % 1)); z0 = 3 + a % 4; d.ellipse((cx + math.cos(A) * s0 - z0, cy + math.sin(A) * s0 - z0, cx + math.cos(A) * s0 + z0, cy + math.sin(A) * s0 + z0), fill=c2)
             gl = o.resize((W // 6, H // 6)).filter(ImageFilter.GaussianBlur(W / 180)).resize((W, H), Image.BICUBIC); im = ImageChops.screen(ImageChops.screen(im, gl), o)
         if C and q > .3:
-            d = ImageDraw.Draw(im); num = C['de'] if u < .55 else C['a']; b = 1 + .35 * math.exp(-max(0, u - .55) * 18) * (u >= .55); f1, f2 = ImageFont.truetype(FT, int(R * .95 * b)), ImageFont.truetype(FT, int(R * .23)); d.text((cx, cy), str(num), font=f1, anchor='mm', fill='white' if u < .55 else '#ffd23f', stroke_width=16, stroke_fill='#3a1466'); d.text((cx, cy + R * 1.36), C['titulo'], font=f2, anchor='mm', fill='white', stroke_width=9, stroke_fill='#3a1466')
+            d = ImageDraw.Draw(im); num = C['de'] if u < .55 else C['a']; b = 1 + .35 * math.exp(-max(0, u - .55) * 18) * (u >= .55); f1, f2 = ImageFont.truetype(FT, int(R * .95 * b)), ImageFont.truetype(FT, int(R * .23)); d.text((cx, cy), str(num), font=f1, anchor='mm', fill='white' if u < .55 else '#ffd23f', stroke_width=16, stroke_fill='#3a1466'); d.text((cx, cy - R * 1.36), C['titulo'], font=f2, anchor='mm', fill='white', stroke_width=9, stroke_fill='#3a1466')
         p.stdin.write(im.tobytes())
     p.stdin.close(); p.wait(); return f
 
 
 for i in range(len(T)):
     if 'rebobina' in T[i][1]: V.append(rebobina(i, T[i][1])); T[i][1].setdefault('fx', 'rebobina'); continue
-    q = sorted(glob.glob(f'{OUT}/tomas/{i:03d}-*.mp4'), key=os.path.getmtime)
+    q = sorted([f for f in glob.glob(f'{OUT}/tomas/{i:03d}-*.mp4') if '.p.mp4' not in f], key=os.path.getmtime)
     if not q: sys.exit(f'Falta dibujar la toma {i}')
     V.append(q[-1])
 D = [float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout) for f in V]; INI = np.concatenate([[0], np.cumsum(D)]); tot = INI[-1]; mus = np.zeros(int(tot * SR) + SR * 3); fx = mus.copy(); voz = mus.copy(); r = np.random.default_rng(4)
@@ -90,4 +90,4 @@ for i, (e, t) in enumerate(T):
     if os.path.exists(f): pon(voz, INI[i], np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.int16) / 32768)
 hay = np.abs(voz).max() > 0; env = np.convolve(np.abs(voz), np.ones(6000) / 6000, 'same'); duck = 1 - .62 * np.clip(env / .05, 0, 1); m = voz * 1.0 + mus * duck * (.62 if hay else .9) + fx * .7; m = np.tanh(m[:int(tot * SR)] * 1.1); w = wave.open(OUT + '/mezcla.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32000).astype(np.int16).tobytes()); w.close()
 open(OUT + '/lista.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in V)); vert = EP.get('formato') == '9:16'
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', OUT + '/lista.txt', '-i', OUT + '/mezcla.wav', '-vf', f'scale={"1080:1920" if vert else "1920:1080"}:flags=lanczos', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT + '/video.mp4'], check=True); print(f'{OUT}/video.mp4  {tot:.1f}s', '' if hay else ' (SIN voces todavía)')
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', OUT + '/lista.txt', '-i', OUT + '/mezcla.wav', '-vf', f'scale={"1080:1920" if vert else "1920:1080"}:flags=lanczos', '-c:v', 'libx264', '-crf', '18', '-preset', os.environ.get('PRESET', 'medium'), '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT + '/video.mp4'], check=True); print(f'{OUT}/video.mp4  {tot:.1f}s', '' if hay else ' (SIN voces todavía)')

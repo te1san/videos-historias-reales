@@ -17,6 +17,10 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Que se hagan pruebas o videos sin que los pida.
 
 ## Lo aprendido
+- Los animales con plumas o pelo "real" se ven pelones junto a personajes de bloques. La gallina de bloques con cejas de villana combina y da risa; los demás animales conviene hacerlos igual.
+- En vertical, un objeto a más de 1.3 m del centro se sale de cuadro.
+- Un corte nunca debe empezar con los ojos cerrados: ya lo evita `pelicula.py`.
+- Para revisar ritmo y sonido antes de dibujar: fotos de cada toma (`--foto --borrador`) y `montar.py` con ellas.
 - Color puro + cielo pintado + muchas luces acerca más al estilo de sus referencias que agregar textura.
 - El halo del sol y la saturación del acabado se suman: en ciudades de juego el acabado va a un tercio.
 - Brazos estirados hacia la cámara se ven como bloques; no usarlos en miniaturas.

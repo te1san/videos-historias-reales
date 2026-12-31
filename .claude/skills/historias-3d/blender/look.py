@@ -22,9 +22,15 @@ def acabado(im, t='alegre', color=1.):
     return Image.fromarray((np.clip(a * _v[W, H, vi], 0, 1) * 255).astype('uint8')).filter(ImageFilter.UnsharpMask(W / 1300, 55, 2))
 
 
+def orilla(al):
+    """Alisa el borde dentado que deja dibujar con pocas muestras. Las sombras suaves no se tocan."""
+    W = al.width; q = al.resize((al.width // 2, al.height // 2), Image.BILINEAR); zona = ImageChops.subtract(q.filter(ImageFilter.MaxFilter(5)), q.filter(ImageFilter.MinFilter(5))).point(lambda v: 255 if v > 150 else 0).filter(ImageFilter.MaxFilter(3)).resize(al.size)
+    lisa = al.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(W / 500)).point(lambda v: max(0, min(255, int((v - 138) * 2.3 + 128)))); return Image.composite(lisa, al, zona)
+
+
 def pegar(bg, capa, color='#fff4cf', f=.35):
     """Pone a los personajes sobre el fondo con más color, enfoque y un contorno de luz fino, como en las miniaturas. f = 0 lo apaga."""
-    al = capa.getchannel('A'); rgb = capa.convert('RGB')
+    al = orilla(capa.getchannel('A')); rgb = capa.convert('RGB')
     if f:
         W, H = bg.size; m = al.point(lambda v: 255 if v > 248 else 0); q = m.resize((W // 4, H // 4), Image.BILINEAR); g = q.filter(ImageFilter.GaussianBlur(W / 210)).resize((W, H), Image.BICUBIC); fino = m.filter(ImageFilter.GaussianBlur(W / 900))
         bg = Image.composite(ImageChops.screen(bg, Image.new('RGB', (W, H), hx(color))), bg, ImageChops.lighter(g.point(lambda v: int(v * f * .75)), fino.point(lambda v: int(v * min(1, f * 1.5)))))

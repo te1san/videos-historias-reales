@@ -28,7 +28,7 @@ Al empezar cualquier trabajo lee `references/bitacora.md`: son los gustos del us
 3. **Revisa lo que falta** en `assets/trajes.json` y `LUGARES` (`blender/lugares.py`) y la biblioteca de cosas y ciudades (`references/estilo-juego.md`). Para crear, lee `references/lugares.md`. Prueba con `PY ver_lugar.py lugar foto.png dia 640 12` y mira la foto antes de seguir.
 4. Escribe `canal-3d/episodios/<nombre>.json`.
 5. **Fotos primero:** `PY pelicula.py episodio.json salida --foto` da una imagen por toma. Míralas, corrige y enséñaselas al usuario. No animes hasta que pida el video: tarda mucho más.
-6. **Voces:** `PY voces.py episodio.json salida`. Gasta caracteres de su cuenta de ElevenLabs; hazlo con el guion ya aprobado.
+6. **Voces:** `PY voces.py episodio.json salida`. Gasta caracteres de su cuenta de ElevenLabs; hazlo con el guion ya aprobado. Si todavía no hay clave, usa las voces temporales gratis: `~/.cache/historias3d/voz/venv/bin/python voz_temporal.py episodio.json salida` (dice al inicio cómo se instalan) y avisa que son temporales.
 7. **Animar:** `PY pelicula.py episodio.json salida` (en segundo plano; retoma donde quedó; `--solo=2,3` para tomas sueltas, `--borrador` para ver movimiento, `--calidad=rapida|pro|cine`; lo normal es `pro`).
 8. **Montar:** `PY montar.py episodio.json salida` da `video.mp4`. Revisa cuadros del video antes de entregarlo.
 
