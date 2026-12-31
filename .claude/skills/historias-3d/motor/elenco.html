@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Fredoka;font-weight:700;src:url(/node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2)}body{margin:0}canvas{width:1920px;height:1080px}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import {crearPersonaje} from './personajes.js';import {crearSet} from './escenarios.js';import {crearRender} from './luz.js';
+await document.fonts.load('700 20px Fredoka');const P=await (await fetch('/assets/personajes.json')).json();const R=crearRender(1920,1080);document.body.append(R.r.domElement);const s=crearSet('salon');const q=new URLSearchParams(location.search);
+const pon=(k,x,z,e,ry=0,y=0,br=[-.1,.1,0,0])=>{const a=crearPersonaje(P[k]);a.position.set(x,y,z);a.rotation.y=ry;const u=a.userData;u.cara.poner(e,0,false);u.bR.rotation.set(br[2],0,br[0]);u.bL.rotation.set(br[3],0,br[1]);s.add(a);return a};
+if(q.get('v')=='2'){pon('santi',-1.9,3,'susto',.35,0,[-.5,.5,-.6,-.6]);pon('vale',2.3,3,'risa',-.4,0,[-.1,.25,0,-2.6]);pon('taco',.1,4.4,'serio',0,2.9);R.cam.position.set(0,5.4,17);R.cam.lookAt(0,4.3,0)}
+else{[['cuadros',-10,'enojo'],['bruno',-6,'orgullo'],['santi',-1.9,'feliz'],['taco',1.5,'serio'],['vale',4.9,'risa'],['chelo',9,'feliz']].forEach(([k,x,e])=>pon(k,x,3,e,-x*.03,k=='taco'?1.6:0));R.cam.position.set(0,5.2,27);R.cam.lookAt(0,4,0);R.cam.fov=28;R.cam.updateProjectionMatrix()}
+const t=performance.now();R.pintar(s);R.r.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4));console.log('ms',performance.now()-t);R.pintar(s);const t2=performance.now();for(let i=0;i<3;i++)R.pintar(s);R.r.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4));console.log('ms/cuadro',(performance.now()-t2)/3);window.listo=true;
+</script>

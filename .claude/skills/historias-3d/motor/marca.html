@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Fredoka;font-weight:700;src:url(/node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2)}
+@font-face{font-family:Lucky;src:url(/node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2)}body{margin:0}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><canvas id=f></canvas>
+<script type=module>
+import * as T from 'three';import {crearPersonaje,textura,malla,material,caja} from './personajes.js';import {crearSet} from './escenarios.js';import {crearRender} from './luz.js';
+await document.fonts.load('700 20px Fredoka');await document.fonts.load('20px Lucky');const P=await (await fetch('/assets/personajes.json')).json();const v=new URLSearchParams(location.search).get('v');
+const perfil=v=='perfil',W=perfil?1600:2560,H=perfil?1600:1440,R=crearRender(W,H);let s;
+const pon=(k,x,z,e,o={})=>{const a=crearPersonaje(P[k]);a.position.set(x,o.y||0,z);a.rotation.set(0,o.ry||0,o.rz||0);const u=a.userData;u.cara.poner(e,o.h||0,false);u.bR.rotation.set(...(o.R||[0,0,-.12]));u.bL.rotation.set(...(o.L||[0,0,.12]));u.pR.rotation.x=o.pR||0;u.pL.rotation.x=o.pL||0;u.cabeza.rotation.set(...(o.c||[0,0,0]));s.add(a);return a};
+if(perfil){
+ s=new T.Scene();s.userData.ambiente=.6;const t=textura('sol',1024,1024,(g,w)=>{const q=g.createRadialGradient(512,512,40,512,512,720);q.addColorStop(0,'#ffe25a');q.addColorStop(1,'#ff8a1f');g.fillStyle=q;g.fillRect(0,0,w,w);g.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<18;i++){const a=i/18*6.2832;g.beginPath();g.moveTo(512,512);g.lineTo(512+Math.cos(a)*1000,512+Math.sin(a)*1000);g.lineTo(512+Math.cos(a+.17)*1000,512+Math.sin(a+.17)*1000);g.fill()}});s.background=t;
+ s.add(new T.HemisphereLight('#fff','#ffc08a',.8));const d=new T.DirectionalLight('#fff3dd',2.3);d.position.set(-5,9,12);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.normalBias=.03;d.shadow.radius=5;s.add(d);const c=new T.DirectionalLight('#7fe0ff',2.2);c.position.set(6,5,-6);s.add(c);
+ pon('santi',-.35,0,'feliz',{h:3,ry:.14,c:[0,0,.06],L:[-.3,0,.35],R:[-.2,0,-.2]});pon('taco',1.75,.95,'serio',{y:2.75,ry:-.3,rz:-.08}).scale.setScalar(.86);R.cam.fov=24;R.cam.position.set(.72,5.0,14.6);R.cam.lookAt(.72,4.6,0);
+}else{
+ s=crearSet('calle');s.children[0].children.filter(o=>Math.abs(o.position.x+17.4)<.1).forEach(o=>o.removeFromParent());
+ pon('cuadros',-13.1,1.6,'enojo',{ry:.3,L:[-1.5,0,0]});pon('chelo',-9.5,3.6,'feliz',{ry:.22,R:[-2.7,0,-.2],L:[0,0,.75]});
+ pon('bruno',10.9,2.4,'orgullo',{ry:-.25,R:[-1.15,0,.45],L:[-1.1,0,-.45]});
+ pon('santi',2.0,4.3,'feliz',{h:3,ry:.12,y:.25,rz:.05,R:[-2.75,0,-.25],L:[-.3,0,.7],c:[0,0,.05],pR:-.5,pL:.35});pon('vale',6.75,3.6,'risa',{ry:-.22,L:[0,0,.55],R:[-.2,0,-.2],c:[0,0,-.07]});pon('taco',4.5,5.6,'serio',{y:.55,ry:-.06});
+ {const C=['#ff3b5c','#ffd23f','#35c4ff','#5fe07a','#b47bff'],q=caja(.26,.03,.17,.01);let r=5;const z=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<150;i++){const m=malla(q,material(C[i%5]),{x:z()*44-22,y:z()*15+1,z:z()*8+1,rx:z()*6,ry:z()*6,rz:z()*6,tinta:false});if(!(m.position.x>-8&&m.position.x<8&&m.position.y<7.6&&m.position.y>1))s.add(m)}}
+ R.cam.fov=27;R.cam.position.set(0,4.1,34);R.cam.lookAt(0,4.35,0);
+}
+R.cam.updateProjectionMatrix();R.pintar(s);R.pintar(s);
+const f=document.getElementById('f');f.width=W;f.height=H;const g=f.getContext('2d');g.filter='saturate(1.22) contrast(1.1)';g.drawImage(R.r.domElement,0,0,W,H);g.filter='none';
+if(!perfil){const tx=(t,x,y,tam,c1,c2,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.font=tam+'px Lucky';g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';for(let i=16;i>0;i--){g.strokeStyle=g.fillStyle='#1a1226';g.lineWidth=tam*.2;g.strokeText(t,i*.35,i)}g.lineWidth=tam*.2;g.strokeText(t,0,0);g.lineWidth=tam*.085;g.strokeStyle='#fff';g.strokeText(t,0,0);const q=g.createLinearGradient(0,-tam*.75,0,0);q.addColorStop(0,c1);q.addColorStop(1,c2);g.fillStyle=q;g.fillText(t,0,0);g.restore()};
+ const X=890;tx('SANTI',X-10,718,196,'#fff27a','#ff9d1e',-.03);tx('HISTORIA 3D',X,834,106,'#8ff5ff','#1d9bf0',-.03);
+ g.save();g.translate(X+4,893);g.rotate(-.03);g.font='700 37px Fredoka';g.textAlign='center';g.textBaseline='middle';const t='¡Historias animadas nuevas!',w=g.measureText(t).width+54;g.fillStyle='#1a1226';g.beginPath();g.roundRect(-w/2-6,-33,w+12,66,33);g.fill();g.fillStyle='#ff3b5c';g.beginPath();g.roundRect(-w/2,-27,w,54,27);g.fill();g.fillStyle='#fff';g.fillText(t,0,2);g.restore()}
+window.listo=true;
+</script>
