@@ -6,7 +6,7 @@ La estructura completa está en `formula-viral.md`. En corto:
 - Santi narra en primera persona, rápido y con frases cortas. Una idea absurda con **una regla estricta** que se repite.
 - Una toma = una frase corta (1.5 a 4 s). Cambia cámara, gesto o lugar en cada toma.
 - Chistes que regresan, un problema que crece, un momento de corazón y un giro final.
-- Short: 2:15 a 2:50, vertical. Largo: misma idea con más actos.
+- Short: 2:15 a 2:50, vertical. Largo: sigue `guion-largo.md`.
 
 ## Personajes
 Santi (plan para todo, ninguno sale bien) · Vale (inventora, dice la verdad) · Taco (ajolote abogado, serio, cobra en tortas) · Bruno (rival presumido) · Doña Chelo (abuela peligrosa) · Director Cuadros (autoridad gruñona).

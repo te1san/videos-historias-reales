@@ -16,7 +16,7 @@ El usuario da solo la idea o el guion. Todo lo demás lo decides tú con estas r
 
 ## Pasos
 1. `scripts/instalar.sh` (deja Blender en `~/.cache/historias3d/blender/venv/bin/python`, abajo `PY`).
-2. **Adapta la idea.** Decide el papel de cada personaje y su traje, los lugares y el giro final. Si dio guion, respeta sus palabras y solo divide en tomas. Aplica siempre `references/formula-viral.md` (gancho en 2 segundos, regla o plazo, giro) y arma el archivo con `references/guion.md`.
+2. **Adapta la idea.** Decide el papel de cada personaje y su traje, los lugares y el giro final. Si dio guion, respeta sus palabras y solo divide en tomas. Aplica siempre `references/formula-viral.md` (gancho en 2 segundos, regla o plazo, giro) y arma el archivo con `references/guion.md`. **Si es un video largo (más de 5 minutos) o el usuario pide la estructura de las referencias, usa `references/guion-largo.md`**: él pone el tema y ese esqueleto pone la estructura, minuto a minuto.
 3. **Revisa lo que falta** en `assets/trajes.json` y `LUGARES` (`blender/lugares.py`). Para crear, lee `references/lugares.md`. Prueba con `PY ver_lugar.py lugar foto.png dia 640 12` y mira la foto antes de seguir.
 4. Escribe `canal-3d/episodios/<nombre>.json`.
 5. **Fotos primero:** `PY pelicula.py episodio.json salida --foto` da una imagen por toma. Míralas, corrige y enséñaselas al usuario. No animes hasta que pida el video: tarda mucho más.
