@@ -1,0 +1,12 @@
+{
+ "modelo": "eleven_multilingual_v2",
+ "tempo": 1.12,
+ "voces": {
+  "santi": {"voice_id": "", "busca": "chico joven, latino, rápido y emocionado (es el narrador)", "ajustes": {"stability": 0.38, "similarity_boost": 0.8, "style": 0.45}},
+  "vale": {"voice_id": "", "busca": "chica joven, latina, lista y segura", "ajustes": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.4}},
+  "taco": {"voice_id": "", "busca": "voz seria y elegante, muy formal: el chiste es que es un ajolote", "ajustes": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.25}},
+  "bruno": {"voice_id": "", "busca": "chico presumido, arrogante", "ajustes": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.5}},
+  "chelo": {"voice_id": "", "busca": "señora mayor, mexicana, regañona y cariñosa", "ajustes": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.5}},
+  "cuadros": {"voice_id": "", "busca": "hombre maduro, voz grave, gruñón", "ajustes": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.45}}
+ }
+}

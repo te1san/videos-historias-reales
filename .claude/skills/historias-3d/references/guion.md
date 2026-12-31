@@ -1,0 +1,25 @@
+# Guion y formato del episodio
+
+## Cómo contar la historia
+- **Gancho:** empieza en el momento más tenso o absurdo; explica después cómo llegaron ahí.
+- Santi narra en primera persona, rápido y con frases cortas. Una idea absurda con **una regla estricta** que se repite.
+- Una toma = una frase corta (1.5 a 4 s). Cambia cámara, gesto o lugar en cada toma.
+- Chistes que regresan, un problema que crece, un momento de corazón y un giro final.
+- Short: 2:15 a 2:50, vertical. Largo: misma idea con más actos.
+
+## Personajes
+Santi (plan para todo, ninguno sale bien) · Vale (inventora, dice la verdad) · Taco (ajolote abogado, serio, cobra en tortas) · Bruno (rival presumido) · Doña Chelo (abuela peligrosa) · Director Cuadros (autoridad gruñona).
+
+## JSON
+```json
+{"titulo": "", "formato": "9:16", "trajes": {"santi": "policia"},
+ "escenas": [{"lugar": "ciudad", "hora": "dia", "musica": "alegre", "op": {},
+  "tomas": [{"texto": "Lo que se oye.", "voz": "santi", "camara": "medio", "zoom": [1, 1.07], "fx": "pop",
+   "actores": [{"quien": "santi", "traje": "policia", "expr": "feliz", "accion": [[0, "saludar"], [1, "hablar"]], "x": -0.7, "y": 0, "giro": 10}]}]}]}
+```
+- `formato`: 16:9 | 9:16. `hora`: dia | atardecer | noche. `musica`: alegre | tension | misterio | triste | no. `fx`: pop | golpe | brillo | whoosh.
+- `camara`: general | medio | cerca | bajo | alto | lado, o `{"pos": [x,y,z], "mira": [x,y,z], "lente": 35}`. `enfoca`: a quién. `temblor`: 0 a 2.
+- `expr` (también lista con tiempos): neutral feliz risa triste llora enojo susto pena duda orgullo serio decidido malvado amor dormido.
+- `accion`: quieto hablar saludar caminar correr brincar celebrar senalar pensar cruzado cadera reir llorar asustado enojado salir triste poder saludo_militar caer. Para moverse: `"hacia": [dx, dy], "en": segundos`.
+- Metros: x derecha, y hacia el fondo. Sin `x`, los actores se reparten solos.
+- El fondo de cada toma es fijo; el movimiento de cámara es acercamiento y temblor.

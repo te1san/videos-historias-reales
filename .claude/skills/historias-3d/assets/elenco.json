@@ -1,0 +1,267 @@
+{
+ "santi": {
+  "nombre": "Santi",
+  "piel": "#ffcfa8",
+  "ojos": "#7a3f14",
+  "ojos2": "#2b1408",
+  "cejas": "#5a2208",
+  "pelo": {
+   "estilo": "picos",
+   "color": "#a33a0a",
+   "color2": "#e8661c"
+  },
+  "ropa": {
+   "torso": "#0b6f73",
+   "manga": [
+    "#f0e2c6",
+    "cuero"
+   ],
+   "puno": "#f0a820",
+   "pantalon": [
+    "#22262f",
+    "mezclilla"
+   ],
+   "zapato": "#ffffff",
+   "suela": "#f0a820",
+   "detalles": [
+    [
+     "abierta",
+     "#ffffff",
+     "#0b6f73"
+    ],
+    [
+     "letra",
+     "#ffc02e",
+     "S",
+     "#fff3d6"
+    ],
+    [
+     "franja",
+     "#f0a820",
+     "#f0a820",
+     0.18,
+     -0.95
+    ],
+    [
+     "audifonos",
+     "#f5a91c"
+    ]
+   ]
+  }
+ },
+ "vale": {
+  "nombre": "Vale",
+  "escala": 0.97,
+  "piel": "#ffd0ad",
+  "ojos": "#36b04a",
+  "ojos2": "#0d4a20",
+  "cejas": "#371463",
+  "pestanas": true,
+  "cejaG": 17,
+  "pelo": {
+   "estilo": "bob",
+   "color": "#4a16a0",
+   "color2": "#8a3df0"
+  },
+  "accesorios": [
+   {
+    "tipo": "goggles",
+    "color": "#d98a2b"
+   }
+  ],
+  "ropa": {
+   "torso": "#ffc21a",
+   "pantalon": [
+    "#2f5fa8",
+    "mezclilla"
+   ],
+   "zapato": "#f5efe2",
+   "suela": "#e4483c",
+   "puno": "#e8a50c",
+   "detalles": [
+    [
+     "capucha",
+     "#ffc21a"
+    ],
+    [
+     "overol",
+     "#2f5fa8",
+     "#e8b84a"
+    ]
+   ]
+  }
+ },
+ "taco": {
+  "nombre": "Taco",
+  "especie": "ajolote",
+  "escala": 1.05,
+  "cabezaE": 1.2,
+  "piel": "#ff8fb0",
+  "ojos": "#3a2a18",
+  "ojos2": "#120a06",
+  "cejas": "#3a1420",
+  "branquias": "#f0206a",
+  "nariz": 0,
+  "ojoW": 0.92,
+  "sepOjos": 1.12,
+  "cejaY": 26,
+  "rubor": 1.7,
+  "ropa": {
+   "torso": "#1c1e2a",
+   "pantalon": "#1c1e2a",
+   "zapato": "#0e0f14",
+   "suela": "#0a0a0c",
+   "detalles": [
+    [
+     "pechera",
+     "#ffffff"
+    ],
+    [
+     "cuello",
+     "#ffffff"
+    ],
+    [
+     "corbata",
+     "#e01c2c"
+    ],
+    [
+     "solapas",
+     "#262a3a"
+    ],
+    [
+     "cadena",
+     "#f5c542"
+    ]
+   ]
+  }
+ },
+ "bruno": {
+  "nombre": "Bruno",
+  "escala": 1.05,
+  "piel": "#ffd2ae",
+  "ojos": "#3f7fc8",
+  "ojos2": "#142f5a",
+  "cejas": "#a8721c",
+  "cejaG": 28,
+  "pelo": {
+   "estilo": "copete",
+   "color": "#d99a22",
+   "color2": "#ffe07a",
+   "frente": 0.6
+  },
+  "ropa": {
+   "torso": "#7a1230",
+   "pantalon": "#24242e",
+   "zapato": "#141217",
+   "suela": "#e8b84a",
+   "puno": "#e8b84a",
+   "detalles": [
+    [
+     "pechera",
+     "#ffffff"
+    ],
+    [
+     "cuello",
+     "#ffffff"
+    ],
+    [
+     "corbata",
+     "#1b2c55"
+    ],
+    [
+     "solapas",
+     "#8c1838"
+    ],
+    [
+     "cadena",
+     "#f5c542"
+    ]
+   ]
+  }
+ },
+ "chelo": {
+  "nombre": "Doña Chelo",
+  "escala": 0.88,
+  "piel": "#f5c6a2",
+  "ojos": "#6b4423",
+  "ojos2": "#2a170a",
+  "cejas": "#d8d4de",
+  "cejaY": -30,
+  "arrugas": true,
+  "pelo": {
+   "estilo": "chongo",
+   "color": "#c9c6d6",
+   "color2": "#ffffff",
+   "liga": "#ff3f86",
+   "frente": 0.55
+  },
+  "accesorios": [
+   {
+    "tipo": "lentes",
+    "color": "#ff2f7e",
+    "vidrio": "#3a1030"
+   },
+   {
+    "tipo": "aretes",
+    "color": "#f5c542"
+   }
+  ],
+  "ropa": {
+   "torso": "#6cc41e",
+   "pantalon": "#6cc41e",
+   "zapato": "#ffffff",
+   "suela": "#ff3f86",
+   "puno": "#ffffff",
+   "detalles": [
+    [
+     "cuello",
+     "#6cc41e"
+    ],
+    [
+     "cierre",
+     "#ffffff"
+    ],
+    [
+     "franja",
+     "#ffffff",
+     "#ffffff",
+     0.1,
+     0.35
+    ]
+   ]
+  }
+ },
+ "cuadros": {
+  "nombre": "Director Cuadros",
+  "escala": 1.1,
+  "piel": "#eebb92",
+  "ojos": "#4a3420",
+  "ojos2": "#1a0f06",
+  "cejas": "#33190c",
+  "cejaG": 34,
+  "bigote": "#33190c",
+  "pelo": {
+   "estilo": "calvo"
+  },
+  "ropa": {
+   "torso": "#ffffff",
+   "pantalon": "#5a4632",
+   "zapato": "#3a2417",
+   "suela": "#1f140c",
+   "detalles": [
+    [
+     "chaleco",
+     "#c2521c"
+    ],
+    [
+     "cuello",
+     "#ffffff"
+    ],
+    [
+     "corbata",
+     "#6a3a1c"
+    ]
+   ]
+  }
+ }
+}

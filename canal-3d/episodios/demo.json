@@ -1,0 +1,7 @@
+{"titulo": "Mi compañero policía es un ajolote", "formato": "16:9", "trajes": {"santi": "policia"},
+ "escenas": [
+  {"lugar": "ciudad", "hora": "dia", "musica": "alegre", "tomas": [
+   {"texto": "Mi primer día como policía…", "voz": "santi", "actores": [{"quien": "santi", "expr": "feliz", "accion": [[0, "saludo_militar"], [1.1, "hablar"]]}], "camara": "medio", "fx": "pop"},
+   {"texto": "y mi compañero es un ajolote.", "voz": "santi", "actores": [{"quien": "santi", "expr": "pena"}, {"quien": "taco", "traje": "policia", "expr": "serio", "accion": "cruzado"}], "camara": "general"}]},
+  {"lugar": "castillo", "hora": "noche", "musica": "misterio", "tomas": [
+   {"texto": "¿Dónde estamos, Taco?", "voz": "santi", "actores": [{"quien": "santi", "expr": "susto", "accion": "asustado"}, {"quien": "taco", "expr": "decidido", "accion": "senalar", "traje": "policia"}], "camara": "general", "fx": "golpe", "zoom": [1, 1.12]}]}]}

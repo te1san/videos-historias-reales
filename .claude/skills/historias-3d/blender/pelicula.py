@@ -1,0 +1,144 @@
+"""Convierte un episodio.json en video.
+  python pelicula.py episodio.json carpeta [--solo 2,3] [--borrador] [--foto]     dibuja las tomas (retoma donde quedó)
+Cada toma: 1) fondo realista en alta calidad, una vez; 2) actores animados con sombra; 3) composición con movimiento de cámara y subtítulos."""
+import sys, os, json, hashlib, subprocess, time, math, re
+A = [a for a in sys.argv[1:] if not a.startswith('--')]; EP = json.load(open(A[0])); OUT = os.path.abspath(A[1]); BOR = '--borrador' in sys.argv; FOTO = '--foto' in sys.argv
+SOLO = next((set(map(int, a.split('=')[1].split(','))) for a in sys.argv if a.startswith('--solo=')), None)
+from nucleo import *; import actores, lugares, escena, acciones; from actores import Actor
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+VERT = EP.get('formato') == '9:16'; W, H = ((720, 1280) if VERT else (1280, 720)); 
+if BOR: W, H = W // 2, H // 2
+FPS, DIB = 24, 6 if BOR else 12; TMP = OUT + '/tomas'; os.makedirs(TMP, exist_ok=True); F = os.path.expanduser('~/.cache/historias3d/fuentes/sub.ttf')
+if not os.path.exists(F): F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+VER = 6
+
+
+def tiempos(T, i):
+    """Palabras con su tiempo: del audio real si existe; si no, estimadas a ~185 palabras/min."""
+    f = f'{OUT}/audio/{i:03d}.json'
+    if os.path.exists(f): d = json.load(open(f)); return d['palabras'], d['dur']
+    t, P = .1, []
+    for w in T.get('texto', '').split(): q = .14 + .034 * len(re.sub(r'\W', '', w)); P.append([w, t, t + q]); t += q + (.2 if w[-1] in '.!?…' else .1 if w[-1] in ',;:' else .02)
+    return P, max(t + .15, T.get('dur', 0), 1.0)
+
+
+def camara(T, I, acs):
+    c = T.get('camara', 'medio'); q = T.get('enfoca'); foc = [a for a in acs if a.p['id'] == q] or acs
+    P = [a.raiz.location for a in foc]; x = sum(p.x for p in P) / len(P); y = sum(p.y for p in P) / len(P); z0 = I['suelo']; ab = max(p.x for p in P) - min(p.x for p in P)
+    alto = max(a.raiz.scale.x * (3.2 if a.p.get('especie') else 5.5) for a in foc); f = 1.0 if not VERT else .95
+    if isinstance(c, dict): return escena.camara(c['pos'], c['mira'], c.get('lente', 28), tuple(P[0]), c.get('f', 4), c.get('rollo', 0))
+    k = {'general': (2.3, .62, 24), 'medio': (1.0, .7, 38), 'cerca': (.62, .8, 50), 'bajo': (1.45, .62, 22), 'alto': (2.0, .5, 26), 'lado': (1.3, .65, 32)}[c]
+    alt_v = alto * k[0]; an = (ab + 1.25) * (1.0 if c != 'general' else 1.35); sen = 36; Lh = k[2]
+    d = max(alt_v * Lh / (sen * (9 / 16) if not VERT else sen) , an * Lh / (sen if not VERT else sen * 9 / 16)) * f; m = z0 + alto * (k[1] - (.13 if c == 'medio' and min(a.raiz.scale.x * (3.2 if a.p.get('especie') else 5.5) for a in foc) < alto * .7 else 0))
+    if I.get('interior'): d = min(d, 6.8)
+    p = {'bajo': (x + .35, y - d, z0 + .4), 'alto': (x, y - d * .85, z0 + alto + d * .42), 'lado': (x + d * .62, y - d * .78, m)}.get(c, (x + T.get('camX', 0), y - d, m + .05 * d)); return escena.camara(p, (x, y, m + (.12 * alto if c == 'bajo' else 0)), Lh, (x, y - .2, m), T.get('f', 1.2 if c in ('cerca', 'medio') else 2.8))
+
+
+def encuadre(acs):
+    """Limita el dibujo a la zona donde están los actores y su sombra: mucho más rápido."""
+    from bpy_extras.object_utils import world_to_camera_view as pr
+    s = bpy.context.scene; bpy.context.view_layer.update(); P = []
+    for a in acs:
+        k = a.raiz.scale.x; b = a.raiz.location; r = 3.1 * k
+        for dx in (-r, r):
+            for dy in (-r, r):
+                for z in (0, 8.2 * k): P.append(pr(s, s.camera, b + Vector((dx, dy, z))))
+        P += [pr(s, s.camera, b + Vector((dx, 1.5, 0))) for dx in (-1, 2)]
+    P = [p for p in P if p.z > .05]; c = lambda v: min(1, max(0, v)); R = s.render; R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = c(min(p.x for p in P)), c(max(p.x for p in P)), c(min(p.y for p in P)), c(max(p.y for p in P))
+
+
+def plan(lst, t):  # [[0,'a'],[1.2,'b']] o 'a'
+    if isinstance(lst, str) or lst is None: return lst, 0
+    q = [x for x in lst if x[0] <= t] or lst[:1]; return q[-1][1], q[-1][0]
+
+
+def rotulo(im, txt, edad):
+    e = min(1, edad / .1); k = 1.0 + .16 * math.sin(math.pi * min(1, edad / .16)) if e >= 1 else .7 + .3 * e; tam = int((.088 if not VERT else .092) * (H if not VERT else W) * k); f = ImageFont.truetype(F, tam); d = ImageDraw.Draw(im); b = d.textbbox((0, 0), txt, font=f)
+    if b[2] > W * .9: f = ImageFont.truetype(F, int(tam * W * .9 / b[2]))
+    d.text((W / 2, H * (.85 if not VERT else .7)), txt, font=f, anchor='mm', fill='white', stroke_width=max(2, tam // 9), stroke_fill='#0b0a12')
+
+
+_v = None
+
+
+def cine(im):
+    """Acabado de película: resplandor en las luces, curva de contraste, tono y viñeta suave."""
+    global _v; import numpy as np
+    a = np.asarray(im, np.float32) / 255; ch = Image.fromarray((np.clip((a - .72) / .28, 0, 1) * 255).astype('uint8')).resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(W / 130)).resize((W, H), Image.BICUBIC); a = 1 - (1 - a) * (1 - np.asarray(ch, np.float32) / 255 * .26)
+    a = a + .16 * (a * a * (3 - 2 * a) - a); l = a.mean(2, keepdims=True); a = l + (a - l) * 1.13; a = a * (1 + (l - .5) * np.array([.05, .01, -.05], np.float32))
+    if _v is None or _v.shape[:2] != (H, W): y, x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; _v = (1 - .24 * np.clip((x * x + y * y) / 2, 0, 1) ** 1.5).astype(np.float32)[..., None]
+    return Image.fromarray((np.clip(a * _v, 0, 1) * 255).astype('uint8'))
+
+
+def toma(T, i, esc, I, mundo):
+    P, dur = tiempos(T, i); cl = hashlib.sha1(json.dumps([VER, T, esc.get('lugar'), esc.get('hora'), esc.get('op'), P, dur, W, H, DIB, FOTO], sort_keys=True).encode()).hexdigest()[:12]; fin = f'{TMP}/{i:03d}-{cl}.' + ('jpg' if FOTO else 'mp4')
+    if os.path.exists(fin): return print('lista', i)
+    t0 = time.time(); cx, cy = I.get('centro', (0, 0)); acs = []
+    n = len(T['actores'])
+    for j, a in enumerate(T['actores']):
+        x = a.get('x', (j - (n - 1) / 2) * 1.35); A_ = Actor(a['quien'], a.get('traje', EP.get('trajes', {}).get(a['quien'])), (cx + x, cy + a.get('y', 0), I['suelo'] + a.get('z', 0)), math.radians(a.get('giro', -x * 9)), plan(a.get('expr', 'neutral'), 0)[0]); A_.d = a; A_.ini = A_.raiz.location.copy(); A_.g0 = A_.raiz.rotation_euler.z; acs.append(A_)
+    todos = set(bpy.context.scene.objects) - mundo; camara(T, I, acs)
+    if I.get('interior') is None: q = acs[0].ini; fo = escena.foco((q.x - 3, q.y - 4.5, 3.4), (q.x, q.y, 1.1), 110, '#fff1de', 2); todos.add(fo)
+    # luz de contorno: solo toca a los personajes
+    s = bpy.context.scene; col = bpy.data.collections.new('act'); [col.objects.link(o) for o in todos if o.type == 'MESH']
+    hr = esc.get('hora', 'dia')
+    for sx, e, c in ((1, 420, {'dia': '#fff0d0', 'atardecer': '#ff9a4a', 'noche': '#7fa8ff'}[hr]), (-1, 200, {'dia': '#bfe0ff', 'atardecer': '#b06aff', 'noche': '#ff9a5a'}[hr])):
+        for A_ in acs: q = A_.ini; fo = escena.foco((q.x + sx * 2.3, q.y + 2.6, q.z + 3), (q.x, q.y, q.z + 1.2), e * (.45 if I.get('interior') else 1) / len(acs) ** .5, c, .9); fo.light_linking.receiver_collection = col; todos.add(fo)
+    sol = [o for o in mundo if o.name.startswith('sol')]
+    fondo = f'{TMP}/{i:03d}-{cl}-f.png'
+    for o in todos: o.hide_render = True
+    s.render.film_transparent = False; escena.ajustes(W, H, 8 if BOR else 28); s.render.use_border = False; s.cycles.denoising_quality = 'HIGH'; escena.render(fondo); tf = time.time() - t0
+    for o in todos: o.hide_render = False
+    esconde = []
+    for o in mundo:
+        if o.get('frente'): o.is_holdout = True
+        elif o.type not in ('LIGHT', 'CAMERA', 'EMPTY') or o in sol and I.get('interior'): esconde.append((o, o.hide_render)); o.hide_render = True
+    w0 = s.world
+    if I.get('interior'): w = bpy.data.worlds.new('amb'); w.use_nodes = True; bgn = w.node_tree.nodes.get('Background'); bgn.inputs[0].default_value, bgn.inputs[1].default_value = I.get('amb', ((.95, .9, .84, 1), .42)); s.world = w
+    r = 14; pl = poli([(cx - r, cy - r, I['suelo'] + .004), (cx + r, cy - r, I['suelo'] + .004), (cx + r, cy + r, I['suelo'] + .004), (cx - r, cy + r, I['suelo'] + .004)], [(0, 1, 2, 3)], plastico('#888888')); pl.is_shadow_catcher = True
+    s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; escena.ajustes(W, H, 4 if BOR else 24 if FOTO else 6, 2); s.cycles.adaptive_threshold = .08; s.cycles.denoising_quality = 'HIGH' if FOTO else 'FAST'; s.render.resolution_percentage = 100 if FOTO or BOR else 76; s.render.use_border = True; bg = Image.open(fondo).convert('RGB')
+    N = 1 if FOTO else max(1, math.ceil(dur * DIB)); z0, z1 = T.get('zoom', [1.0, 1.07]); hab = T.get('voz', 'santi'); fr = None
+    if not FOTO: ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', fin + '.p.mp4'], stdin=subprocess.PIPE)
+    tot = round(dur * FPS)
+    for k in range(N):
+        t = k / DIB if not FOTO else dur * .5
+        for j, A_ in enumerate(acs):
+            d = A_.d; ac, ta = plan(d.get('accion', 'hablar' if A_.p['id'] == hab and T.get('texto') else 'quieto'), t); po, ex = acciones.accion(ac, t - ta, dur, j * .37); A_.pose(**po)
+            v = Vector((0, 0, 0)); h = d.get('hacia')
+            if h: u = min(1, t / d.get('en', dur)); v = Vector((h[0], h[1], 0)) * u
+            A_.raiz.location = A_.ini + v + Vector((ex.get('dx', 0), 0, 0)); g = A_.g0 + ex.get('giro', 0)
+            if h and ac in ('caminar', 'correr'): g = math.atan2(h[0], -h[1])
+            A_.raiz.rotation_euler = (math.radians(-ex.get('tumbar', 0)), 0, g)
+            hb = 0
+            if A_.p['id'] == hab and not d.get('callado'):
+                for w, a, b in P:
+                    if a <= t < b: hb = .35 + .65 * abs(math.sin((t - a) * 17 + len(w)))
+            tb = (t + j * 1.3) % 3.1; A_.cara(plan(d.get('expr', 'neutral'), t)[0], hb, 1 if tb < .1 else 0)
+        encuadre(acs); f = f'{TMP}/{i:03d}-{cl}-a.png'; escena.render(f); capa = Image.open(f).convert('RGBA'); capa = capa if capa.size == (W, H) else capa.resize((W, H), Image.LANCZOS); fr = bg.copy(); fr.paste(capa, (0, 0), capa)
+        for q in range(FPS // DIB if not FOTO else 1):
+            nf = k * (FPS // DIB) + q; tt = nf / FPS if not FOTO else t
+            if nf >= tot and not FOTO: break
+            z = z0 + (z1 - z0) * (tt / dur); cw, ch = W / z, H / z; sx = T.get('temblor', 0) * W * .006 * math.sin(tt * 61); x0 = (W - cw) / 2 + sx; y0 = (H - ch) * .42; x0 = max(0, min(W - cw, x0)); im = fr.resize((W, H), Image.LANCZOS, (x0, y0, x0 + cw, y0 + ch)) if z != 1 or sx else fr.copy()
+            im = cine(im)
+            w = next((p for p in reversed(P) if p[1] <= tt), None)
+            if w and tt < w[2] + .25: rotulo(im, w[0].strip('¡!¿?.,;:…"“”') if not EP.get('puntuacion') else w[0], tt - w[1])
+            if FOTO: im.save(fin, quality=93)
+            else: ff.stdin.write(im.tobytes())
+    if not FOTO: ff.stdin.close(); ff.wait(); os.replace(fin + '.p.mp4', fin)
+    s.world = w0; s.render.use_border = False
+    os.path.exists(f) and os.remove(f)
+    for o, v in esconde: o.hide_render = v
+    for o in mundo: o.is_holdout = False
+    for o in list(todos) + [pl]:
+        try: bpy.data.objects.remove(o, do_unlink=True)
+        except ReferenceError: pass
+    s.render.film_transparent = False; print(f'toma {i}: fondo {tf:.0f}s, {N} dibujos en {time.time() - t0 - tf:.0f}s', flush=True)
+
+
+i = 0
+for esc in EP['escenas']:
+    idx = list(range(i, i + len(esc['tomas']))); i += len(esc['tomas'])
+    if SOLO and not SOLO & set(idx): continue
+    limpiar(); actores.CAJAS.clear() if hasattr(actores, 'CAJAS') else None; I = lugares.crear(esc['lugar'], esc.get('hora', 'dia'), **esc.get('op', {})); mundo = set(bpy.context.scene.objects)
+    for j, T in zip(idx, esc['tomas']):
+        if not SOLO or j in SOLO: toma(T, j, esc, I, mundo)
