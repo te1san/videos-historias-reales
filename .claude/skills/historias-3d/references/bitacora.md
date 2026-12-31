@@ -17,6 +17,8 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Que se hagan pruebas o videos sin que los pida.
 
 ## Lo aprendido
+- **Primer video completo (31 dic 2026):** "Objeción", 1:32 vertical, 1,062 dibujos en calidad `rapida`. Tardó unas 2 horas de dibujo con 4 grupos de tomas a la vez (`HILOS=1`, un grupo por núcleo), más 2 minutos de montaje. Úsalo para calcular tiempos.
+- Una toma con un solo actor se centra en él aunque haya un objeto al lado: si el objeto importa, pon la cámara a mano (`{"pos": [0,-6.6,1.7], "mira": [0,0,1.25], "lente": 40}`) y mira la foto antes de dibujar.
 - Los animales con plumas o pelo "real" se ven pelones junto a personajes de bloques. La gallina de bloques con cejas de villana combina y da risa; los demás animales conviene hacerlos igual.
 - En vertical, un objeto a más de 1.3 m del centro se sale de cuadro.
 - Un corte nunca debe empezar con los ojos cerrados: ya lo evita `pelicula.py`.
@@ -28,7 +30,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 
 ## Sin ver todavía
 Construido el 31 dic 2026 y revisado solo en código y medidas, no en imagen, porque el usuario pidió no hacer pruebas. La primera vez que una idea los use, mira la foto con cuidado y corrige antes de enseñarla:
-- Las seis ciudades nuevas y la biblioteca sí se vieron en foto, pero nunca en video.
+- En video ya se vieron el pueblo, la gran ciudad y el festival. Reino, cielo e inframundo solo en foto.
 - Lugares `mar`, `arrecife`, `carretera` y el mar nuevo de `playa`.
 - Autos nuevos (también en `ciudad`), lancha, velero, delfín, dinero, cofre, trofeo, ovni, regalo.
 - Acabado nítido y contorno de luz en video, agua en movimiento, autos que avanzan.
@@ -39,3 +41,4 @@ Construido el 31 dic 2026 y revisado solo en código y medidas, no en imagen, po
 |---|---|---|---|
 | 31 dic 2026 | Taco grita ¡OBJECIÓN! y Santi entra en pánico | portal y cara enorme | "me gusta el estilo" |
 | 31 dic 2026 | Santi policía descubre que Bruno es el ladrón | flecha que revela | "me gusta el estilo" |
+| 31 dic 2026 | Santi entre Taco y la gallina villana, "¡REGRÉSALO!" | villano enorme y reloj dorado | falta su opinión |
