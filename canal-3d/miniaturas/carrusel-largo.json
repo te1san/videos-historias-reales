@@ -1,0 +1,57 @@
+{
+ "fondo": "carrusel-largo-fondo.jpg",
+ "acento": "#ffb02e",
+ "contra": "#d65cff",
+ "desenfoque": 0.8,
+ "tinteF": 0.1,
+ "oscuro": 1.55,
+ "centro": [
+  0.55,
+  0.3
+ ],
+ "efectos": [
+  "rayos",
+  "velocidad",
+  "chispas"
+ ],
+ "actores": [
+  {
+   "quien": "santi",
+   "expr": "terror",
+   "accion": "asustado",
+   "plano": "busto",
+   "x": 0.84,
+   "alto": 0.9,
+   "y": 1.04,
+   "giro": -16,
+   "inclina": 5,
+   "brillo": "#d65cff"
+  },
+  {
+   "quien": "vale",
+   "expr": "suplica",
+   "accion": "quieto",
+   "plano": "cara",
+   "x": 0.28,
+   "alto": 1.2,
+   "y": 1.1,
+   "giro": 8,
+   "inclina": -5,
+   "oro": 0.5,
+   "oroLado": "izq"
+  }
+ ],
+ "texto": [
+  {
+   "t": "¡NO SUBAS!",
+   "x": 0.58,
+   "y": 0.93,
+   "tam": 0.2,
+   "giro": 2
+  }
+ ],
+ "tam_px": [
+  1920,
+  1080
+ ]
+}

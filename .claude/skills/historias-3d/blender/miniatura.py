@@ -2,7 +2,7 @@
   python miniatura.py miniatura.json salida.jpg [--rapido]       (guarda también salida-chica.jpg: así se ve en el celular)
 Campos (x, y y alto van de 0 a 1 respecto a la imagen):
   lugar, hora, op | "fondo": "banner" o una imagen | "base": imagen ya terminada (solo se le pone el texto)
-  actores: [{quien, traje, expr, accion, t, pose, plano: cara|busto|cuerpo, x, y, alto, giro, inclina, atras}]
+  actores: [{quien, traje, expr, accion, t, pose, plano: cara|busto|cuerpo, x, y, alto, giro, inclina, atras, oro: .5 (medio cuerpo de oro), oroLado: der|izq}]
   texto: [{t, x, y, tam, giro, color: oro|blanco|cian|rojo|verde}]     etiquetas: [{t, x, y, giro, flecha: [x, y]}]
   efectos: [rayos, chispas, viento, relampago, {"portal": [x, y, tam]}, {"aro": [x, y, tam]}, {"susto": [x, y]},
             velocidad, llamas, billetes, {"explosion": [x, y, tam]}, {"salpicon": [x, y, tam]}]     acento: color del brillo
@@ -38,7 +38,28 @@ def actor3d(a, n):
     if X.p.get('especie') and pl == 'busto': al, cz = 2.5 * u, c.z + .12 * u  # Taco es bajito: si no, se le ven los pies
     L = 34; d = al * L / 36; esc.camara((c.x * .5, -d - .25, cz - .16 * al), (c.x * .5, 0, cz), L, f=0, rollo=a.get('inclina', 0)); F = lambda q, e, col, t: esc.foco(q, (c.x, 0, c.z - .2), e, col, t)
     F((-1.6, -2.6, c.z + 1.1), 58, '#ffe9d0', 1.1); F((2.2, -2.0, c.z - .2), 17, '#c79bff', 1.6); F((-1.7, 1.5, c.z + .9), 190, '#ff9a3c', .7); F((1.7, 1.5, c.z + .7), 230, M.get('contra', '#d65cff'), .7); F((0, -1.6, .15), 14, ACE, 1.2)
-    q = 420 if RAP else 1000; esc.ajustes(q, q, 10 if RAP else 44, 4, .3); s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; f = f'{TMP}/a{n}.png'; esc.render(f); return Image.open(f).convert('RGBA')
+    q = 420 if RAP else 1000; esc.ajustes(q, q, 10 if RAP else 44, 4, .3); s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; f = f'{TMP}/a{n}.png'; esc.render(f); im = Image.open(f).convert('RGBA'); return mitad_oro(im, a, f, esc) if a.get('oro') else im
+
+
+def mitad_oro(im, a, f, esc):
+    """Parte al personaje: un lado normal y el otro de oro macizo, con el corte encendido. oro: de 0 a 1, dónde cae el corte; oroLado: der|izq."""
+    from nucleo import bpy, N, rgb
+    w = bpy.context.scene.world.node_tree; w.nodes.clear(); q = N(w); z = q('SeparateXYZ', q('TexCoord').outputs['Generated']); k = q.math('ADD', q.math('MULTIPLY', z.outputs[2], .5), .5); q.pon(q('OutputWorld').inputs[0], q('Background', Color=q.rampa(k, [(.2, '#3a1a08'), (.46, '#ffb84a'), (.56, '#fffbe0'), (.66, '#8a4a1a'), (.9, '#fff0c8')]), Strength=1.0))
+    for m in bpy.data.materials:
+        if not m.node_tree: continue
+        for b in [x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED']:
+            t = m.node_tree; c = b.inputs['Base Color']; r = t.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position, e[0].color = .0, rgb('#6a3000'); e[1].position, e[1].color = .55, rgb('#ffd24a'); x = e.new(.12); x.color = rgb('#f7a512'); g = t.nodes.new('ShaderNodeRGBToBW')
+            if c.is_linked: t.links.new(c.links[0].from_socket, g.inputs[0])
+            else: g.inputs[0].default_value = c.default_value
+            t.links.new(g.outputs[0], r.inputs[0]); t.links.new(r.outputs[0], c); b.inputs['Subsurface Weight'].default_value = 0
+            for l in [l for l in t.links if l.to_node == b and l.to_socket.name in ('Metallic', 'Roughness', 'Subsurface Weight')]: t.links.remove(l)
+            b.inputs['Metallic'].default_value = .96; b.inputs['Roughness'].default_value = .16; b.inputs['Coat Weight'].default_value = .6
+    f2 = f[:-4] + 'o.png'; esc.render(f2); o = Image.open(f2).convert('RGBA'); n = im.width; s = -1 if a.get('oroLado') == 'izq' else 1; r = random.Random(4); P = []; y = -10; i = 0
+    while y < n + 60: P.append((n * a['oro'] + (1 if i % 2 else -1) * n * r.uniform(.012, .034) + (y / n - .4) * n * a.get('oroSesgo', -.06), y)); y += n * r.uniform(.035, .07); i += 1
+    m = Image.new('L', (n, n)); ImageDraw.Draw(m).polygon(P + ([(n + 9, n + 60), (n + 9, -10)] if s > 0 else [(-9, n + 60), (-9, -10)]), fill=255); al = im.getchannel('A'); im = Image.composite(o, im, m)
+    l = Image.new('L', (n, n)); ImageDraw.Draw(l).line(P, fill=255, width=max(3, n // 130), joint='curve'); base = im.convert('RGB')
+    for rad, col, k in ((n / 28, '#ff9a1a', 2.6), (n / 90, '#ffd84a', 2), (1, '#fffbe0', 1)): base = Image.composite(ImageChops.screen(base, Image.new('RGB', (n, n), hx(col))), base, l.filter(ImageFilter.GaussianBlur(rad)).point(lambda v, k=k: min(255, int(v * k))))
+    base = base.convert('RGBA'); base.putalpha(al); return base
 
 
 def objeto3d(a, n):

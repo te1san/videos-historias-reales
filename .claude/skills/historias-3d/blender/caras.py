@@ -9,6 +9,8 @@ EXPR = {
     'risa': dict(ojo='feliz', ap=1, ceja=(-8, -10), boca='grande'),
     'triste': dict(ojo='abierto', ap=.8, ceja=(-20, 0), boca='triste', mira=(0, 8)),
     'llora': dict(ojo='cerrado', ap=1, ceja=(-24, 0), boca='grito', lagrimas=1),
+    'suplica': dict(ojo='abierto', ap=1.28, ceja=(-30, -22), boca='llanto', iris=.8, lagrimas=1),
+    'terror': dict(ojo='abierto', ap=1.36, ceja=(-22, -44), boca='llanto', iris=.45, sudor=1),
     'enojo': dict(ojo='abierto', ap=.72, ceja=(22, 14), boca='aprieta'),
     'susto': dict(ojo='abierto', ap=1.18, ceja=(-10, -26), boca='o', iris=.7, sudor=1),
     'panico': dict(ojo='abierto', ap=1.3, ceja=(-16, -40), boca='enorme', iris=.55, sudor=1),
@@ -52,10 +54,12 @@ def _boca(tipo, a):
         d = f'<rect x="{X-w}" y="{Y-h*.7}" width="{2*w}" height="{h*.5}" fill="#fff"/>' if dientes else ''
         return f'<defs><clipPath id="b"><path d="{f}"/></clipPath></defs><path d="{f}" fill="#7a1420"/><g clip-path="url(#b)"><ellipse cx="{X}" cy="{Y+h*.62}" rx="{w*.62}" ry="{h*.42}" fill="#f2606c"/>{d}</g><path d="{f}" fill="none" stroke="{L}" stroke-width="11" stroke-linejoin="round"/>'
     if a > .08:
-        if tipo in ('triste', 'grito', 'o', 'enorme'): return abierta(52 + 26 * a, 34 + 78 * a, 12, a > .5)
+        if tipo in ('triste', 'grito', 'o', 'enorme', 'llanto'): return abierta(52 + 26 * a, 34 + 78 * a, 12, a > .5)
         return abierta(70 + 34 * a, 24 + 88 * a, -10)
     p = lambda d, w=15: f'<path d="{d}" fill="none" stroke="{L}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
-    return {'sonrisa': p(f'M{X-62} {Y-14} Q{X} {Y+38} {X+62} {Y-14}'), 'grande': abierta(104, 112, -12), 'triste': p(f'M{X-50} {Y+18} Q{X} {Y-28} {X+50} {Y+18}'),
+    q = f'M{X-92} {Y+52} C{X-112} {Y-112} {X+112} {Y-112} {X+92} {Y+52} Q{X} {Y+14} {X-92} {Y+52}Z'  # boca de llanto: esquinas hacia abajo
+    llanto = f'<defs><clipPath id="b"><path d="{q}"/></clipPath></defs><path d="{q}" fill="#7a1420"/><g clip-path="url(#b)"><ellipse cx="{X}" cy="{Y+50}" rx="62" ry="44" fill="#f2606c"/><rect x="{X-100}" y="{Y-90}" width="200" height="46" fill="#fff"/></g><path d="{q}" fill="none" stroke="{L}" stroke-width="12" stroke-linejoin="round"/>'
+    return {'llanto': llanto, 'sonrisa': p(f'M{X-62} {Y-14} Q{X} {Y+38} {X+62} {Y-14}'), 'grande': abierta(104, 112, -12), 'triste': p(f'M{X-50} {Y+18} Q{X} {Y-28} {X+50} {Y+18}'),
             'recta': p(f'M{X-46} {Y} L{X+46} {Y}'), 'lado': p(f'M{X-50} {Y+8} Q{X+10} {Y+20} {X+66} {Y-24}'), 'chueca': p(f'M{X-54} {Y+4} q27 -24 54 0 q27 22 54 -4'),
             'o': abierta(48, 96, 14, False), 'grito': abierta(92, 120, 16), 'enorme': abierta(98, 172, 48),
             'aprieta': f'<path d="M{X-80} {Y+34} Q{X-70} {Y-30} {X} {Y-32} Q{X+70} {Y-30} {X+80} {Y+34} Q{X} {Y+12} {X-80} {Y+34}Z" fill="#fff" stroke="{L}" stroke-width="12" stroke-linejoin="round"/>' + p(f'M{X-72} {Y+10} Q{X} {Y-12} {X+72} {Y+10}', 6),
