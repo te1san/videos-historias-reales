@@ -21,6 +21,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Que se hagan pruebas o videos sin que los pida.
 
 ## Lo aprendido
+- **Santilandia (1 ene 2027):** segundo mundo propio, el parque que pidió "como de Roblox". Sirve en Studio y en los videos (`santilandia`). Falta su opinión y verlo abierto en Studio. Le pasaron tres mundos ajenos (Hotel 091, Paseo del Faro, Parque Eclipse) sin autor ni permiso claro: no se usó nada de ellos.
 - **Revisión del motor (1 ene 2027), porque el usuario ya no quiere errores:** se creó `revisar.py`, que frena el video antes de dibujar. Aplicado a "Objeción" encuentra gancho flojo, primera frase que no se entiende, todos parados y ritmo lento. Error que se repita, regla nueva en `revisar.py`.
 - **Lugares vistos en foto y corregidos:** mar, playa, arrecife y carretera salían pálidos u oscuros por el cielo de foto; ahora llevan cielo pintado. Recámara y hospital estaban vacíos. Los interiores usan color puro. Reino, cielo e inframundo ya se veían bien.
 - **Gestos vistos en hoja y corregidos:** saludar, celebrar, cruzado, caer y brincar. Con los brazos arriba, el giro hacia afuera es negativo. Hoja nueva: `PY ver_gestos.py salida.png gesto:cara …`.
