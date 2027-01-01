@@ -56,7 +56,7 @@ export function inframundo(m) {
     for (const s of [-1, 1]) for (const z of [-70, 10]) { AJO(o, [s * 50, 26, z], 2.6, '#5a2040', '#8a2a44', '#ffd23a', -s * 50); o.caja([s * 50, 3, z], [20, 28, 18], '#3a1430'); o.caja([s * 50, 16.5, z], [25, 2.4, 23], '#c98a2a', 'Metal'); }
     g.add(piezas(o.L)); const roca = new Obra(); roca.cil([0, -1.6, 0], 12, 3.2, '#4a1c38'); roca.cil([0, -.2, 0], 11, .8, '#6a2a48'); roca.cil([0, -3.6, 0], 8.5, 2.5, '#3a1430'); roca.cil([0, -5.4, 0], 4.5, 2.5, '#2a0e28'); for (let k = 0; k < 6; k++) roca.caja([cosn(k) * 5.3, -1.6, sen(k) * 5.3], [1, 2.6, .9], '#ff9a2a', 'Neon', [0, -k * 57, 0]);
     const isla = new Obra(); isla.cil([0, -2.2, 0], 52, 4, '#4a1c38'); isla.cil([0, -.35, 0], 49, .9, '#6a2a48'); isla.cil([0, -6.5, 0], 38, 5, '#3a1430'); isla.cil([0, -11, 0], 20, 6, '#2a0e28'); for (let k = 0; k < 16; k++) isla.caja([cosn(k * TAU / 16) * 24.6, -2, sen(k * TAU / 16) * 24.6], [1.4, 3, 2.4], '#ff9a2a', 'Neon', [0, -k * 22.5, 0]);
-    luces(g, [[-9, 3, 4, '#ff6a1a', 90, 30], [9, 3, -4, '#ff8a2a', 90, 30]]);
+    luces(g, [[-9, 3, 4, '#ff6a1a', 34, 30], [9, 3, -4, '#ff8a2a', 34, 30]]);
     return { g, lava: L, roca: () => piezas(roca.L), isla: () => piezas(isla.L), anima(t) { g.children[0].anima(t); L.anima(t); } };
 }
 
