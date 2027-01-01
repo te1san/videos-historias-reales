@@ -17,7 +17,7 @@ Antes de dar por bueno un lugar, responde: ¿qué es lo que hace decir "wow" al 
 ## Lugares que ya existen
 Exteriores: `ciudad`, `campo`, `bosque`, `playa`, `mar` (yate en mar abierto con isla, veleros y delfines), `arrecife` (bajo el agua: corales, peces, rayos de sol), `carretera` (costera, con autos de colores). Interiores: `salon`, `sala`, `recamara`, `tribunal`, `comisaria`, `hospital`, `castillo`, `cueva`.
 
-Parque de diversiones propio, de noche: `santilandia` (avenida con puestos y rueda al fondo), `santilandia_entrada`, `santilandia_carrusel`, `santilandia_rueda`. Es el mismo mundo de `canal-3d/roblox/`.
+Parque de diversiones propio, de noche: `santilandia` (avenida con puestos y rueda al fondo), `santilandia_entrada`, `santilandia_carrusel`, `santilandia_rueda` (la escalera para subir a la rueda; las cabinas quedan arriba). Es el mismo mundo de `canal-3d/roblox/`.
 
 ## Mar y agua
 Usa `marino.py`: `m_agua(orilla)` es el material y `oceano(centro, z, material, ola=…)` simula las olas con espuma; `lejos` llega al horizonte; `isla`, `palma` y `gaviotas` lo visten. Todo objeto de agua debe llamarse `agua…`: así el video lo mueve solo. Tormenta: más `ola` y `viento`, hora `noche`.
