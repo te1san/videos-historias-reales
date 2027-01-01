@@ -1,0 +1,226 @@
+{
+ "titulo": "El carrusel que se arrancó del piso",
+ "formato": "16:9",
+ "escenas": [
+  {
+   "tomas": [
+    {
+     "voz": "santi",
+     "texto": "¡Mi mejor amiga se está volviendo un juguete! ¡Y yo tapé el letrero que lo avisaba!",
+     "vel": 1.14,
+     "viva": 1.7,
+     "grito": 0.55,
+     "sube": 1.5
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Ahora mismo persigo un carrusel que se arrancó del piso!",
+     "vel": 1.14,
+     "viva": 1.8,
+     "grito": 0.6,
+     "sube": 2
+    },
+    {
+     "voz": "vale",
+     "texto": "¡Santi! ¿Tú sabías que esto pasaba?",
+     "vel": 1.08,
+     "viva": 1.9,
+     "grito": 0.6,
+     "sube": 2
+    },
+    {
+     "voz": "santi",
+     "texto": "El problema es... que sí.",
+     "vel": 0.95,
+     "viva": 1.5,
+     "grito": 0.1,
+     "sube": -0.5
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Cada vuelta nos avienta a otro mundo! ¡Y a la tercera, ya no regresa como persona!",
+     "vel": 1.16,
+     "viva": 1.75,
+     "grito": 0.5,
+     "sube": 1.2
+    },
+    {
+     "voz": "santi",
+     "texto": "Y mi abogado, un ajolote, acaba de ver su propia cara en la rueda... y se puso a llorar.",
+     "vel": 1.16,
+     "viva": 1.7,
+     "grito": 0.25,
+     "sube": 0.3
+    },
+    {
+     "voz": "santi",
+     "texto": "Cinco minutos antes, el letrero decía: tres vueltas, y te quedas. ¡Yo creí que era broma!",
+     "vel": 1.18,
+     "viva": 1.7,
+     "grito": 0.25,
+     "sube": 0.3
+    },
+    {
+     "voz": "vale",
+     "texto": "¿Qué estás tapando?",
+     "vel": 1.08,
+     "viva": 1.8,
+     "grito": 0.2,
+     "sube": 0.5
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Nada! ¡Súbete!",
+     "vel": 1.1,
+     "viva": 1.9,
+     "grito": 0.35,
+     "sube": 2
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Primera vuelta! ¡Lava!",
+     "vel": 1.08,
+     "viva": 1.9,
+     "grito": 0.8,
+     "sube": 2.5
+    },
+    {
+     "voz": "vale",
+     "texto": "¡No siento las piernas!",
+     "vel": 1.08,
+     "viva": 1.9,
+     "grito": 0.75,
+     "sube": 2.5
+    },
+    {
+     "voz": "bruno",
+     "texto": "¡Nadie toca esta palanca! ¡Yo cobro por cada muñeco!",
+     "vel": 1.14,
+     "viva": 1.8,
+     "grito": 0.7,
+     "sube": 1
+    },
+    {
+     "voz": "taco",
+     "texto": "¡Objeción!",
+     "vel": 0.92,
+     "viva": 1.8,
+     "grito": 1,
+     "sube": 1.5
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Jalé el freno!",
+     "vel": 1.08,
+     "viva": 1.8,
+     "grito": 0.5,
+     "sube": 1.5
+    },
+    {
+     "voz": "santi",
+     "texto": "Me quedé con el freno.",
+     "vel": 0.95,
+     "viva": 1.5,
+     "grito": 0,
+     "sube": -0.5
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Segunda vuelta! ¡Ya no hay piso!",
+     "vel": 1.1,
+     "viva": 1.9,
+     "grito": 0.8,
+     "sube": 2.5
+    },
+    {
+     "voz": "taco",
+     "texto": "Esos doce muñecos... todavía respiran.",
+     "vel": 0.9,
+     "viva": 1.5,
+     "grito": 0,
+     "sube": -1
+    },
+    {
+     "voz": "vale",
+     "texto": "Santi, bájate. Uno de los dos tiene que volver.",
+     "vel": 1.0,
+     "viva": 1.6,
+     "grito": 0.15,
+     "sube": 0
+    },
+    {
+     "voz": "santi",
+     "texto": "¡Yo te subí! ¡Si te quedas tú, me quedo yo!",
+     "vel": 1.02,
+     "viva": 1.8,
+     "grito": 0.6,
+     "sube": 1.5
+    },
+    {
+     "voz": "taco",
+     "texto": "Perdóname, mamá.",
+     "vel": 0.86,
+     "viva": 1.5,
+     "grito": 0,
+     "sube": -1
+    },
+    {
+     "voz": "taco",
+     "texto": "¡Carrusel! ¡Obedece a tu dueño!",
+     "vel": 0.92,
+     "viva": 1.8,
+     "grito": 1,
+     "sube": 1
+    },
+    {
+     "voz": "vale",
+     "texto": "Me mentiste.",
+     "vel": 0.95,
+     "viva": 1.5,
+     "grito": 0,
+     "sube": -0.3
+    },
+    {
+     "voz": "santi",
+     "texto": "Y te seguí por tres mundos.",
+     "vel": 0.98,
+     "viva": 1.5,
+     "grito": 0,
+     "sube": 0
+    },
+    {
+     "voz": "santi",
+     "texto": "Taco... ¿por qué todo es gigante?",
+     "vel": 1.0,
+     "viva": 1.8,
+     "grito": 0.1,
+     "sube": 0.5
+    },
+    {
+     "voz": "mama",
+     "texto": "¡Taquito! ¡Por fin volviste a casa!",
+     "vel": 0.92,
+     "viva": 2.0,
+     "grito": 0.4,
+     "sube": 1
+    },
+    {
+     "voz": "taco",
+     "texto": "Hola... mamá.",
+     "vel": 0.85,
+     "viva": 1.7,
+     "grito": 0,
+     "sube": 1
+    },
+    {
+     "voz": "mama",
+     "texto": "¿Y me trajiste... juguetes nuevos?",
+     "vel": 0.82,
+     "viva": 2.0,
+     "grito": 0.1,
+     "sube": -0.5
+    }
+   ]
+  }
+ ]
+}

@@ -36,6 +36,9 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - El halo del sol y la saturación del acabado se suman: en ciudades de juego el acabado va a un tercio.
 - Brazos estirados hacia la cámara se ven como bloques; no usarlos en miniaturas.
 
+- **Segundo video (1 ene 2027), "El carrusel que se arrancó del piso", 1:18 horizontal:** primero del motor con movimiento. Pidió guion "bien loco", "nada de bobo", voces "locas, no pasivas", escenas que "parezcan un juego nítido real" y mundos locos. Falta su calificación; el anterior sacó 5 de 10.
+- El gancho funciona mejor con culpa: no "pasó algo", sino "yo lo provoqué y lo escondí".
+
 ## Sin ver todavía
 La primera vez que una idea los use, mira la foto con cuidado y corrige antes de enseñarla:
 - Objetos `dinero`, `trofeo`, `ovni`, `regalo` en escena.
@@ -47,4 +50,5 @@ La primera vez que una idea los use, mira la foto con cuidado y corrige antes de
 |---|---|---|---|
 | 31 dic 2026 | Taco grita ¡OBJECIÓN! y Santi entra en pánico | portal y cara enorme | "me gusta el estilo" |
 | 31 dic 2026 | Santi policía descubre que Bruno es el ladrón | flecha que revela | "me gusta el estilo" |
+| 1 ene 2027 | Vale medio de oro, Santi no la alcanza, "¡JUGUETE!" | transformación a medias y cuatro colores fuertes | falta su opinión |
 | 31 dic 2026 | Santi entre Taco y la gallina villana, "¡REGRÉSALO!" | villano enorme y reloj dorado | falta su opinión |

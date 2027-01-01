@@ -23,6 +23,11 @@ Trabaja como un equipo de diez especialistas (`equipo/README.md`). Antes de cada
 ## Mejorar siempre
 Al empezar cualquier trabajo lee `references/bitacora.md`: son los gustos del usuario y lo aprendido. Al terminar, agrega lo nuevo (qué le gustó, qué corrigió, qué salió mal y cómo se arregló). Cada entrega debe superar a la anterior en algo concreto; dilo en una línea.
 
+## Dos motores: elige bien
+- **`vivo/` (el normal para videos):** dibuja como un videojuego. Todo se mueve: personajes que corren, saltan, empujan, lanzan y abrazan; caras que cambian poco a poco; cámara que persigue, gira y se mete a la cara; gente, juegos y efectos. Guía completa: `references/motor-vivo.md`.
+- **`blender/`:** fondo quieto y luz de foto. Úsalo para miniaturas, fotos y lugares que solo existen ahí. Los pasos de abajo que dicen `PY` son de este motor.
+El guion, el gancho, los trajes, las voces y la publicación valen igual para los dos.
+
 ## Pasos
 1. `scripts/instalar.sh` (deja Blender en `~/.cache/historias3d/blender/venv/bin/python`, abajo `PY`).
 2. **Adapta la idea.** Decide el papel de cada personaje y su traje, los lugares y el giro final. Si dio guion, respeta sus palabras y solo divide en tomas. Aplica siempre `references/estructura-usuario.md` (la estructura del usuario, obligatoria y por encima de las demás), `references/formula-viral.md` y `references/gancho.md` (enseña tres ganchos y espera a que elija uno) y arma el archivo con `references/guion.md`. **Si es un video largo (más de 5 minutos) o el usuario pide la estructura de las referencias, usa `references/guion-largo.md`**: él pone el tema y ese esqueleto pone la estructura, minuto a minuto. Si es un reto, competencia, supervivencia o comparación de precios, usa `references/retos.md`.
