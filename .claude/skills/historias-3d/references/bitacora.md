@@ -53,5 +53,6 @@ La primera vez que una idea los use, mira la foto con cuidado y corrige antes de
 | 31 dic 2026 | Taco grita ¡OBJECIÓN! y Santi entra en pánico | portal y cara enorme | "me gusta el estilo" |
 | 31 dic 2026 | Santi policía descubre que Bruno es el ladrón | flecha que revela | "me gusta el estilo" |
 | 1 ene 2027 | Vale medio de oro, Santi no la alcanza, "¡JUGUETE!" | transformación a medias y cuatro colores fuertes | falta su opinión |
-| 1 ene 2027 | Tiburón de juguete gigante, carrusel volando, "¡NO SUBAS!" (horizontal y vertical) | monstruo de tres cuartos para que se reconozca y advertencia en el texto | falta su opinión |
+| 1 ene 2027 | Tiburón de juguete gigante, carrusel volando, "¡NO SUBAS!" (horizontal y vertical) | cielo de día, sacada del motor con movimiento | **"no se ve tan bonita"** (pálida y plana) |
+| 1 ene 2027 | Cara de Vale partida: un lado llora y el otro es de oro; carrusel arrancándose del piso de noche, "¡NO SUBAS!" | dos mitades opuestas con corte de luz, hecha en Blender sobre un fondo del motor con movimiento | rehecha; falta su opinión |
 | 31 dic 2026 | Santi entre Taco y la gallina villana, "¡REGRÉSALO!" | villano enorme y reloj dorado | falta su opinión |

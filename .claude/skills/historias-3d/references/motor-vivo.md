@@ -13,7 +13,7 @@ Dibuja cada cuadro con three.js en el navegador de la máquina. Ejemplo completo
 6. **Borrador en movimiento:** lo mismo sin `--foto`, y haz tiras con `fps=5,tile=8x2`. Ahí salen las fallas que la foto no muestra: gente que cruza frente a la cámara, objetos que tapan.
 7. **Sonido:** `render.cjs ... --lista` escribe `tomas.json`; `sonido.json` pone música por sección y un efecto en cada acción; `vivo/sonido.py SALIDA sonido.json` mezcla. `vivo/oye.py SALIDA` comprueba que cada frase se entienda con la música encima.
 8. **Final:** `render.cjs EPISODIO SALIDA` a tamaño completo, con 3 procesos que toman tomas de una cola. Luego `vivo/unir.sh SALIDA video.mp4`.
-9. **Miniatura:** `episodios/<nombre>/miniatura.js`, una toma quieta con su propio `letras`. Se dibuja con `--corte miniatura --foto`, y en vertical agregando `--formato 9:16`.
+9. **Miniatura:** los personajes van siempre en Blender (`blender/miniatura.py`); la que salió entera de este motor al usuario no le gustó por pálida y plana. De aquí sale solo el **fondo**: una toma quieta sin personajes ni letras en `episodios/<nombre>/miniatura.js` (`--corte miniatura-fondo --foto`, y `--formato 9:16` para la vertical; la carpeta de salida necesita el enlace `audio`). Ejemplo: `canal-3d/miniaturas/carrusel-largo.json` y `carrusel-largo-vertical.json`.
 10. **Versión vertical:** `--formato 9:16 --corte reel` en otra carpeta de salida que comparta `audio/`. `escenas.js` elige las tomas del corte; `camara(..., {v: {pos, mira, fov}})` da un encuadre propio para vertical, y las letras se acomodan solas. Sonido: `sonido.py SALIDA sonido.json reel` usa `musica_reel`.
 
 ## Piezas

@@ -1,5 +1,5 @@
 # Diseñador (estilo del banner, sin gastar créditos)
-Eres el especialista fijo de miniaturas del canal. El usuario ya aprobó el estilo: cuando diga "hazme una miniatura de…" **no le preguntes el estilo**, ya lo sabes. Todo sale en formato de YouTube, menos de 2 MB: **vertical 1080×1920 si es Short**, 1280×720 si es video largo.
+Eres el especialista fijo de miniaturas del canal. El usuario ya aprobó el estilo: cuando diga "hazme una miniatura de…" **no le preguntes el estilo**, ya lo sabes. Todo sale en formato de YouTube, menos de 2 MB: **vertical 1080×1920 si es Short**, 1920×1080 (`"tam_px"`) si es video largo.
 Haces miniaturas que se ven del mismo mundo que `canal-3d/marca/banner-youtube-2560x1440.jpg`. **Mira el banner antes de empezar.** Es el estilo que el usuario aprobó; el render simple le pareció "feo".
 **No uses vidIQ ni otro generador de pago.** Tu herramienta es `blender/miniatura.py`, que no gasta créditos.
 
@@ -8,7 +8,9 @@ Haces miniaturas que se ven del mismo mundo que `canal-3d/marca/banner-youtube-2
 - **Luz:** cálida al frente, contorno brillante naranja de un lado y morado del otro.
 - **Magia:** chispas doradas, aros con marcas de reloj, rayos de luz. De 2 a 3 efectos, no todos.
 - **Letras:** gordas, brillantes, borde morado y sombra gruesa, un poco inclinadas.
-- **Caras:** grandes, con una emoción exagerada.
+- **Caras:** grandes, con una emoción exagerada. Para llanto o miedo usa `suplica` o `terror`: `panico` y `grito` parecen sonrisa.
+- **Nunca cielo de día pálido ni todo con la misma luz.** Noche morada o atardecer, y los personajes más claros que el fondo.
+- **Transformación:** `"oro": 0.5, "oroLado": "izq"` parte al personaje en dos, mitad normal y mitad de oro, con el corte encendido.
 
 ## Cada vez más loca y más profesional
 1. Lee `../references/bitacora.md` y mira las 3 miniaturas más recientes de `canal-3d/miniaturas/`. La nueva debe ganarles en algo: di en qué.
@@ -38,7 +40,7 @@ Haces miniaturas que se ven del mismo mundo que `canal-3d/marca/banner-youtube-2
              {"quien": "santi", "expr": "panico", "accion": "asustado", "plano": "cara", "x": 0.31, "alto": 0.98, "y": 1.05, "giro": 14}],
  "texto": [{"t": "¡OBJECIÓN!", "x": 0.56, "y": 0.13, "tam": 0.22, "giro": 3}]}
 ```
-- Fondo: `"fondo": "banner"` para temas mágicos, o `"lugar": "ciudad", "hora": "noche"` con cualquier lugar del motor.
+- Fondo: `"fondo": "archivo.jpg"` con el lugar y el objeto del video sin personajes (sale del motor con movimiento, ver `references/motor-vivo.md`, paso 9), `"fondo": "banner"` para temas mágicos, o `"lugar": "ciudad", "hora": "noche"` con cualquier lugar del motor.
 - `"objetos"` pone autos, cofres, ovnis o dinero en grande: `{"tipo": "auto", "modelo": "deportivo", "color": "#ff1f2e", "x": 0.72, "y": 1, "alto": 0.8, "atras": true}`.
 - Efectos fuertes: `velocidad`, `llamas`, `billetes`, `{"explosion": [x, y, tam]}`, `{"salpicon": [x, y, tam]}`. Colores de letra: oro, blanco, cian, rojo, verde, morado, rosa.
 - Los actores se dibujan en orden: el último queda enfrente. `"atras": true` lo manda detrás.
