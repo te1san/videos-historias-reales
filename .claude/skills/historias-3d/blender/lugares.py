@@ -180,6 +180,9 @@ LUGARES = dict(mar=marino.mar, arrecife=marino.arrecife, carretera=marino.carret
 
 import ciudades  # mundos de videojuego
 LUGARES.update(ciudades.CIUDADES)
+import mundo_roblox  # mundos que también se abren en Roblox Studio
+LUGARES['santilandia'] = mundo_roblox.santilandia
+LUGARES.update({f'santilandia_{z}': (lambda hora='noche', z=z, **k: mundo_roblox.santilandia(hora, z, **k)) for z in ('entrada', 'carrusel', 'rueda')})
 
 
 def crear(nombre, hora='dia', **k):

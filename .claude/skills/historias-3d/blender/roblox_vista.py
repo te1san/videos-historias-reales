@@ -12,13 +12,15 @@ F = {'Block': cubo, 'Cuna': cuna, 'Cylinder': cil, 'Ball': bola}; G = {}
 for p in P:
     if p['a'] >= 1: pass
     else:
-        v, f = F[p['f']]; c = p['c']; q = (v * np.array(p['t'])) @ np.array(c[3:]).reshape(3, 3).T + np.array(c[:3]); q = np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1); g = G.setdefault((p['m'], tuple(round(x, 3) for x in p['k'])), [[], [], 0]); g[0].append(q); g[1] += [tuple(i + g[2] for i in k) for k in f]; g[2] += len(v)
+        v, f = F[p['f']]; c = p['c']; q = (v * np.array(p['t'])) @ np.array(c[3:]).reshape(3, 3).T + np.array(c[:3]); q = np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1); g = G.setdefault((p['m'], tuple(round(x, 3) for x in p['k']), round(p['a'], 2), p.get('g') == 'Cielo'), [[], [], 0]); g[0].append(q); g[1] += [tuple(i + g[2] for i in k) for k in f]; g[2] += len(v)
     if p.get('l'):
         l = p['l']; d = bpy.data.lights.new('l', 'POINT'); d.color = [lin(x) for x in l[:3]]; d.energy = l[4] * l[3] ** 2 * 2.2; d.shadow_soft_size = 1.2; o = bpy.data.objects.new('l', d); o.location = R2B(p['c'][:3]); s.collection.objects.link(o)
-for (m, k), (vs, fs, _) in G.items():
+for (m, k, tr, ci), (vs, fs, _) in G.items():
     me = bpy.data.meshes.new(m); me.from_pydata(np.concatenate(vs).tolist(), [], fs); me.polygons.foreach_set('use_smooth', [len(f) == 4 and False for f in fs]); ob = bpy.data.objects.new(m, me); s.collection.objects.link(ob); mt = bpy.data.materials.new(m); me.materials.append(mt); mt.use_nodes = True; nt = mt.node_tree; b = nt.nodes['Principled BSDF']; col = [lin(x) for x in k] + [1]; b.inputs['Base Color'].default_value = col
     r, me_ = {'Metal': (.28, .85), 'Marble': (.22, 0), 'Glass': (.08, 0), 'Slate': (.75, 0), 'Fabric': (.95, 0), 'Wood': (.6, 0)}.get(m, (.45, 0)); b.inputs['Roughness'].default_value = r; b.inputs['Metallic'].default_value = me_
-    if m == 'Neon': b.inputs['Emission Color'].default_value = col; b.inputs['Emission Strength'].default_value = 2.2
+    if m == 'Neon': b.inputs['Emission Color'].default_value = col; b.inputs['Emission Strength'].default_value = .85 if ci else 1.5
+    if ci: b.inputs['Base Color'].default_value = (0, 0, 0, 1); ob.visible_diffuse = ob.visible_shadow = False  # el cielo no tapa la luz
+    if tr: b.inputs['Alpha'].default_value = 1 - tr
     if m in ('Marble', 'Slate'):
         t = nt.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = .25 if m == 'Marble' else .8; t.inputs['Detail'].default_value = 8; t.inputs['Distortion'].default_value = 2 if m == 'Marble' else 0; g = nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(g.outputs['Position'], t.inputs['Vector']); x = nt.nodes.new('ShaderNodeMixRGB'); x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = .5; x.inputs[1].default_value = col; h = nt.nodes.new('ShaderNodeValToRGB'); h.color_ramp.elements[0].position = .35; h.color_ramp.elements[0].color = (.45, .5, .75, 1); h.color_ramp.elements[1].position = .55; nt.links.new(t.outputs[0], h.inputs[0]); nt.links.new(h.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], b.inputs['Base Color'])
 w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; b = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); b.inputs[0].default_value = (.3, .36, .8, 1); b.inputs[1].default_value = .9
