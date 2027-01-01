@@ -135,7 +135,7 @@ if __name__ == '__main__':
     for x in TO:
         for k, d in x['voces']:
             if k in hecho: continue
-            hecho.add(k); v = lee(f'{O}/audio/{k:03d}.mp3'); v = v / (np.sqrt(np.mean(v[np.abs(v) > .03] ** 2)) + 1e-9) * .16; v = np.tanh(1.5 * v) / 1.25; suma(vo, v, x['ini'] + d); suma(vo, fftconvolve(v, SALA)[:len(v) + SR // 3] * .05, x['ini'] + d)
+            hecho.add(k); v = lee(f'{O}/audio/{k:03d}.mp3'); v = v / (np.sqrt(np.mean(v[np.abs(v) > .03] ** 2)) + 1e-9) * .16; v = np.tanh(1.5 * v) / 1.25 * G.get('voz', {}).get(str(k), 1); suma(vo, v, x['ini'] + d); suma(vo, fftconvolve(v, SALA)[:len(v) + SR // 3] * .05, x['ini'] + d)
             if gr[k]['grito'] > .5 or gr[k]['voz'] == 'mama': suma(vo, fftconvolve(v, ECO) * (.13 if gr[k]['voz'] != 'mama' else .3), x['ini'] + d)
             if gr[k]['voz'] == 'mama': g = fil(v, 260); suma(vo, g, x['ini'] + d, .9)
     L = [(ini[a], e) for a, e in G['musica']] + [(t, None)]
@@ -148,7 +148,7 @@ if __name__ == '__main__':
         for r in range(rep): suma(ef, x, ini[tm] + s + r * cada, g * .5 * (1 if r % 2 == 0 else .8), pan)
         if eco: suma(ef, fftconvolve(x, ECO)[:len(x) + SR], ini[tm] + s, g * eco * .5)
     e = np.abs(vo).max(1); e = uniform_filter1d(maximum_filter1d(e, int(.09 * SR)), int(.07 * SR)); du = np.clip(e / .09, 0, 1)[:, None]; mu = mu / (np.sqrt(np.mean(mu[np.abs(mu).max(1) > 1e-4] ** 2)) + 1e-9) * .1
-    y = vo * 1.25 + mu * (1 - .62 * du) + ef * (1 - .42 * du) * .8; y = np.tanh(y * 1.05)
+    y = vo * 1.25 + mu * (1 - .74 * du) + ef * (1 - .64 * du) * .8; y = np.tanh(y * 1.05)
     for a, n in ((y, 'mezcla'), (vo, 'voces')):
         p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9' if n == 'mezcla' else 'anull', '-ar', str(SR), f'{O}/{n}.wav'], stdin=subprocess.PIPE); p.communicate(a.astype(np.float32).tobytes())
     print(f'{t:.2f} s, {len(hecho)} voces, {len(G["efectos"])} efectos'); falta = set(range(len(gr))) - hecho; falta and print('VOCES SIN USAR', falta)
