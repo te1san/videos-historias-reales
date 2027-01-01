@@ -1,12 +1,76 @@
 {
- "modelo": "eleven_multilingual_v2",
+ "modelo": "eleven_v4",
  "tempo": 1.12,
  "voces": {
-  "santi": {"voice_id": "", "busca": "chico joven, latino, rápido y emocionado (es el narrador)", "ajustes": {"stability": 0.38, "similarity_boost": 0.8, "style": 0.45}},
-  "vale": {"voice_id": "", "busca": "chica joven, latina, lista y segura", "ajustes": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.4}},
-  "taco": {"voice_id": "", "busca": "voz seria y elegante, muy formal: el chiste es que es un ajolote", "ajustes": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.25}},
-  "bruno": {"voice_id": "", "busca": "chico presumido, arrogante", "ajustes": {"stability": 0.42, "similarity_boost": 0.8, "style": 0.5}},
-  "chelo": {"voice_id": "", "busca": "señora mayor, mexicana, regañona y cariñosa", "ajustes": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.5}},
-  "cuadros": {"voice_id": "", "busca": "hombre maduro, voz grave, gruñón", "ajustes": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.45}}
- }
+  "santi": {
+   "voice_id": "E51qjmdLMqPkrDSNELl5",
+   "busca": "chico joven, latino, rápido y emocionado (es el narrador)",
+   "ajustes": {
+    "stability": 0.38,
+    "similarity_boost": 0.8,
+    "style": 0.45
+   },
+   "nombre": "Santiago (voz del dueño del canal)"
+  },
+  "vale": {
+   "voice_id": "zJtOCbdQjTZt7YZtkRDP",
+   "busca": "chica joven, latina, lista y segura",
+   "ajustes": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.4
+   },
+   "nombre": "Natalia"
+  },
+  "taco": {
+   "voice_id": "cQIBhnciTWugZAxX52uW",
+   "busca": "voz seria y elegante, muy formal: el chiste es que es un ajolote",
+   "ajustes": {
+    "stability": 0.6,
+    "similarity_boost": 0.8,
+    "style": 0.25
+   },
+   "nombre": "Charlee"
+  },
+  "bruno": {
+   "voice_id": "HwKIa2KpFZgT3dBz6K2u",
+   "busca": "chico presumido, arrogante",
+   "ajustes": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.5
+   },
+   "nombre": "Carlos - energetic and confident"
+  },
+  "chelo": {
+   "voice_id": "aYQAm4rWuigkeuRA5i92",
+   "busca": "señora mayor, mexicana, regañona y cariñosa",
+   "ajustes": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.5
+   },
+   "nombre": "Grandma Aurora"
+  },
+  "cuadros": {
+   "voice_id": "",
+   "busca": "hombre maduro, voz grave, gruñón",
+   "ajustes": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.45
+   }
+  },
+  "mama": {
+   "voice_id": "4SvoAvHFF1wAZU7uCg9D",
+   "nombre": "Guadalupe",
+   "busca": "mamá dulce que da miedo (la mamá gigante de Taco)",
+   "ajustes": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.45
+   }
+  }
+ },
+ "como": "Se graban con el conector de ElevenLabs; ver references/motor-vivo.md, paso 2."
 }

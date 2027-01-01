@@ -166,5 +166,6 @@ export default async m => {
     };
     if (m.corte === 'reel') { toma('fin-reel', 'g', 2.3, [], (t, u) => { enG(t + 30, .6, .4); act(vale, L(6.5, 4.95), 6, fijo(MOV.llamar(0)), emo(t, 'llora'), { en: 'car', oro: mez(.8, .97, u) }); camara(L(mez(14, 2, u), 8.6, 1.9), L(6, 4.9, 1.7), 50, { en: 'car', v: { pos: L(mez(14, 2, u), 9.4, 2.4), mira: L(6, 4.9, 1.9), fov: 62 } }); U.vin.value = .7; U.tinte.value.set(.72, .66, .8); });
         const R_ = 'vale-oro santi-corre arranca persigue vale-pregunta culpa otros-mundos tercera lava-salta zapato gran-salto piernas bruno objecion jala sin-freno mar-cae surfea sombra tiburon abre atorado mipulsera atrapa sin-piso mijo abuela fin-reel'.split(' '), Q = R_.map(k => { const x = TO.find(t => t.id === k); if (!x) throw Error('reel sin ' + k); return x; }); TO.length = 0; TO.push(...Q); }
+    if (m.corte === 'miniatura') return (await import('./miniatura.js')).default({ TO, W, VE, act, P, V, sen, cosn, mezclaCara, ch, car, pez, tib, camara, pega, pulsera, roto, K, santi, vale, taco, chelo, ESTELA, m, dibuja, R, chancla, cerca, s });
     return { tomas: TO, dibuja, letras };
 };

@@ -1,0 +1,18 @@
+// Miniatura del carrusel largo: horizontal (YouTube) y vertical (--formato 9:16). Se dibuja con:  node vivo/render.cjs carpeta salida --corte miniatura --foto
+export default c => {
+    const { TO, W, VE, act, P, V, sen, cosn, mezclaCara, ch, car, pez, tib, camara, pega, pulsera, roto, K, santi, vale, taco, chelo, ESTELA, m, dibuja, R, chancla, cerca, s } = c; TO.length = 0;
+    TO.push({ id: 'miniatura', mundo: 'm', dur: 1, voces: [], f: () => {
+        const U = m.u; roto(); W.m.ts.set(7, -44, 12); W.m.anima(2.2); W.m.espuma.set(0, -5, 5);
+        car.g.position.set(...(VE ? [6.2, 15, -30] : [11.8, 4.6, -20])); car.g.rotation.set(.3, 0, VE ? -.3 : -.34); car.anima(1, .25);
+        const e = pez(VE ? [-4.2, 5.2, -21] : [-8.2, .1, -17], VE ? .8 : 1.0, VE ? -.3 : -.32, .04); tib.g.scale.setScalar(VE ? 1.15 : 1.35); tib.g.updateMatrixWorld(true); tib.boca(1).nada(.3); tib.llave.rotation.y = .5;
+        act(vale, VE ? [-.66, .55, 2.0] : [-1.25, -.05, 1.5], 18, P({ bD: [24, 108, 0], bI: [92, 24, 0], cD: 14, cI: 8, tor: [-6, 0, 0], cab: [4, 6, 10], cad: [0, 0, 7] }), mezclaCara('terror', 'llora', .5), { oro: .6, parp: false });
+        act(santi, VE ? [.72, .35, 1.7] : [1.35, -.05, 1.1], -24, P({ bD: [84, 0, 0], bI: [56, -96, 0], cD: 6, cI: 34, tor: [-8, 6, 0], cab: [6, -4, -9], cad: [0, 0, -8] }), mezclaCara('panico', 'grito', .6), { parp: false });
+        const n = V(0, 7.6 * K, 20 * K).applyMatrix4(tib.g.matrixWorld); act(taco, [n.x, n.y + (VE ? .95 : .8), n.z], 0, P({ bD: [150, 30, 0], bI: [150, -30, 0], cD: 20, cI: 20, pD: [30, 20, 0], pI: [30, -20, 0], tor: [10, 0, 0], cab: [16, 0, 6] }), 'panico', { parp: false });
+        vale.contorno('#ffe08a', 1.7); santi.contorno('#bff4ff', 1.6); taco.contorno('#ff9ad8', 1.5);
+        ch.rafaga(.3, { pos: [vale.g.position.x, 1.15, .6], n: 50, vel: 3.2, sube: 2, grav: 2, vida: 1, tam: .065, color: ['#ffd23a', '#fff0a0', '#ff9a3a'] }); ch.rafaga(.3, { pos: [vale.g.position.x, 1.1, .5], n: 22, vel: 4, sube: 2, grav: 2, vida: 1, tam: .12, tipo: 'cubo', color: ['#ffc83a', '#ffe08a'] });
+        for (let i = 0; i < 6; i++) { const a = [-5.2 + 2.1 * i, .1, -3.6 - (i % 2)]; ch.rafaga(.34, { pos: a, n: 30, vel: 4, sube: 7, grav: 9, vida: 1, tam: .12, color: ['#fff', '#c8f6ff'], sem: i }); ch.rafaga(.4, { pos: a, n: 9, tipo: 'hum', vel: 2.5, sube: 2.5, grav: 3, vida: 1, tam: .6, color: ['#fff', '#d8f8ff'], sem: i + 9 }); }
+        VE ? camara([.05, 1.5, 6.1], [.05, 2.1, 0], 50, { roll: -3, v: { fov: 52 } }) : camara([.1, 1.25, 5.0], [.1, 1.5, 0], 42, { roll: -3 }); U.zoom.value = 0; U.sat.value = 1.3; U.vin.value = .3; U.tinte.value.set(1.07, 1, .94); U.exp.value = .74; } });
+    const letras = g => { const L = VE ? [['¡NO', 250, -215], ['SUBAS!', 250, 0]] : [['¡NO SUBAS!', 250, 0]]; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.save(); g.translate(VE ? 540 : 960, VE ? 1730 : 990); g.rotate(-.035);
+        const pinta = (f) => { for (const [x, z, y] of L) { g.font = z + 'px titulo'; f(x, z, y); } }; g.shadowColor = '#000a'; g.shadowBlur = 40; pinta((x, z, y) => { g.lineWidth = 60; g.strokeStyle = '#2a0650'; g.strokeText(x, 0, y + 12); }); g.shadowBlur = 0; pinta((x, z, y) => { g.lineWidth = 40; g.strokeStyle = '#8a1ae0'; g.strokeText(x, 0, y); }); pinta((x, z, y) => { g.lineWidth = 15; g.strokeStyle = '#fff'; g.strokeText(x, 0, y); const q = g.createLinearGradient(0, y - z * .8, 0, y); q.addColorStop(0, '#fff6a8'); q.addColorStop(.5, '#ffc81a'); q.addColorStop(.52, '#ffab10'); q.addColorStop(1, '#ff4a10'); g.fillStyle = q; g.fillText(x, 0, y); }); g.restore(); };
+    return { tomas: TO, dibuja, letras };
+};
