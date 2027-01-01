@@ -12,6 +12,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - **Los Shorts llevan miniatura vertical** (1080 × 1920): lo pidió el 31 dic 2026. Solo los videos largos van en horizontal.
 
 ## Lo que no le gusta
+- **El video "Objeción" le pareció 5 de 10** frente a sus referencias (1 ene 2027). Pidió no rehacerlo. No dijo qué falló; pregúntale antes del siguiente.
 - Objetos sueltos sobre fondo gris: le parecieron feos. Enséñale siempre una escena completa, con cielo, luces y personajes.
 - Animales con pelo real y árboles de foto.
 - El render simple: "muy básico", "feo".
