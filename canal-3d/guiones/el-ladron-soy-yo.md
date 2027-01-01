@@ -46,6 +46,6 @@ CHELO: ¡Yo, mijo! Es que te ves bien guapo trabajando. ¿Quién crees que te so
 SANTI: Vale sacó las esposas. Mi abuela sacó el mole. Y ahora el juez eres tú: ¿la arrestamos… o le damos una placa?
 
 ## Títulos
-1. Mi CRUSH lleva 3 MESES buscando a un LADRÓN y NO SABE que SOY YO 😳
-2. Soy POLICÍA y el LADRÓN que tengo que ATRAPAR SOY YO 🚔
+1. Soy POLICÍA y el LADRÓN que tengo que ATRAPAR SOY YO 🚔
+2. Mi COMPAÑERA lleva 3 MESES buscando a un LADRÓN y NO SABE que SOY YO 😳
 3. El LADRÓN de la FOTO SOY YO y NO ME ACUERDO de NADA 😱
