@@ -4,17 +4,8 @@
 Para videos largos, sigue con `guion-largo.md`. Para retos, con `retos.md`.
 Datos de vidIQ, 31 dic 2026 (@Frabyesp y @maaresitoR). La fórmula sube las probabilidades; no garantiza vistas.
 
-## 1. Los primeros 2 segundos
-La primera frase ya es lo más loco de la historia. Sin saludo, sin "hola amigos", sin presentar a nadie.
-- Fórmula: **[quién soy o quién es] + [lo imposible] + [ya está pasando]**.
-- Ejemplo nuestro: "Mi abogado es un ajolote y acaba de regresar el tiempo."
-- En pantalla: cara de susto o acción desde el primer cuadro, nunca un paisaje vacío.
-
-## 2. Segundos 2 a 15: el problema
-Suma de inmediato una **regla, un plazo o un secreto** y a la persona que menos debe enterarse. Los tres videos analizados lo hacen antes del segundo 16.
-- Regla exacta: el poder hace una sola cosa y tiene un límite claro.
-- Plazo: "tengo 30 días", "solo 3 veces al día", "7 días".
-- Choque: quien le importa al protagonista está justo del otro lado del secreto.
+## 1 y 2. Los primeros 15 segundos
+Lee `gancho.md`: cinco piezas en unas 60 palabras (contradicción, ahora mismo, la persona que menos debe saberlo, "el problema es que…" y una pregunta abierta). Arranca dentro del problema; el poder no se explica antes.
 
 ## 3. Segundo 15 en adelante: "Para entender cómo llegué aquí…"
 Regresa al inicio en pocas frases, con detalles raros y muy concretos (números exactos, un objeto, una manía). Después:
@@ -40,7 +31,8 @@ Regresa al inicio en pocas frases, con detalles raros y muy concretos (números 
 Para una idea nueva: elige un molde, cambia el mundo, el poder y la regla, y dale a cada personaje un papel que choque.
 
 ## 5. Revisión antes de enseñar el guion
-- [ ] ¿La primera frase se entiende sola y sorprende?
+- [ ] ¿El gancho cumple las cinco piezas de `gancho.md` y el usuario ya lo eligió?
+- [ ] ¿Va a unas 210 palabras por minuto sin relleno?
 - [ ] ¿La idea cabe en una frase? ¿Se entiende sin sonido con la primera imagen?
 - [ ] ¿Hay regla o plazo antes del segundo 15?
 - [ ] ¿Cada frase trae algo nuevo? Quita las que no.

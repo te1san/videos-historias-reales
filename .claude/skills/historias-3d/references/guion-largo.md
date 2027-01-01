@@ -26,7 +26,7 @@ Tiempos para 25 minutos; con otra duración usa el porcentaje. Entre paréntesis
 
 | % | Minuto | Qué pasa |
 |---|---|---|
-| 0–1 | 0:00–0:15 | **Gancho.** Frase central + el peor momento + una ironía. Termina con "Para entender cómo llegué aquí…" (0:15 y 0:16) |
+| 0–1 | 0:00–0:15 | **Gancho** (las cinco piezas de `gancho.md`). Termina con "Para entender cómo llegué aquí…" (0:15 y 0:16) |
 | 1–4 | 0:15–1:00 | **Origen** contado con una anécdota chistosa y números exactos |
 | 4–11 | 1:00–2:45 | **La regla con tres ejemplos:** chistoso, más grande, y uno que ya duele. Aquí sale el vacío (A 1:36, B 2:55) |
 | 8–20 | 2:00–5:00 | **Trato o meta con plazo** (A 2:26, B 5:07) y **la persona**. Siembra una semilla con advertencia: "eso me iba a costar todo" (A 2:59) |
