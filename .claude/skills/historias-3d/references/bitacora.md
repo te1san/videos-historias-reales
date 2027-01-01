@@ -13,6 +13,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - **Los Shorts llevan miniatura vertical** (1080 × 1920): lo pidió el 31 dic 2026. Solo los videos largos van en horizontal.
 
 ## Lo que no le gusta
+- **Repetir personajes de apoyo y lugares** (1 ene 2027): "ya quita el ajolote de personaje abogado", "una abuela nueva, cosas nuevas, sillas nuevas, todo realista". Cada idea estrena mundos, objetos y secundarios.
 - **El carrusel largo lo aburrió un poco** (1 ene 2027): "le falta ser más extremo y mejores ideas". Causas medidas y reglas nuevas en `formula-viral.md`, 4 bis, y `vivo/ritmo.py`.
 - **El video "Objeción" le pareció 5 de 10** frente a sus referencias (1 ene 2027). Pidió no rehacerlo. Lo primero que falló fue el guion: los primeros segundos no enganchan y no se parecen a los de sus referencias. Corregido en `gancho.md`.
 - Objetos sueltos sobre fondo gris: le parecieron feos. Enséñale siempre una escena completa, con cielo, luces y personajes.
@@ -58,5 +59,5 @@ La primera vez que una idea los use, mira la foto con cuidado y corrige antes de
 | 1 ene 2027 | Cara de Vale partida: un lado llora y el otro es de oro; carrusel arrancándose del piso de noche, "¡NO SUBAS!" | dos mitades opuestas con corte de luz, hecha en Blender sobre un fondo del motor con movimiento | rehecha; falta su opinión |
 | 31 dic 2026 | Santi entre Taco y la gallina villana, "¡REGRÉSALO!" | villano enorme y reloj dorado | falta su opinión |
 
-## Ideas propuestas (sin elegir)
-1 ene 2027: el piso es lava de verdad; las mentiras de Santi se hacen realidad; vendió a su abuela por un peso. No escribir el guion hasta que elija.
+## Ideas propuestas
+1 ene 2027: el piso es lava de verdad; las mentiras de Santi se hacen realidad; vendió a su abuela por un peso. **Eligió la de la abuela.** Guion en `canal-3d/guiones/vendi-a-mi-abuela.md`, pidió hacerla como Short vertical de 1:15.
