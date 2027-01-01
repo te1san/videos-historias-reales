@@ -1,4 +1,4 @@
-# Ganchos propuestos (1 ene 2027, falta que el usuario elija)
+# Ganchos propuestos (1 ene 2027, el usuario eligió el 3, ver guiones/el-ladron-soy-yo.md)
 
 ## 1. "La segunda vez me lo preguntaste más bonito"
 Mi crush me acaba de decir que no por tercera vez hoy. Ella no se acuerda de las otras dos. Mi abogado es un ajolote y, si grita ¡objeción!, todo regresa diez segundos. Solo puede tres veces al día y ya las gasté. El problema es que Vale me miró raro y me dijo: "La segunda vez me lo preguntaste más bonito".
