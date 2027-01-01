@@ -31,6 +31,15 @@ Regresa al inicio en pocas frases, con detalles raros y muy concretos (números 
 
 Para una idea nueva: elige un molde, cambia el mundo, el poder y la regla, y dale a cada personaje un papel que choque.
 
+## 4 bis. Ideas extremas
+El usuario se aburrió con el carrusel largo (1 ene 2027) y pidió "más extremo" y "mejores ideas". Medido: 122 palabras por minuto en vez de 210, lento desde el 0:30, y tres mundos seguidos con la misma mecánica (llegan, hay peligro, se van). El espectáculo no tapa una idea floja.
+1. **Algo de todos los días, llevado a lo imposible.** Un juego de niños, una mentira, una venta. Si hay que explicar el mundo, no sirve. Prueba: se cuenta en una frase de 12 palabras y dan ganas de preguntar "¿y qué pasó?".
+2. **La culpa es de Santi y crece sola.** Cada intento de arreglarlo lo empeora.
+3. **Escalera de locura:** cada 20 segundos pasa algo más grande que lo anterior y de otro tipo (peligro, secreto, traición, risa, pérdida). Nunca dos veces la misma mecánica con otro fondo.
+4. **Algo se pierde de verdad** antes de la mitad, y no regresa gratis.
+5. **Cada 30 segundos, un dato que cambia lo que creíamos.** Anota los giros con su segundo antes de escribir los diálogos.
+Extremo es peligro, tamaño, sorpresa y consecuencias; nunca sangre ni crueldad.
+
 ## 5. Revisión antes de enseñar el guion
 - [ ] ¿El gancho cumple las cinco piezas de `gancho.md` y el usuario ya lo eligió?
 - [ ] ¿Va a unas 210 palabras por minuto sin relleno?
