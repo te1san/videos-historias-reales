@@ -9,6 +9,8 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - El banner y la foto de perfil del canal.
 - Quiere que el motor traiga ya listas **ciudades de videojuego** para sus futuros videos, creadas por mí. Pidió parar los objetos sueltos (31 dic 2026).
 
+- **Los Shorts llevan miniatura vertical** (1080 × 1920): lo pidió el 31 dic 2026. Solo los videos largos van en horizontal.
+
 ## Lo que no le gusta
 - Objetos sueltos sobre fondo gris: le parecieron feos. Enséñale siempre una escena completa, con cielo, luces y personajes.
 - Animales con pelo real y árboles de foto.

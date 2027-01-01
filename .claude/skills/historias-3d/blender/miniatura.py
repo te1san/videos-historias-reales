@@ -170,4 +170,4 @@ while True:  # YouTube pide menos de 2 MB
     im.save(OUT, quality=q)
     if os.path.getsize(OUT) < 1.9e6 or q < 60: break
     q -= 5
-im.resize((168, 94), Image.LANCZOS).save(os.path.splitext(OUT)[0] + '-chica.jpg', quality=92); print('miniatura:', OUT, os.path.getsize(OUT) // 1024, 'KB', flush=True); os._exit(0)
+im.resize((168, 94) if W > H else (135, 240), Image.LANCZOS).save(os.path.splitext(OUT)[0] + '-chica.jpg', quality=92); print('miniatura:', OUT, os.path.getsize(OUT) // 1024, 'KB', flush=True); os._exit(0)

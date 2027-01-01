@@ -23,5 +23,5 @@ Vale regresó el tiempo 47 veces. Aquí solo viste unas cuantas… ¿qué crees 
 
 ## Al subirlo
 - Es vertical, así que YouTube lo publica como Short.
-- La miniatura horizontal (`canal-3d/miniaturas/objecion-3-veces.jpg`) sirve para la versión larga o para una publicación; en un Short la portada se elige de un cuadro del video desde el celular.
+- Miniatura: `canal-3d/miniaturas/objecion-vertical.jpg` (1080 × 1920). Si al subirlo YouTube solo deja elegir un cuadro del video, hay que ponerla como cuadro dentro del video.
 - YouTube pregunta si el video es para niños: revísalo antes de publicar.
