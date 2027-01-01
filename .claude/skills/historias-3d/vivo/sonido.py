@@ -60,6 +60,11 @@ def lava(d): t = t_(d); x = ruido(d); o = 1.8 * fil(x, 160) * (1 + .4 * np.sin(P
 def espacio(d): t = t_(d); x = ruido(d); return .5 * fil(x, [250, 900], 'band') * (.6 + .4 * np.sin(PI2 * .4 * t)) + .25 * np.sin(PI2 * 110 * t) * (.5 + .5 * np.sin(PI2 * .25 * t))
 def viento(d): t = t_(d); return fil(ruido(d), [350, 1700], 'band') * (.6 + .4 * np.sin(PI2 * 1.3 * t))
 def feria(d): return .5 * fil(ruido(d), [300, 2200], 'band') * (.5 + .3 * np.sin(PI2 * .9 * t_(d))) + .6 * gente(d, 0, int(6 * d))[:int(d * SR)]
+def mar(d): t = t_(d); x = ruido(d); return 1.3 * fil(x, [90, 700], 'band') * (.65 + .35 * np.sin(PI2 * .33 * t)) + .35 * fil(x, [1500, 6000], 'band') * (.5 + .5 * np.sin(PI2 * .5 * t + 1)) ** 2
+def splash(d=1.5): x = ruido(d); return np.tanh(1.6 * fil(x, [300, 5200], 'band') * env(d, .012, k=5) + .9 * fil(x, 240) * env(d, .01, k=7) + .4 * sum_(d, lambda: burbuja(.1 + .15 * R.random()), 14)[:len(x)] * env(d, .1, k=3))
+def rugido(d=1.3): t = t_(d); f = 78 * (1 + .25 * np.sin(np.pi * t / d)); x = (np.cumsum(f * (1 + .03 * np.sin(PI2 * 27 * t))) / SR % 1) * 2 - 1; return np.tanh(2.5 * fil(x + .6 * ruido(d), [70, 1100], 'band')) * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .3)
+def chancla(d=.5): return .9 * fil(ruido(d), [1100, 6500], 'band') * env(d, .0006, k=20) + .6 * bar(420, 160, d) * env(d, .001, k=16)
+def tension(d=2.): t = t_(d); return fil(sierra(73.4, d, 5, .01) + sierra(77.8, d, 5, .01), 900) * (t / d) ** 1.5
 def sum_(d, f, por_s):
     o = np.zeros(int(d * SR))
     for _ in range(int(d * por_s)): q = f(); i = int(R.random() * max(1, len(o) - len(q))); o[i:i + len(q)] += q[:len(o) - i]
@@ -78,10 +83,10 @@ def musica(estilo, d, t0=0):
     o = np.zeros((int((d + 3) * SR), 2))
     def pon(x, t, g=1., pan=0.):
         i = int(max(0, t) * SR); x = x[:max(0, len(o) - i)]; o[i:i + len(x), 0] += x * g * (1 - max(0, pan)); o[i:i + len(x), 1] += x * g * (1 + min(0, pan))
-    bpm, tono = dict(huida=(156, 50), recuerdo=(108, 50), lava=(164, 48), galaxia=(150, 52), triste=(76, 50), poder=(150, 50), cuarto=(92, 62), mama=(84, 38), nada=(100, 50))[estilo]; b = 60 / bpm; co = 8 * b; c = 0
+    bpm, tono = dict(huida=(156, 50), recuerdo=(108, 50), lava=(164, 48), galaxia=(150, 52), triste=(76, 50), poder=(150, 50), cuarto=(92, 62), mama=(84, 38), mar=(168, 50), epico=(160, 50), nada=(100, 50))[estilo]; b = 60 / bpm; co = 8 * b; c = 0
     while c * co < d and estilo != 'nada':
         T = c * co; q = lambda p: T + p * b; ok = lambda p: q(p) < d
-        if estilo in ('huida', 'lava', 'galaxia', 'poder'):
+        if estilo in ('huida', 'lava', 'galaxia', 'poder', 'mar', 'epico'):
             for p in range(8):
                 if not ok(p): break
                 pon(BOMBO, q(p), .95)
@@ -91,11 +96,11 @@ def musica(estilo, d, t0=0):
                 if ok(p): a = [x for x in ACO if x[0] <= p][-1]; r = tono - 12 + a[1] + (12 if p % 1 else 0); pon(np.tanh(2 * fil(sierra(n2f(r), b * .46, 3), 700 if estilo != 'lava' else 1100)) * env(b * .46, .004, k=2), q(p), .34)
             for a in ACO:
                 if ok(a[0]):
-                    for x in a[1:]: pon((metales if estilo in ('lava', 'poder') else cuerdas)(n2f(tono + 12 + x), b * 2), q(a[0]), .1 if estilo != 'poder' else .15, (x % 5 - 2) * .2)
-                    if estilo in ('lava', 'poder'): pon(metales(n2f(tono - 12 + a[1]), b * .8), q(a[0] + 1.5), .3)
+                    for x in a[1:]: pon((metales if estilo in ('lava', 'poder', 'mar', 'epico') else cuerdas)(n2f(tono + 12 + x), b * 2), q(a[0]), .1 if estilo != 'poder' else .15, (x % 5 - 2) * .2)
+                    if estilo in ('lava', 'poder', 'mar', 'epico'): pon(metales(n2f(tono - 12 + a[1]), b * .8), q(a[0] + 1.5), .3)
             for p, n in TEMA:
                 if ok(p):
-                    if estilo in ('huida', 'poder'): pon(organillo(n2f(tono + 24 + n), b * .45), q(p), .13, .25 * (-1) ** int(p * 2))
+                    if estilo in ('huida', 'poder', 'epico'): pon(organillo(n2f(tono + 24 + n), b * .45), q(p), .13, .25 * (-1) ** int(p * 2))
                     elif estilo == 'galaxia': [pon(campana(.5, n2f(tono + 24 + n + 12 * e)), q(p + .25 * e), .1 - .03 * e, .6 * (-1) ** int(p * 2 + e)) for e in (0, 1)]
                     elif p % 1 == 0: pon(metales(n2f(tono + 12 + n), b * .9), q(p), .16)
         elif estilo == 'recuerdo':
@@ -122,6 +127,7 @@ def lee(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 
 if __name__ == '__main__':
     O, G = sys.argv[1], json.load(open(sys.argv[2])); TO = json.load(open(O + '/tomas.json')); ini, t = {}, 0.
     for x in TO: n = round(x['dur'] * 24) / 24; ini[x['id']] = t; x['ini'] = t; t += n
+    co = sys.argv[3] if len(sys.argv) > 3 else ''; G['musica'] = [x for x in G.get('musica_' + co, G['musica']) if x[0] in ini]; G['efectos'] = [x for x in G['efectos'] if x[0] in ini]
     N = int(t * SR); vo, mu, ef = np.zeros((N, 2)), np.zeros((N, 2)), np.zeros((N, 2)); gr = json.load(open(O + '/audio/habla.json'))
     def suma(B, x, t0, g=1., pan=0.):
         x = x if x.ndim == 2 else np.stack([x * (1 - max(0, pan)), x * (1 + min(0, pan))], 1); i = int(t0 * SR); j = max(0, -i); i = max(0, i); x = x[j:j + N - i]; B[i:i + len(x)] += x * g
@@ -138,7 +144,7 @@ if __name__ == '__main__':
         tm, s, e, g, *op = q; op = dict(op[0]) if op else {}; pan, eco, rep, cada = op.pop('pan', 0), op.pop('eco', .12), op.pop('rep', 1), op.pop('cada', .2); dur = next(x['dur'] for x in TO if x['id'] == tm)
         if op.get('d') == 'todo': op['d'] = max(.2, dur - s)
         x = globals()[e](**op); x = np.nan_to_num(x); x = x / (np.abs(x).max() + 1e-9)
-        if 'd' in op and e in ('motor', 'lava', 'espacio', 'viento', 'feria'): n = min(len(x) // 2, int(.06 * SR)); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+        if 'd' in op and e in ('motor', 'lava', 'espacio', 'viento', 'feria', 'mar'): n = min(len(x) // 2, int(.06 * SR)); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
         for r in range(rep): suma(ef, x, ini[tm] + s + r * cada, g * .5 * (1 if r % 2 == 0 else .8), pan)
         if eco: suma(ef, fftconvolve(x, ECO)[:len(x) + SR], ini[tm] + s, g * eco * .5)
     e = np.abs(vo).max(1); e = uniform_filter1d(maximum_filter1d(e, int(.09 * SR)), int(.07 * SR)); du = np.clip(e / .09, 0, 1)[:, None]; mu = mu / (np.sqrt(np.mean(mu[np.abs(mu).max(1) > 1e-4] ** 2)) + 1e-9) * .1

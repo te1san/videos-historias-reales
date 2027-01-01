@@ -54,13 +54,14 @@ def actua(x, sr, viva=1.6, grito=0., sube=0.):
     y = pw.synthesize(g, sp2.copy(order='C'), np.clip(ap * (1 + .25 * grito), 0, 1).copy(order='C'), sr); y = y / (np.abs(y).max() + 1e-9); y = np.tanh(y * (1.3 + 1.6 * grito)); return (y / np.abs(y).max() * .85).astype(np.float32)
 
 
-for i, t in enumerate(q for e in EP['escenas'] for q in e['tomas']):
-    if not t.get('texto') or i % int(os.environ.get('PARTES', 1)) != int(os.environ.get('PARTE', 0)): continue
-    m, sid, vel, st = V[t.get('voz', 'santi')]; vel *= t.get('vel', 1); h = hashlib.sha1(json.dumps([VER, t['texto'], m, sid, vel, st, t.get('pausa')] + [t[c] for c in ('viva', 'grito', 'sube') if c in t]).encode()).hexdigest(); f = f'{OUT}/{i:03d}'
-    if os.path.exists(f + '.json') and json.load(open(f + '.json')).get('h') == h: continue
-    k = 2 ** (st / 12); g = motor(m).generate(t['texto'], sid=sid, speed=vel / k); x = np.array(g.samples, np.float32); q = np.flatnonzero(np.abs(x) > .012); x = x[max(0, q[0] - 600):q[-1] + 1200] * (.8 / np.abs(x).max())
-    if 'viva' in t: x = actua(x, int(g.sample_rate), t['viva'], t.get('grito', 0), t.get('sube', 0))
-    w = wave.open(f + '-o.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(g.sample_rate * k)); w.writeframes((x * 32000).astype(np.int16).tobytes()); w.close()  # más agudo o grave sin cambiar lo que dura
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f + '-o.wav', '-af', 'acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,equalizer=f=3200:t=q:w=1:g=3,highpass=f=80', '-ar', '44100', '-b:a', '160k', f + '.mp3'], check=True); os.remove(f + '-o.wav')
-    y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f + '.mp3', '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
-    P, oi, ig = palabras(t['texto'], y, 16000); json.dump(dict(h=h, palabras=P, dur=round(max(len(y) / 16000, t.get('dur', 0)) + t.get('pausa', .06), 3)), open(f + '.json', 'w'), ensure_ascii=False); print(f'{i:2d} {t.get("voz"):7s} {len(y) / 16000:4.1f}s {ig:.2f} {t["texto"]} | {oi}', flush=True)
+if __name__ == '__main__':
+    for i, t in enumerate(q for e in EP['escenas'] for q in e['tomas']):
+        if not t.get('texto') or i % int(os.environ.get('PARTES', 1)) != int(os.environ.get('PARTE', 0)): continue
+        m, sid, vel, st = V[t.get('voz', 'santi')]; vel *= t.get('vel', 1); h = hashlib.sha1(json.dumps([VER, t['texto'], m, sid, vel, st, t.get('pausa')] + [t[c] for c in ('viva', 'grito', 'sube') if c in t]).encode()).hexdigest(); f = f'{OUT}/{i:03d}'
+        if os.path.exists(f + '.json') and json.load(open(f + '.json')).get('h') == h: continue
+        k = 2 ** (st / 12); g = motor(m).generate(t['texto'], sid=sid, speed=vel / k); x = np.array(g.samples, np.float32); q = np.flatnonzero(np.abs(x) > .012); x = x[max(0, q[0] - 600):q[-1] + 1200] * (.8 / np.abs(x).max())
+        if 'viva' in t: x = actua(x, int(g.sample_rate), t['viva'], t.get('grito', 0), t.get('sube', 0))
+        w = wave.open(f + '-o.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(g.sample_rate * k)); w.writeframes((x * 32000).astype(np.int16).tobytes()); w.close()  # más agudo o grave sin cambiar lo que dura
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f + '-o.wav', '-af', 'acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,equalizer=f=3200:t=q:w=1:g=3,highpass=f=80', '-ar', '44100', '-b:a', '160k', f + '.mp3'], check=True); os.remove(f + '-o.wav')
+        y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f + '.mp3', '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
+        P, oi, ig = palabras(t['texto'], y, 16000); json.dump(dict(h=h, palabras=P, dur=round(max(len(y) / 16000, t.get('dur', 0)) + t.get('pausa', .06), 3)), open(f + '.json', 'w'), ensure_ascii=False); print(f'{i:2d} {t.get("voz"):7s} {len(y) / 16000:4.1f}s {ig:.2f} {t["texto"]} | {oi}', flush=True)

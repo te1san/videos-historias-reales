@@ -1,0 +1,739 @@
+{
+ "titulo": "El carrusel que se arrancó del piso (largo)",
+ "formato": "16:9",
+ "voces_elevenlabs": {
+  "santi": "E51qjmdLMqPkrDSNELl5",
+  "vale": "zJtOCbdQjTZt7YZtkRDP",
+  "bruno": "HwKIa2KpFZgT3dBz6K2u",
+  "taco": "cQIBhnciTWugZAxX52uW",
+  "mama": "4SvoAvHFF1wAZU7uCg9D",
+  "chelo": "aYQAm4rWuigkeuRA5i92"
+ },
+ "modelo": "eleven_v4",
+ "escenas": [
+  {
+   "tomas": [
+    {
+     "id": "gancho",
+     "voz": "santi",
+     "texto": "¡Mi mejor amiga se está volviendo un juguete! ¡Y yo tapé el letrero que lo avisaba!",
+     "grito": 0.9,
+     "corte": [
+      "SA",
+      0.0,
+      4.5,
+      1.08
+     ]
+    },
+    {
+     "id": "persigo",
+     "voz": "santi",
+     "texto": "¡Ahora mismo persigo un carrusel que se arrancó del piso!",
+     "grito": 0.9,
+     "corte": [
+      "SA",
+      5.5,
+      8.55,
+      1.06
+     ]
+    },
+    {
+     "id": "sabias",
+     "voz": "vale",
+     "texto": "¡Santi! ¿Tú sabías que esto pasaba?",
+     "grito": 0.7,
+     "corte": [
+      "VA",
+      0.0,
+      2.92,
+      1.04
+     ]
+    },
+    {
+     "id": "si",
+     "voz": "santi",
+     "texto": "El problema es... que sí.",
+     "grito": 0.0,
+     "corte": [
+      "SA",
+      9.15,
+      11.34,
+      1.0
+     ]
+    },
+    {
+     "id": "vuelta",
+     "voz": "santi",
+     "texto": "¡Cada vuelta nos avienta a otro mundo! ¡Y a la tercera, ya no regresa como persona!",
+     "grito": 0.7,
+     "corte": [
+      "SA",
+      11.98,
+      16.95,
+      1.1
+     ]
+    },
+    {
+     "id": "abogado",
+     "voz": "santi",
+     "texto": "Y mi abogado, un ajolote, acaba de ver su propia cara en la rueda... y se puso a llorar.",
+     "grito": 0.2,
+     "corte": [
+      "SA",
+      17.5,
+      23.4,
+      1.12
+     ]
+    },
+    {
+     "id": "cinco",
+     "voz": "santi",
+     "texto": "Cinco minutos antes, el letrero decía: tres vueltas, y te quedas.",
+     "grito": 0.1,
+     "corte": [
+      "SB",
+      0.05,
+      5.45,
+      1.12
+     ]
+    },
+    {
+     "id": "tape",
+     "voz": "santi",
+     "texto": "¿Y qué hice yo? Lo tapé. ¡Con todo el cuerpo!",
+     "grito": 0.3,
+     "corte": [
+      "SB",
+      5.9,
+      9.85,
+      1.08
+     ]
+    },
+    {
+     "id": "tapando",
+     "voz": "vale",
+     "texto": "¿Qué estás tapando?",
+     "grito": 0.0,
+     "corte": [
+      "VB",
+      0.0,
+      1.2,
+      1.0
+     ]
+    },
+    {
+     "id": "nada",
+     "voz": "santi",
+     "texto": "¡Nada! ¡Súbete! ¡Es tu última noche en la ciudad!",
+     "grito": 0.3,
+     "corte": [
+      "SB",
+      10.25,
+      14.0,
+      1.08
+     ]
+    },
+    {
+     "id": "yabuela",
+     "voz": "vale",
+     "texto": "¿Y tu abuela?",
+     "grito": 0.0,
+     "corte": [
+      "VB",
+      1.6,
+      2.72,
+      1.0
+     ]
+    },
+    {
+     "id": "churros",
+     "voz": "santi",
+     "texto": "Fue por churros hace tres horas.",
+     "grito": 0.0,
+     "corte": [
+      "SB",
+      14.5,
+      16.72,
+      1.08
+     ]
+    },
+    {
+     "id": "espera",
+     "voz": "vale",
+     "texto": "Santi, espera, tengo que decirte algo...",
+     "grito": 0.0,
+     "corte": [
+      "VB",
+      3.15,
+      6.45,
+      1.06
+     ]
+    },
+    {
+     "id": "alrato",
+     "voz": "santi",
+     "texto": "¡Al rato me dices!",
+     "grito": 0.3,
+     "corte": [
+      "SB",
+      16.74,
+      18.25,
+      1.0
+     ]
+    },
+    {
+     "id": "sefue",
+     "voz": "santi",
+     "texto": "Y entonces el carrusel... se fue.",
+     "grito": 0.1,
+     "corte": [
+      "SB",
+      18.45,
+      21.47,
+      1.05
+     ]
+    },
+    {
+     "id": "lava",
+     "voz": "santi",
+     "texto": "¡Primera vuelta! ¡Lava!",
+     "grito": 0.9,
+     "corte": [
+      "SC",
+      0.0,
+      1.95,
+      1.0
+     ]
+    },
+    {
+     "id": "zapato",
+     "voz": "vale",
+     "texto": "Santi... ¿por qué mi zapato es de oro?",
+     "grito": 0.1,
+     "corte": [
+      "VB",
+      6.55,
+      9.7,
+      1.06
+     ]
+    },
+    {
+     "id": "piedras",
+     "voz": "taco",
+     "texto": "¡Las piedras se están hundiendo!",
+     "grito": 0.9,
+     "corte": [
+      "TA",
+      0.0,
+      2.1,
+      1.05
+     ]
+    },
+    {
+     "id": "licenciado",
+     "voz": "santi",
+     "texto": "¡Ya me di cuenta, licenciado!",
+     "grito": 0.6,
+     "corte": [
+      "SC",
+      2.45,
+      4.45,
+      1.05
+     ]
+    },
+    {
+     "id": "piernas",
+     "voz": "vale",
+     "texto": "¡No siento las piernas!",
+     "grito": 0.9,
+     "corte": [
+      "VB",
+      10.0,
+      11.72,
+      1.0
+     ]
+    },
+    {
+     "id": "palanca",
+     "voz": "bruno",
+     "texto": "¡Nadie toca esta palanca! ¡Yo cobro por cada muñeco!",
+     "grito": 0.8,
+     "corte": [
+      "BR",
+      0.0,
+      3.85,
+      1.08
+     ]
+    },
+    {
+     "id": "tuoro",
+     "voz": "santi",
+     "texto": "¿Y tú por qué no te vuelves de oro?",
+     "grito": 0.4,
+     "corte": [
+      "SC",
+      4.85,
+      6.75,
+      1.05
+     ]
+    },
+    {
+     "id": "pulsera",
+     "voz": "bruno",
+     "texto": "Por esta pulsera. Solo hay una. ¡Y es mía!",
+     "grito": 0.2,
+     "corte": [
+      "BR",
+      4.2,
+      8.5,
+      1.1
+     ]
+    },
+    {
+     "id": "objecion",
+     "voz": "taco",
+     "texto": "¡Objeción!",
+     "grito": 1.0,
+     "corte": [
+      "TA",
+      2.45,
+      3.85,
+      1.0
+     ]
+    },
+    {
+     "id": "jale",
+     "voz": "santi",
+     "texto": "¡Jalé el freno!",
+     "grito": 0.7,
+     "corte": [
+      "SC",
+      7.2,
+      8.5,
+      1.0
+     ]
+    },
+    {
+     "id": "mequede",
+     "voz": "santi",
+     "texto": "Me quedé... con el freno.",
+     "grito": 0.0,
+     "corte": [
+      "SC",
+      8.95,
+      11.6,
+      1.0
+     ]
+    },
+    {
+     "id": "mar",
+     "voz": "santi",
+     "texto": "¡Segunda vuelta! ¡El mar!",
+     "grito": 0.9,
+     "corte": [
+      "SC",
+      12.1,
+      14.2,
+      1.0
+     ]
+    },
+    {
+     "id": "ajolote",
+     "voz": "taco",
+     "texto": "¡Tranquilos! ¡Soy un ajolote! ¡El agua es mi casa!",
+     "grito": 0.4,
+     "corte": [
+      "TA",
+      4.0,
+      7.8,
+      1.08
+     ]
+    },
+    {
+     "id": "sombra",
+     "voz": "vale",
+     "texto": "¿Qué es esa sombra?",
+     "grito": 0.0,
+     "corte": [
+      "VB",
+      11.95,
+      13.55,
+      1.0
+     ]
+    },
+    {
+     "id": "tiburon",
+     "voz": "santi",
+     "texto": "¡Tiburón!",
+     "grito": 1.0,
+     "corte": [
+      "SC",
+      14.55,
+      16.08,
+      1.0
+     ]
+    },
+    {
+     "id": "lago",
+     "voz": "taco",
+     "texto": "¡Me equivoqué! ¡Yo soy de lago!",
+     "grito": 1.0,
+     "corte": [
+      "TA",
+      8.15,
+      10.92,
+      1.05
+     ]
+    },
+    {
+     "id": "abre",
+     "voz": "santi",
+     "texto": "¡Abre grande!",
+     "grito": 1.0,
+     "corte": [
+      "SC",
+      16.1,
+      17.35,
+      1.0
+     ]
+    },
+    {
+     "id": "mipulsera",
+     "voz": "bruno",
+     "texto": "¡No! ¡Mi pulsera!",
+     "grito": 1.0,
+     "corte": [
+      "BR",
+      8.95,
+      10.84,
+      1.0
+     ]
+    },
+    {
+     "id": "sirvio",
+     "voz": "santi",
+     "texto": "Para algo sirvió el freno.",
+     "grito": 0.0,
+     "corte": [
+      "SC",
+      18.0,
+      20.84,
+      1.05
+     ]
+    },
+    {
+     "id": "tercera",
+     "voz": "santi",
+     "texto": "¡Tercera vuelta! ¡Ya no hay piso!",
+     "grito": 0.9,
+     "corte": [
+      "SD",
+      0.0,
+      2.42,
+      1.0
+     ]
+    },
+    {
+     "id": "doce",
+     "voz": "taco",
+     "texto": "Esos doce muñecos... todavía respiran.",
+     "grito": 0.0,
+     "corte": [
+      "TB",
+      0.0,
+      3.75,
+      1.05
+     ]
+    },
+    {
+     "id": "mijo",
+     "voz": "chelo",
+     "texto": "¿Mijo? ¿Ya comiste?",
+     "grito": 0.0,
+     "corte": [
+      "CH",
+      0.0,
+      1.85,
+      1.0
+     ]
+    },
+    {
+     "id": "abuela",
+     "voz": "santi",
+     "texto": "¿¡Abuela!?",
+     "grito": 0.9,
+     "corte": [
+      "SD",
+      2.85,
+      3.8,
+      1.0
+     ]
+    },
+    {
+     "id": "ten",
+     "voz": "santi",
+     "texto": "Vale, ten la pulsera. Con esto vuelves tú.",
+     "grito": 0.0,
+     "corte": [
+      "SD",
+      4.45,
+      7.85,
+      1.05
+     ]
+    },
+    {
+     "id": "ytu",
+     "voz": "vale",
+     "texto": "¿Y tú?",
+     "grito": 0.0,
+     "corte": [
+      "VC",
+      0.75,
+      1.7,
+      1.0
+     ]
+    },
+    {
+     "id": "lei",
+     "voz": "santi",
+     "texto": "Yo leí el letrero. Decía \"te quedas\"... y yo quería que te quedaras.",
+     "grito": 0.0,
+     "corte": [
+      "SD",
+      8.9,
+      14.3,
+      1.04
+     ]
+    },
+    {
+     "id": "tonto",
+     "voz": "vale",
+     "texto": "Eso te iba a decir, tonto. Ya no me voy.",
+     "grito": 0.0,
+     "corte": [
+      "VC",
+      2.7,
+      6.55,
+      1.05
+     ]
+    },
+    {
+     "id": "que",
+     "voz": "santi",
+     "texto": "¿Qué?",
+     "grito": 0.0,
+     "corte": [
+      "SD",
+      14.42,
+      15.1,
+      1.0
+     ]
+    },
+    {
+     "id": "sinti",
+     "voz": "vale",
+     "texto": "¡Y sin ti, no vuelvo!",
+     "grito": 0.7,
+     "corte": [
+      "VC",
+      8.0,
+      10.2,
+      1.0
+     ]
+    },
+    {
+     "id": "perdoname",
+     "voz": "taco",
+     "texto": "Perdóname, mamá.",
+     "grito": 0.0,
+     "corte": [
+      "TB",
+      5.3,
+      6.65,
+      1.0
+     ]
+    },
+    {
+     "id": "dueno",
+     "voz": "taco",
+     "texto": "¡Carrusel! ¡Obedece a tu dueño!",
+     "grito": 1.0,
+     "corte": [
+      "TB",
+      7.2,
+      9.8,
+      1.0
+     ]
+    },
+    {
+     "id": "mentiste",
+     "voz": "vale",
+     "texto": "Me mentiste.",
+     "grito": 0.0,
+     "corte": [
+      "VC",
+      10.75,
+      11.96,
+      1.0
+     ]
+    },
+    {
+     "id": "segui",
+     "voz": "santi",
+     "texto": "Y te seguí por tres mundos.",
+     "grito": 0.0,
+     "corte": [
+      "SD",
+      15.45,
+      17.6,
+      1.0
+     ]
+    },
+    {
+     "id": "gigante",
+     "voz": "santi",
+     "texto": "Taco... ¿por qué todo es gigante?",
+     "grito": 0.1,
+     "corte": [
+      "SD",
+      18.0,
+      20.68,
+      1.04
+     ]
+    },
+    {
+     "id": "escape",
+     "voz": "taco",
+     "texto": "Porque no les conté de dónde me escapé.",
+     "grito": 0.0,
+     "corte": [
+      "TB",
+      10.3,
+      13.2,
+      1.08
+     ]
+    },
+    {
+     "id": "taquito",
+     "voz": "mama",
+     "texto": "¡Taquito! ¡Por fin volviste a casa!",
+     "grito": 0.5,
+     "corte": [
+      "MA",
+      0.0,
+      2.85,
+      0.97
+     ]
+    },
+    {
+     "id": "hola",
+     "voz": "taco",
+     "texto": "Hola... mamá.",
+     "grito": 0.0,
+     "corte": [
+      "TB",
+      13.95,
+      15.3,
+      1.0
+     ]
+    },
+    {
+     "id": "juguetes",
+     "voz": "mama",
+     "texto": "¿Y me trajiste... juguetes nuevos?",
+     "grito": 0.1,
+     "corte": [
+      "MA",
+      3.3,
+      6.76,
+      1.0
+     ]
+    },
+    {
+     "id": "quien",
+     "voz": "chelo",
+     "texto": "¿Quién fue el que me hizo muñeca?",
+     "grito": 0.9,
+     "corte": [
+      "CH",
+      2.3,
+      4.5,
+      1.0
+     ]
+    },
+    {
+     "id": "senora",
+     "voz": "chelo",
+     "texto": "Señora... estos juguetes tienen abuela.",
+     "grito": 0.3,
+     "corte": [
+      "CH",
+      5.0,
+      9.4,
+      1.06
+     ]
+    },
+    {
+     "id": "noqueo",
+     "voz": "santi",
+     "texto": "¡Mi abuela noqueó a una gigante! ¡De un chanclazo!",
+     "grito": 0.9,
+     "corte": [
+      "SE",
+      0.05,
+      3.75,
+      1.06
+     ]
+    },
+    {
+     "id": "corranle",
+     "voz": "chelo",
+     "texto": "¡Córranle, mijos! ¡Que ya se enojó!",
+     "grito": 0.8,
+     "corte": [
+      "CI",
+      0.05,
+      2.8,
+      1.04
+     ]
+    },
+    {
+     "id": "volvimos",
+     "voz": "santi",
+     "texto": "Volvimos. Vale se quedó en la ciudad. Todo era perfecto.",
+     "grito": 0,
+     "corte": [
+      "SE",
+      4.9,
+      9.1,
+      1.08
+     ]
+    },
+    {
+     "id": "llave",
+     "voz": "santi",
+     "texto": "Hasta que la abracé... y sentí la llave.",
+     "grito": 0,
+     "corte": [
+      "SE",
+      9.72,
+      12.72,
+      1.0
+     ]
+    },
+    {
+     "id": "cuerda",
+     "voz": "vale",
+     "texto": "Santi... ¿me das cuerda?",
+     "grito": 0,
+     "corte": [
+      "VD",
+      0.38,
+      3.36,
+      1.0
+     ]
+    }
+   ]
+  }
+ ]
+}

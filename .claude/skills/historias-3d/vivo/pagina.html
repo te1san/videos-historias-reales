@@ -3,12 +3,12 @@
 <script type=module>
 const q=new URLSearchParams(location.search);
 try{
-  const {Motor}=await import('/vivo/motor.js'),W=Math.round(1920*q.get('e')/2)*2,H=Math.round(1080*q.get('e')/2)*2;
+  const {Motor}=await import('/vivo/motor.js'),vert=q.get('f')==='9:16',bw=vert?1080:1920,bh=vert?1920:1080,W=Math.round(bw*q.get('e')/2)*2,H=Math.round(bh*q.get('e')/2)*2;
   await Promise.all([document.fonts.load('40px titulo'),document.fonts.load('40px sub')]);
   const m=new Motor(document.getElementById('gl'),W,H,{muestras:+q.get('m')}),fin=document.getElementById('fin');fin.width=W;fin.height=H;const g=fin.getContext('2d');
-  const ep=await(await import('/ep/escenas.js')).default(m);
+  m.vert=vert;m.corte=q.get('c')||'';const ep=await(await import('/ep/escenas.js')).default(m);
   window.tomas=()=>ep.tomas.map(t=>({id:t.id,dur:t.dur,voces:t.voces||[]}));
-  window.cuadro=async(i,t)=>{ep.dibuja(i,t);g.setTransform(1,0,0,1,0,0);g.drawImage(m.r.domElement,0,0);g.setTransform(W/1920,0,0,H/1080,0,0);ep.letras?.(g,i,t);const b=await new Promise(k=>fin.toBlob(k,'image/jpeg',.96)),a=new Uint8Array(await b.arrayBuffer());let s='';for(let j=0;j<a.length;j+=32768)s+=String.fromCharCode.apply(0,a.subarray(j,j+32768));await _manda(btoa(s));};
+  window.cuadro=async(i,t)=>{ep.dibuja(i,t);g.setTransform(1,0,0,1,0,0);g.drawImage(m.r.domElement,0,0);g.setTransform(W/bw,0,0,H/bh,0,0);ep.letras?.(g,i,t);const b=await new Promise(k=>fin.toBlob(k,'image/jpeg',.96)),a=new Uint8Array(await b.arrayBuffer());let s='';for(let j=0;j<a.length;j+=32768)s+=String.fromCharCode.apply(0,a.subarray(j,j+32768));await _manda(btoa(s));};
   window.eventos=()=>ep.eventos;window.listo=1;
 }catch(e){window.fallo=String(e.stack||e)}
 </script>
