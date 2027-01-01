@@ -28,3 +28,8 @@ Dibuja cada cuadro con three.js en el navegador de la máquina. Ejemplo completo
 - En mundos de un solo color (lava), la luz principal va casi blanca y el relleno frío, o los personajes se pierden.
 - Destello blanco de un cuadro o dos para cambiar de mundo.
 - El nombre de una voz en grito se entiende mejor si no lleva pausa antes.
+
+## Tiempos medidos (4 núcleos, sin tarjeta gráfica)
+- 1,872 cuadros en 1080p (1:18): unos 20 minutos con 3 procesos a la vez. El borrador a un tercio: unos 5 minutos.
+- Entrega: recomprime con `-crf 20 -maxrate 9M`; el maestro pesa el doble y GitHub no acepta más de 100 MB.
+- Revisión final: `blackdetect`, `freezedetect`, `ebur128` (cerca de -14 LUFS), `oye.py` y una hoja con un cuadro por segundo.
