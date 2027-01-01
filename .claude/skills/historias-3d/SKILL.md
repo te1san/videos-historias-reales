@@ -12,6 +12,7 @@ El usuario da solo la idea o el guion. Todo lo demás lo decides tú con estas r
 - **Lugares:** cualquiera que pida la historia, siempre en estilo **videojuego 3D** con acabado de película (lee `references/estilo-juego.md`). Ciudad, campo o castillo son ejemplos, no límites. Si falta un lugar o un traje, constrúyelo; no lo cambies por uno parecido.
 - **Todo "wow":** cada cosa que pida la idea (mar, carro, casa, animal) va en 3D estilo videojuego, llamativa y con mucho color; busca primero en la biblioteca de `references/estilo-juego.md`. Un mar es turquesa, con olas, espuma, isla y barcos; un carro lleva pintura brillante, rines y faros. Nada plano, gris ni vacío, salvo que la escena sea triste o de miedo.
 - **Nitidez de miniatura:** el usuario aprobó el acabado de las miniaturas y lo quiere igual en los videos: personajes nítidos con contorno de luz, colores vivos y fondos que se distinguen. Ya viene puesto (`blender/look.py`, 1080p); no lo apagues.
+- **Mundos de Roblox Studio:** si pide un mundo o mapa para Roblox, sigue `references/roblox.md`.
 - **Referencias:** @Frabyesp y @maaresitoR marcan el nivel y el formato. No copies sus personajes, historias, logos ni escenarios.
 - No uses nada de la carpeta `videos/` (proyecto anterior). No uses vidIQ para generar imágenes salvo que lo pida.
 - Contenido apto para todo público; los personajes son menores: nada sexualizado.

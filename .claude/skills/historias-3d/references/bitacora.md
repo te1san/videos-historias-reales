@@ -20,6 +20,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Que se hagan pruebas o videos sin que los pida.
 
 ## Lo aprendido
+- **Qué hace "pro" a los mundos de sus referencias:** un solo color con dorado, un protagonista enorme al fondo, molduras en todo y muchas luces. El Tribunal del Tiempo (Roblox, 1 ene 2027) lo sigue; falta su opinión y verlo abierto en Studio.
 - **Primer video completo (31 dic 2026):** "Objeción", 1:32 vertical, 1,062 dibujos en calidad `rapida`. Tardó unas 2 horas de dibujo con 4 grupos de tomas a la vez (`HILOS=1`, un grupo por núcleo), más 2 minutos de montaje. Úsalo para calcular tiempos.
 - Una toma con un solo actor se centra en él aunque haya un objeto al lado: si el objeto importa, pon la cámara a mano (`{"pos": [0,-6.6,1.7], "mira": [0,0,1.25], "lente": 40}`) y mira la foto antes de dibujar.
 - Los animales con plumas o pelo "real" se ven pelones junto a personajes de bloques. La gallina de bloques con cejas de villana combina y da risa; los demás animales conviene hacerlos igual.
