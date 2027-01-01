@@ -1,5 +1,5 @@
 # El ladrón de la foto soy yo
-Estado: gancho elegido por el usuario (1 ene 2027). Guion propuesto, falta su aprobación. No dibujar todavía.
+Estado: guardado. El usuario dijo que por ahora no quiere guion, sino mejorar el motor (1 ene 2027). Es anterior a `estructura-usuario.md`: si se retoma, hay que ajustarlo a ella (le falta el gancho hacia el siguiente capítulo).
 Formato: Short vertical. Molde: identidad secreta, con plazo al amanecer.
 Pistas sembradas: manos con grasa, "buen trabajo, mijo", puras cosas descompuestas, nadie sabe quién tomó la foto, "por los ojos" (los tiene cerrados).
 

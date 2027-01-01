@@ -29,7 +29,10 @@ Santi (plan para todo, ninguno sale bien) · Vale (inventora, dice la verdad) ·
 - `tono` de la escena: alegre (lo normal) | aventura | magico | tension | misterio | triste. Cambia color y contraste; si falta, sale de la música.
 - `contorno` (0 a 1, normal 0.35): luz alrededor de los personajes. `calidad` del episodio: rapida | pro | cine.
 - `contador` (marcador fijo arriba a la izquierda) y `cartel` (letrero grande): ver `retos.md`.
+- **Datos obligatorios del episodio** (los revisa `revisar.py`): `persona` (quién importa, debe salir antes del segundo 15), `promesa`, `gancho_final`, y `razon` en cada escena. `gancho_aprobado` y `guion_aprobado` van en `true` solo cuando el usuario ya dijo que sí.
+- `"paneo": [-1, 1]` en una toma: la cámara recorre la escena de izquierda a derecha ([1, -1] al revés) sin tardar más en dibujar. Acerca un poco la imagen para tener espacio.
+- Al caminar de lado el personaje muestra media cara; con `"perfil": true` en el actor va de perfil completo.
 - `expr` (también lista con tiempos): neutral feliz risa triste llora enojo susto pena duda orgullo serio decidido malvado amor dormido panico.
 - `accion`: quieto hablar saludar caminar correr brincar celebrar senalar pensar cruzado cadera reir llorar asustado enojado salir triste poder saludo_militar caer. Para moverse: `"hacia": [dx, dy], "en": segundos`.
 - Metros: x derecha, y hacia el fondo. Sin `x`, los actores se reparten solos.
-- El fondo de cada toma es fijo, menos el agua, que se mueve sola; el movimiento de cámara es acercamiento y temblor.
+- El fondo de cada toma es fijo, menos el agua, que se mueve sola; la cámara puede acercarse, recorrer (`paneo`) y temblar.

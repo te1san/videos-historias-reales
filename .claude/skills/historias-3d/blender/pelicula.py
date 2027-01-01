@@ -7,6 +7,9 @@ A = [a for a in sys.argv[1:] if not a.startswith('--')]; EP = json.load(open(A[0
 SOLO = next((set(map(int, a.split('=')[1].split(','))) for a in sys.argv if a.startswith('--solo=')), None)
 from nucleo import *; import actores, lugares, escena, acciones, objetos, look; from actores import Actor
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+if not FOTO:
+    import revisar
+    if revisar.informe(EP, OUT)[0]: sys.exit('Corrige los errores (o mira solo fotos con --foto).')
 VERT = EP.get('formato') == '9:16'; W, H = ((1080, 1920) if VERT else (1920, 1080))
 CAL = next((a.split('=')[1] for a in sys.argv if a.startswith('--calidad=')), EP.get('calidad', 'pro')); MF, PA, MA = {'rapida': (16, 50, 6), 'pro': (28, 67, 10), 'cine': (56, 100, 16)}[CAL]  # muestras del fondo, tamaño y muestras de los actores
 if BOR: W, H = W // 3, H // 3
@@ -48,6 +51,18 @@ def encuadre(acs, objs=()):
         P += [pr(s, s.camera, b + Vector((dx, dy, 0))) for dx in (-2.6, 2.6) for dy in (-2.4, 2.6)]  # sombras y reflejos en el piso
     for g in objs: P += [pr(s, s.camera, o.matrix_world @ Vector(c)) for o in g.children_recursive if o.type == 'MESH' for c in o.bound_box]
     P = [p for p in P if p.z > .05]; c = lambda v: min(1, max(0, v)); R = s.render; R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = c(min(p.x for p in P)), c(max(p.x for p in P)), c(min(p.y for p in P)), c(max(p.y for p in P))
+
+
+def caras_visibles(T, i, acs):
+    """Anota en avisos.txt las caras cortadas o tapadas por el subtítulo, antes de dibujar."""
+    from bpy_extras.object_utils import world_to_camera_view as pr
+    s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = W, H; s.render.resolution_percentage = 100; bpy.context.view_layer.update(); z = max(T.get('zoom', [1, 1.07])); R = []
+    for a in acs:
+        k = a.raiz.scale.x; alto = k * (3.2 if a.p.get('especie') else 5.5); b = a.raiz.location; P = [pr(s, s.camera, b + Vector((dx * k, 0, alto * h))) for dx in (-.75, .75) for h in (.74, .98)]; x = [(p.x - .5) * z + .5 for p in P]; y = [(p.y - .5) * z + .5 for p in P]; q = a.p['id']
+        if min(p.z for p in P) <= 0 or max(x) < 0 or min(x) > 1: R.append(f'{q} queda fuera de cuadro')
+        elif min(x) < -.02 or max(x) > 1.02 or max(y) > 1.06: R.append(f'la cara de {q} sale cortada')
+        elif T.get('texto') and min(y) < (.3 if VERT else .15) < max(y): R.append(f'el subtítulo tapa la cara de {q}')
+    for r in R: print(f'AVISO toma {i}: {r}', flush=True); open(OUT + '/avisos.txt', 'a').write(f'toma {i}: {r}\n')
 
 
 def suave(capa):
@@ -130,7 +145,7 @@ def toma(T, i, esc, I, mundo):
     objs = []
     for d in T.get('objetos', []):  # objetos que se mueven dentro de la toma (un auto que pasa)
         d = dict(d); h, en, br = d.pop('hacia', None), d.pop('en', dur), d.pop('brinca', 0); d.setdefault('giro', math.degrees(math.atan2(h[1], h[0])) if h else 0); g = objetos.crear(d, (cx, cy, I['suelo'])); objs.append((g, g.location.copy(), h, en, [q for q in g.children if q.name.startswith('rueda')], br))
-    todos = set(bpy.context.scene.objects) - mundo; camara(T, I, acs)
+    todos = set(bpy.context.scene.objects) - mundo; camara(T, I, acs); caras_visibles(T, i, acs)
     if I.get('interior') is None: q = acs[0].ini; fo = escena.foco((q.x - 3, q.y - 4.5, q.z + 3.4), (q.x, q.y, q.z + 1.1), 110 if esc.get('hora') != 'noche' else 330, '#fff1de', 2); todos.add(fo)
     # luz de contorno: solo toca a los personajes
     s = bpy.context.scene; col = bpy.data.collections.new('act'); [col.objects.link(o) for o in todos if o.type == 'MESH']
@@ -162,7 +177,7 @@ def toma(T, i, esc, I, mundo):
             v = Vector((0, 0, 0)); h = d.get('hacia')
             if h: u = min(1, t / d.get('en', dur)); v = Vector((h[0], h[1], 0)) * u
             A_.raiz.location = A_.ini + v + Vector((ex.get('dx', 0), 0, 0)); g = A_.g0 + ex.get('giro', 0)
-            if h and ac in ('caminar', 'correr'): g = math.atan2(h[0], -h[1])
+            if h and ac in ('caminar', 'correr'): g = math.atan2(h[0], -h[1]); g = max(-1.0, min(1.0, g)) if abs(g) < 2.2 and not d.get('perfil') else g  # de lado se ve media cara, nunca el puro perfil
             A_.raiz.rotation_euler = (math.radians(-ex.get('tumbar', 0)), 0, g)
             hb = 0
             if A_.p['id'] == hab and not d.get('callado'):
@@ -176,7 +191,7 @@ def toma(T, i, esc, I, mundo):
         for q in range(FPS // DIB if not FOTO else 1):
             nf = k * (FPS // DIB) + q; tt = nf / FPS if not FOTO else t
             if nf >= tot and not FOTO: break
-            z = z0 + (z1 - z0) * (tt / dur); cw, ch = W / z, H / z; sx = T.get('temblor', 0) * W * .006 * math.sin(tt * 61); x0 = (W - cw) / 2 + sx; y0 = (H - ch) * .42; x0 = max(0, min(W - cw, x0)); im = fr.resize((W, H), Image.LANCZOS, (x0, y0, x0 + cw, y0 + ch)) if z != 1 or sx else fr.copy()
+            z = z0 + (z1 - z0) * (tt / dur); pn = T.get('paneo'); z = max(z, 1.16) if pn else z; cw, ch = W / z, H / z; sx = T.get('temblor', 0) * W * .006 * math.sin(tt * 61); x0 = (W - cw) / 2 * (1 + (pn[0] + (pn[1] - pn[0]) * acciones.facil(tt / dur) if pn else 0)) + sx; y0 = (H - ch) * .42; x0 = max(0, min(W - cw, x0)); im = fr.resize((W, H), Image.LANCZOS, (x0, y0, x0 + cw, y0 + ch)) if z != 1 or sx else fr.copy()
             if T.get('contador'): marcador(im, T['contador'], tt / dur if not FOTO else 1)
             if T.get('cartel'): cartel(im, T['cartel'], tt)
             w = next((p for p in reversed(P) if p[1] <= tt), None)

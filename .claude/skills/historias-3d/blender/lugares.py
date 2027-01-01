@@ -118,7 +118,10 @@ def sala(hora='dia', **k):
 
 def recamara(hora='dia', **k):
     R = cuarto(7.5, 6.5, 3, '#9fc3d6', piso='madera', color_piso='#b98450', ventana='izq', hora=hora); D = R['D']; g = vacio('cama', pos=(1.9, D - 1.25, 0)); m = m_madera('#8a5630'); caja((1.6, .1, 1.15), m, (0, 1.1, .58), r=.03, padre=g); caja((1.6, 2.2, .3), m, (0, 0, .28), r=.03, padre=g); caja((1.5, 2.1, .26), tela('#ffffff'), (0, 0, .52), r=.1, padre=g); caja((1.6, 1.5, .24), tela('#e0572c'), (0, -.34, .6), r=.11, padre=g); caja((.95, .5, .2), tela('#fff8e8'), (0, .75, .74), (.2, 0, 0), .09, g)
-    mesa((-1.9, D - .5, 0), (1.5, .6, .74)); silla((-1.9, D - 1.1, 0), math.pi); caja((.62, .04, .4), plastico('#15171c', .2), (-1.9, D - .4, 1.08), r=.02); caja((.56, .045, .34), luz('#6ab8ff', 1.6), (-1.9, D - .405, 1.08), r=.005); lampara_pie((.65, D - .4, 0)); cuadro((-.4, D - .06, 1.95), .7, .95, 0, ('#3a2f7a', '#ff9a3a')); cuadro((-2.6, D - .06, 1.95), .55, .75, 0, ('#e85a4a', '#ffd86a')); caja((3, 2, .02), tela('#3f6fb0', 'punto'), (-.4, 0, .012), r=.005); return R
+    mesa((-1.9, D - .5, 0), (1.5, .6, .74)); silla((-1.9, D - 1.1, 0), math.pi); caja((.62, .04, .4), plastico('#15171c', .2), (-1.9, D - .4, 1.08), r=.02); caja((.56, .045, .34), luz('#6ab8ff', 1.6), (-1.9, D - .405, 1.08), r=.005); lampara_pie((.65, D - .4, 0)); cuadro((-.4, D - .06, 1.95), .7, .95, 0, ('#3a2f7a', '#ff9a3a')); cuadro((-2.6, D - .06, 1.95), .55, .75, 0, ('#e85a4a', '#ffd86a')); 
+    for t, x, y, gi, kw in (('tapete', -.3, .2, 0, {}), ('librero', -3.2, D - .5, 0, {}), ('closet', 3.2, .6, -90, {}), ('oso_peluche', 1.5, D - 2.55, 15, {}), ('balon', 2.3, D - 3.1, 0, {}), ('mochila', -1.1, D - 1.0, -20, {}), ('guitarra', .25, D - .45, 10, {})): objetos.crear(dict(tipo=t, x=x, y=y, giro=gi, **kw))
+    for i in range(16): esfera(.045, luz(('#ffd23f', '#ff6fa8', '#4fd8ff', '#8aff9a')[i % 4], 5), (-3.5 + i * .47, D - .12, 2.72 - .12 * abs(math.sin(i * 1.05))))
+    return R
 
 
 def tribunal(hora='dia', **k):
@@ -145,7 +148,9 @@ def hospital(hora='dia', **k):
     for x in (-.5, .5):
         for y in (-1, 1): cil(.025, .025, .6, m, (x, y, .3), padre=g, seg=10); esfera(.06, plastico('#22262c'), (x, y, .06), padre=g, seg=12)
         caja((.04, 1.1, .3), m, (x * 1.1, 0, .98), r=.015, padre=g)
-    caja((1.05, .05, .55), plastico('#eaf0f2'), (0, 1.08, .95), r=.03, padre=g); cil(.015, .015, 1.9, m, (.75, D - .7, .95), seg=10); caja((.18, .06, .3), plastico('#cfeaf8', .1), (.75, D - .75, 1.75), r=.03); caja((.55, .2, .42), plastico('#e6ebee'), (2.75, D - .3, 1.6), r=.03); caja((.46, .21, .32), luz('#0c3a24', .6), (2.75, D - .31, 1.61), r=.01); tubos([[(Vector((2.55 + i * .04, D - .43, 1.6 + (.1 if i == 4 else -.07 if i == 5 else 0))), .006) for i in range(11)]], luz('#40ff90', 7)); mesa((-2.2, D - .6, 0), (1.5, .6, .85), '#e8e4dc'); caja((.7, .05, .7), plastico('#ffffff'), (-2.2, D - .06, 2), r=.03); caja((.16, .07, .5), plastico('#1fa06a'), (-2.2, D - .07, 2), r=.01); caja((.5, .07, .16), plastico('#1fa06a'), (-2.2, D - .07, 2), r=.01); planta((-3.6, D - .6, 0), 1.2); return R
+    caja((1.05, .05, .55), plastico('#eaf0f2'), (0, 1.08, .95), r=.03, padre=g); cil(.015, .015, 1.9, m, (.75, D - .7, .95), seg=10); caja((.18, .06, .3), plastico('#cfeaf8', .1), (.75, D - .75, 1.75), r=.03); caja((.55, .2, .42), plastico('#e6ebee'), (2.75, D - .3, 1.6), r=.03); caja((.46, .21, .32), luz('#0c3a24', .6), (2.75, D - .31, 1.61), r=.01); tubos([[(Vector((2.55 + i * .04, D - .43, 1.6 + (.1 if i == 4 else -.07 if i == 5 else 0))), .006) for i in range(11)]], luz('#40ff90', 7)); mesa((-2.2, D - .6, 0), (1.5, .6, .85), '#e8e4dc'); caja((.7, .05, .7), plastico('#ffffff'), (-2.2, D - .06, 2), r=.03); caja((.16, .07, .5), plastico('#1fa06a'), (-2.2, D - .1, 2), r=.01); [caja((.17, .07, .16), plastico('#1fa06a'), (-2.2 + q * .165, D - .1, 2), r=.01) for q in (-1, 1)]; planta((-3.6, D - .6, 0), 1.2)
+    for t, x, y, gi in (('globos', .35, D - 1.7, 0), ('oso_peluche', 2.6, D - 2.2, -15), ('florero', -2.5, D - .6, 0), ('silla', -.9, D - .9, 0)): objetos.crear(dict(tipo=t, x=x, y=y, giro=gi, z=.85 if t == 'florero' else 0))
+    caja((8.3, .05, .1), luz('#5fe0d0', 2.5), (0, D - .05, 1.14), r=.01); return R
 
 
 # ---------- exteriores ----------
@@ -158,8 +163,8 @@ def bosque(hora='dia', **k):
 
 
 def playa(hora='dia', **k):
-    escena.preparar_bruma(hora, 3); escena.cielo(hora, 2); r = random.Random(5); from mathutils import noise as nz; alt = lambda x, y: .1 * nz.noise((x * .3, y * .3, 0)) * min(1, abs(y) + .2) - max(0, y - 5) * .11 + max(0, abs(x) - 9) * .05; A = 160; vs = [((i / A - .5) * 120, -20 + j / A * 60, 0) for j in range(A + 1) for i in range(A + 1)]; vs = [(x, y, alt(x, y)) for x, y, _ in vs]
-    def ar(n): g = n('NewGeometry').outputs['Position']; s = n('SeparateXYZ', g).outputs[2]; seca = n.mezcla(n.ruido(g, 1.5, 8, .7), rgb('#d8b57a'), rgb('#f3dcab')); hum = n.rampa(n.math('ADD', s, .5), [(.08, 1.), (.32, 0.)]); return pbr(n, n.mezcla(hum, seca, rgb('#8f6c42')), n.math('SUBTRACT', .95, n.math('MULTIPLY', hum, .6)), n.bump(n.math('ADD', n.ruido(g, 7, 6), n.ruido(g, 60, 3)), .5, .03))
+    marino.cielo_alegre(hora); r = random.Random(5); from mathutils import noise as nz; alt = lambda x, y: .1 * nz.noise((x * .3, y * .3, 0)) * min(1, abs(y) + .2) - max(0, y - 5) * .11 + max(0, abs(x) - 9) * .05; A = 160; vs = [((i / A - .5) * 120, -20 + j / A * 60, 0) for j in range(A + 1) for i in range(A + 1)]; vs = [(x, y, alt(x, y)) for x, y, _ in vs]
+    def ar(n): g = n('NewGeometry').outputs['Position']; s = n('SeparateXYZ', g).outputs[2]; seca = n.mezcla(n.ruido(g, 1.5, 8, .7), rgb('#dba552'), rgb('#f7cf86')); hum = n.rampa(n.math('ADD', s, .5), [(.08, 1.), (.32, 0.)]); return pbr(n, n.mezcla(hum, seca, rgb('#8f6c42')), n.math('SUBTRACT', .95, n.math('MULTIPLY', hum, .6)), n.bump(n.math('ADD', n.ruido(g, 7, 6), n.ruido(g, 60, 3)), .5, .03))
     poli(vs, [(j * (A + 1) + i, j * (A + 1) + i + 1, (j + 1) * (A + 1) + i + 1, (j + 1) * (A + 1) + i) for j in range(A) for i in range(A)], material('arena', ar), suave=True)
     W = marino.m_agua(8.3); marino.oceano((0, 67, 0), -.44, W, 60, (3, 2), .75, 8, calma=(8, 34)); marino.lejos(-1.0, W, 126); [poli([(x * 89, 7, -.9), (x * 900, 7, -.9), (x * 900, 130, -.9), (x * 89, 130, -.9)], [(0, 1, 2, 3) if x > 0 else (3, 2, 1, 0)], W, nombre='agua_lado') for x in (-1, 1)]; marino.isla(-38, 105, 24, 11, 2, -1.2); objetos.velero((17, 58, -.4), 2.6, '#ff4a2e'); marino.gaviotas(8)
     palma = lambda x, y, h, inc, s: marino.palma((x, y, alt(x, y) - .1), h, inc, s)
@@ -181,4 +186,5 @@ def crear(nombre, hora='dia', **k):
     if nombre not in LUGARES: raise ValueError(f'lugar "{nombre}" no existe; hay: ' + ', '.join(LUGARES) + '. Constrúyelo en lugares.py (ver references/lugares.md).')
     bpy.context.scene.pop('juego', None); ob = k.pop('objetos', []); I = LUGARES[nombre](hora, **k); c = I.get('centro', (0, 0))
     for d in ob: objetos.crear(d, (c[0], c[1], I['suelo']))
+    if I.get('interior'): bpy.context.scene['juego'] = 1  # color puro, como las ciudades
     return I

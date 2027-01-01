@@ -7,6 +7,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Quiere miniaturas cada vez más locas y más profesionales, y esa misma nitidez en los videos.
 - Todo realista en 3D, alegre, colorido y "wow": un mar bonito, un carro llamativo.
 - El banner y la foto de perfil del canal.
+- **Su propia estructura de guion** (1 ene 2027), obligatoria: `estructura-usuario.md`.
 - Quiere que el motor traiga ya listas **ciudades de videojuego** para sus futuros videos, creadas por mí. Pidió parar los objetos sueltos (31 dic 2026).
 
 - **Los Shorts llevan miniatura vertical** (1080 × 1920): lo pidió el 31 dic 2026. Solo los videos largos van en horizontal.
@@ -20,6 +21,9 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Que se hagan pruebas o videos sin que los pida.
 
 ## Lo aprendido
+- **Revisión del motor (1 ene 2027), porque el usuario ya no quiere errores:** se creó `revisar.py`, que frena el video antes de dibujar. Aplicado a "Objeción" encuentra gancho flojo, primera frase que no se entiende, todos parados y ritmo lento. Error que se repita, regla nueva en `revisar.py`.
+- **Lugares vistos en foto y corregidos:** mar, playa, arrecife y carretera salían pálidos u oscuros por el cielo de foto; ahora llevan cielo pintado. Recámara y hospital estaban vacíos. Los interiores usan color puro. Reino, cielo e inframundo ya se veían bien.
+- **Gestos vistos en hoja y corregidos:** saludar, celebrar, cruzado, caer y brincar. Con los brazos arriba, el giro hacia afuera es negativo. Hoja nueva: `PY ver_gestos.py salida.png gesto:cara …`.
 - **Qué hace "pro" a los mundos de sus referencias:** un solo color con dorado, un protagonista enorme al fondo, molduras en todo y muchas luces. El Tribunal del Tiempo (Roblox, 1 ene 2027) lo sigue; falta su opinión y verlo abierto en Studio.
 - **Primer video completo (31 dic 2026):** "Objeción", 1:32 vertical, 1,062 dibujos en calidad `rapida`. Tardó unas 2 horas de dibujo con 4 grupos de tomas a la vez (`HILOS=1`, un grupo por núcleo), más 2 minutos de montaje. Úsalo para calcular tiempos.
 - Una toma con un solo actor se centra en él aunque haya un objeto al lado: si el objeto importa, pon la cámara a mano (`{"pos": [0,-6.6,1.7], "mira": [0,0,1.25], "lente": 40}`) y mira la foto antes de dibujar.
@@ -30,14 +34,11 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 - Color puro + cielo pintado + muchas luces acerca más al estilo de sus referencias que agregar textura.
 - El halo del sol y la saturación del acabado se suman: en ciudades de juego el acabado va a un tercio.
 - Brazos estirados hacia la cámara se ven como bloques; no usarlos en miniaturas.
-- La pose `cruzado` deja las manos como puños al frente; falta mejorarla.
 
 ## Sin ver todavía
-Construido el 31 dic 2026 y revisado solo en código y medidas, no en imagen, porque el usuario pidió no hacer pruebas. La primera vez que una idea los use, mira la foto con cuidado y corrige antes de enseñarla:
-- En video ya se vieron el pueblo, la gran ciudad y el festival. Reino, cielo e inframundo solo en foto.
-- Lugares `mar`, `arrecife`, `carretera` y el mar nuevo de `playa`.
-- Autos nuevos (también en `ciudad`), lancha, velero, delfín, dinero, cofre, trofeo, ovni, regalo.
-- Acabado nítido y contorno de luz en video, agua en movimiento, autos que avanzan.
+La primera vez que una idea los use, mira la foto con cuidado y corrige antes de enseñarla:
+- Objetos `dinero`, `trofeo`, `ovni`, `regalo` en escena.
+- `paneo`, agua en movimiento y autos que avanzan: revisados en foto o en código, falta verlos en video.
 - Efectos de miniatura: velocidad, llamas, billetes, explosión, salpicón.
 
 ## Miniaturas hechas

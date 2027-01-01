@@ -5,7 +5,7 @@ import escena, mundos, objetos, fantasia
 V3 = Vector
 
 
-def m_agua(orilla=None, claro='#35e0d0', medio='#0aa0c8', hondo='#0554a8', nombre='agua'):
+def m_agua(orilla=None, claro='#1fe8d0', medio='#00a8d8', hondo='#0648b8', nombre='agua'):
     """Agua turquesa con brillo de cielo, crestas claras y espuma. orilla = (y donde toca la arena)."""
     def f(n):
         g = n('NewGeometry').outputs['Position']; s = n('SeparateXYZ', g); z = s.outputs[2]; esp = n('Attribute', attribute_name_='espuma').outputs['Fac']; r1 = n.ruido(g, 1.1, 8, .72); r2 = n.ruido(n('Mapping', Vector=g, Scale=(1, 1.7, 1)).outputs[0], 3.2, 8, .6)
@@ -14,7 +14,7 @@ def m_agua(orilla=None, claro='#35e0d0', medio='#0aa0c8', hondo='#0554a8', nombr
         e = n.math('MULTIPLY', n.rampa(esp, [(.05, 0.), (.5, 1.)]), n.rampa(r2, [(.36, 0.), (.6, 1.)]))
         if orilla is not None:
             o = n.math('SUBTRACT', s.outputs[1], n.math('ADD', orilla, n.math('MULTIPLY', n.math('SUBTRACT', n.ruido(g, .35, 3), .5), 2.2))); enc = n.math('MULTIPLY', n.rampa(n.math('DIVIDE', o, 5), [(0, 1.), (.12, .9), (.3, .15), (.36, .75), (.42, .1), (.7, .45), (.76, 0.)]), n.rampa(r2, [(.3, .25), (.6, 1.)])); e = n.math('MAXIMUM', e, enc)
-        return pbr(n, n.mezcla(e, col, rgb('#ffffff')), n.math('ADD', .045, n.math('MULTIPLY', e, .6)), n.bump(n.math('ADD', n.math('MULTIPLY', n.ruido(g, 2.2, 8, .6), .7), n.math('MULTIPLY', n.ruido(g, 11, 4), .15)), .3, .12), Specular__IOR__Level=.65)
+        return pbr(n, n.mezcla(e, col, rgb('#ffffff')), n.math('ADD', .045, n.math('MULTIPLY', e, .6)), n.bump(n.math('ADD', n.math('MULTIPLY', n.ruido(g, 2.2, 8, .6), .7), n.math('MULTIPLY', n.ruido(g, 11, 4), .15)), .3, .12), Specular__IOR__Level=.38, Emission__Color=rgb(medio), Emission__Strength=.1)
     return material(f'{nombre}{orilla}{claro}{hondo}', f)
 
 
@@ -63,7 +63,13 @@ def gaviotas(n=9, sem=2, zona=(-26, 26, 25, 70, 9, 22)):
         for s in (-1, 1): poli([(.14, 0, .03), (-.14, 0, .03), (-.1, s * .5, f), (.12, s * .5, f)], [(0, 1, 2, 3)], b, g, grosor=.02); poli([(.12, s * .5, f), (-.1, s * .5, f), (-.22, s * 1.05, f * .7)], [(0, 1, 2)], p, g, grosor=.015)
 
 
-def cielo_alegre(hora, giro=1, bruma=3.4): escena.preparar_bruma(hora, bruma); escena.cielo(hora, giro)
+def cielo_alegre(hora, giro=1, bruma=3.4):
+    """Cielo pintado de videojuego para mar, playa y carretera: el cielo de foto dejaba el agua pálida."""
+    import ciudades as cd
+    cap, nub, sol, astro, br = {'dia': (['#e8fbff', '#7ad8ff', '#2f9dff', '#1f62f0', '#2a48d8'], ('#ffffff', '#a8d0ff'), (40, -35, 5.0, '#fff2d8'), None, '#7ad0ff'),
+        'atardecer': (['#ffe27a', '#ff9a5a', '#ff6a9a', '#9a5aea', '#4038c8'], ('#ffe0a0', '#d8508a'), (30, -42, 4.6, '#ffe0c0'), (14, 9, 4.5, '#fff0a0'), '#ff9aa0'),
+        'noche': (['#7a6af0', '#3a3ac8', '#1f2090', '#0c0c48'], ('#5a5ad0', '#22206a'), (40, -30, 1.6, '#b8c0ff'), (16, 22, 5, '#fff4d0'), '#3a3ab0')}[hora]
+    cd.aire(br, 700, .5); cd.cielo_juego(cap, nub, sol, 1.1, .45, hora == 'noche', astro)
 
 
 # ---------- lugares ----------
@@ -86,13 +92,13 @@ def mar(hora='dia', barco='yate', delfines=True, **k):
 
 def arrecife(hora='dia', **k):
     """Bajo el agua: arrecife de colores, peces, burbujas y rayos de sol."""
-    noche = hora == 'noche'; BRUMA.update(color=rgb('#0a2f6a' if noche else '#1f9fd8')[:3], dist=26, fuerza=.7 if noche else 1.05); q = random.Random(11); s = bpy.context.scene
-    w = bpy.data.worlds.new('agua'); s.world = w; w.use_nodes = True; w.node_tree.nodes.clear(); n = N(w.node_tree); z = n('SeparateXYZ', n('TexCoord').outputs['Generated']).outputs[2]; n.pon(n('OutputWorld').inputs[0], n('Background', Color=n.rampa(n.math('ADD', n.math('MULTIPLY', z, .5), .5), [(.4, '#063a86'), (.52, '#1f9fd8'), (.75, '#6fe6f2'), (1, '#eaffff')] if not noche else [(.4, '#030c2c'), (.55, '#0a2f6a'), (1, '#2a6fc0')]), Strength=1.1))
-    l = bpy.data.lights.new('sol', 'SUN'); l.energy = 1.2 if noche else 4.2; l.color = rgb('#d8fbff')[:3]; l.angle = .05; o = bpy.data.objects.new('sol', l); s.collection.objects.link(o); o.rotation_euler = (.5, -.3, 0)
+    noche = hora == 'noche'; BRUMA.update(color=rgb('#0a2f6a' if noche else '#1583d8')[:3], dist=34, fuerza=.7 if noche else .85); q = random.Random(11); s = bpy.context.scene; s['juego'] = 1
+    w = bpy.data.worlds.new('agua'); s.world = w; w.use_nodes = True; w.node_tree.nodes.clear(); n = N(w.node_tree); z = n('SeparateXYZ', n('TexCoord').outputs['Generated']).outputs[2]; n.pon(n('OutputWorld').inputs[0], n('Background', Color=n.rampa(n.math('ADD', n.math('MULTIPLY', z, .5), .5), [(.4, '#063a86'), (.52, '#1583d8'), (.75, '#35c8f0'), (1, '#b8f6ff')] if not noche else [(.4, '#030c2c'), (.55, '#0a2f6a'), (1, '#2a6fc0')]), Strength=1.1))
+    l = bpy.data.lights.new('sol', 'SUN'); l.energy = 1.2 if noche else 2.6; l.color = rgb('#e8fbff')[:3]; l.angle = .05; o = bpy.data.objects.new('sol', l); s.collection.objects.link(o); o.rotation_euler = (.5, -.3, 0)
     alt = lambda x, y: .16 * nz.noise((x * .28, y * .28, 1)) + .05 * math.sin(y * 2.2 + 1.5 * nz.noise((x * .3, y * .3, 4))) * min(1, abs(y) * .3) + max(0, y - 7) * .13 + max(0, abs(x) - 6) * .1
     def arena(n):
-        g = n('NewGeometry').outputs['Position']; d = n('Mapping', Vector=g, Scale=(.9, .9, 0)).outputs[0]; d = n('VectorMath', d, n.math('MULTIPLY', n.ruido(g, .8, 3), 1.4), operation_='ADD').outputs[0]; ca = n.rampa(n('TexVoronoi', Vector=d, Scale=1.3, feature_='DISTANCE_TO_EDGE').outputs[0], [(0, 1.), (.05, .5), (.16, 0.)]); base = n.mezcla(n.ruido(g, 2, 8, .7), rgb('#dcc48e'), rgb('#fff0c4'))
-        return n('AddShader', pbr(n, base, .9, n.bump(n.math('ADD', n.ruido(g, 6, 6), n.ruido(g, 50, 3)), .5, .03)), n('Emission', Color=rgb('#bff8ff'), Strength=n.math('MULTIPLY', ca, .12 if noche else .5)))
+        g = n('NewGeometry').outputs['Position']; d = n('Mapping', Vector=g, Scale=(.9, .9, 0)).outputs[0]; d = n('VectorMath', d, n.math('MULTIPLY', n.ruido(g, .8, 3), 1.4), operation_='ADD').outputs[0]; ca = n.rampa(n('TexVoronoi', Vector=d, Scale=1.3, feature_='DISTANCE_TO_EDGE').outputs[0], [(0, 1.), (.05, .5), (.16, 0.)]); base = n.mezcla(n.ruido(g, 2, 8, .7), rgb('#c9a05c'), rgb('#f0cf8a'))
+        return n('AddShader', pbr(n, base, .9, n.bump(n.math('ADD', n.ruido(g, 6, 6), n.ruido(g, 50, 3)), .5, .03)), n('Emission', Color=rgb('#bff8ff'), Strength=n.math('MULTIPLY', ca, .12 if noche else .3)))
     A = 150; vs = [((i / A - .5) * 90, -12 + j / A * 62) for j in range(A + 1) for i in range(A + 1)]; poli([(x, y, alt(x, y)) for x, y in vs], [(j * (A + 1) + i, j * (A + 1) + i + 1, (j + 1) * (A + 1) + i + 1, (j + 1) * (A + 1) + i) for j in range(A) for i in range(A)], material('arena_mar', arena), suave=True)
     co = lambda c, c2: material(f'coral{c}', lambda n: pbr(n, n.mezcla(n.ruido(n.coord('Object'), 5, 5), rgb(c), rgb(c2)), .55, n.bump(n('TexVoronoi', Vector=n.coord('Object'), Scale=26).outputs[0], .6, .03), Subsurface__Weight=.15, Subsurface__Radius=(.1, .05, .05), Emission__Color=rgb(c), Emission__Strength=.5 if noche else .06)); C = [co(*c) for c in (('#ff3f7a', '#ff9ac0'), ('#ff7a1a', '#ffc14a'), ('#a23cff', '#e09aff'), ('#ffd21f', '#fff29a'), ('#19d3b0', '#9affdf'), ('#ff4a3a', '#ffa07a'))]
     def rama(m, h):
