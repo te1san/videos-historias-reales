@@ -1,0 +1,425 @@
+{
+ "titulo": "Vendí a mi abuela por un peso",
+ "formato": "9:16",
+ "voces_elevenlabs": {
+  "santi": "E51qjmdLMqPkrDSNELl5",
+  "vale": "zJtOCbdQjTZt7YZtkRDP",
+  "meche": "wAYEahsBfCwardPsJGC0",
+  "rey": "OLmSqlYzB06EIKJRy5b0"
+ },
+ "modelo": "eleven_v4",
+ "escenas": [
+  {
+   "tomas": [
+    {
+     "id": "vendi",
+     "voz": "santi",
+     "texto": "¡Vendí a mi abuela por un peso!",
+     "grito": 1,
+     "corte": [
+      "santi1",
+      0,
+      1.95,
+      1.23
+     ]
+    },
+    {
+     "id": "sinquerer",
+     "voz": "santi",
+     "texto": "Fue sin querer: yo vendía el sillón y ella estaba dormida encima.",
+     "grito": 0.5,
+     "corte": [
+      "santi1",
+      2.3,
+      6.1,
+      1.252
+     ]
+    },
+    {
+     "id": "compro",
+     "voz": "santi",
+     "texto": "¡La compró el rey del inframundo!",
+     "grito": 0.9,
+     "corte": [
+      "santi1",
+      6.45,
+      8.8,
+      1.208
+     ]
+    },
+    {
+     "id": "puerta",
+     "voz": "santi",
+     "texto": "Ahora mismo estoy en su puerta con el recibo, y Vale trae el peso.",
+     "grito": 0.6,
+     "corte": [
+      "santi1",
+      9.2,
+      13.1,
+      1.252
+     ]
+    },
+    {
+     "id": "devol",
+     "voz": "santi",
+     "texto": "El problema es que no acepta devoluciones.",
+     "grito": 0.6,
+     "corte": [
+      "santi1",
+      13.1,
+      16.1,
+      1.275
+     ]
+    },
+    {
+     "id": "corona",
+     "voz": "santi",
+     "texto": "Y mi abuela acaba de salir... ¡con corona!",
+     "grito": 0.9,
+     "corte": [
+      "santi1",
+      16.1,
+      19.3,
+      1.208
+     ]
+    },
+    {
+     "id": "anuncio",
+     "voz": "santi",
+     "texto": "Tres horas antes puse el anuncio: Vendo cosa vieja. Rechina y estorba. ¡Un peso!",
+     "grito": 0.4,
+     "corte": [
+      "santi1",
+      19.38,
+      24.85,
+      1.297
+     ]
+    },
+    {
+     "id": "incluye",
+     "voz": "rey",
+     "texto": "¿Incluye todo lo que tenga encima?",
+     "grito": 0.2,
+     "corte": [
+      "rey",
+      0,
+      2.6,
+      1.268
+     ]
+    },
+    {
+     "id": "todo",
+     "voz": "santi",
+     "texto": "¡Todo!",
+     "grito": 0.8,
+     "corte": [
+      "santi2",
+      0.3,
+      1.0,
+      1.118
+     ]
+    },
+    {
+     "id": "ytu",
+     "voz": "vale",
+     "texto": "Santi... ¿y tu abuela?",
+     "grito": 0.1,
+     "corte": [
+      "vale",
+      0.2,
+      2.95,
+      1.197
+     ]
+    },
+    {
+     "id": "vendida",
+     "voz": "santi",
+     "texto": "Vendida.",
+     "grito": 0,
+     "corte": [
+      "santi2",
+      1.6,
+      2.8,
+      1
+     ]
+    },
+    {
+     "id": "tercera",
+     "voz": "vale",
+     "texto": "¡A la tercera campanada es para siempre!",
+     "grito": 0.9,
+     "corte": [
+      "vale",
+      3.2,
+      5.6,
+      1.244
+     ]
+    },
+    {
+     "id": "frena",
+     "voz": "vale",
+     "texto": "¡Frena!",
+     "grito": 1,
+     "corte": [
+      "vale",
+      5.66,
+      6.62,
+      1.118
+     ]
+    },
+    {
+     "id": "colchon",
+     "voz": "santi",
+     "texto": "¡Es un colchón!",
+     "grito": 1,
+     "corte": [
+      "santi2",
+      3.1,
+      4.8,
+      1.221
+     ]
+    },
+    {
+     "id": "cabezas",
+     "voz": "vale",
+     "texto": "¡Tiene tres cabezas!",
+     "grito": 1,
+     "corte": [
+      "vale",
+      6.64,
+      8.3,
+      1.234
+     ]
+    },
+    {
+     "id": "sueteres",
+     "voz": "santi",
+     "texto": "Y tres suéteres. Yo conozco ese tejido.",
+     "grito": 0,
+     "corte": [
+      "santi2",
+      4.97,
+      8.6,
+      1.339
+     ]
+    },
+    {
+     "id": "pies",
+     "voz": "meche",
+     "texto": "¡Límpiense los pies!",
+     "grito": 1,
+     "corte": [
+      "meche",
+      0,
+      1.6,
+      1.234
+     ]
+    },
+    {
+     "id": "loteria",
+     "voz": "meche",
+     "texto": "Le gané el reino a la lotería.",
+     "grito": 0.3,
+     "corte": [
+      "meche",
+      2.2,
+      4.8,
+      1.292
+     ]
+    },
+    {
+     "id": "vamonos",
+     "voz": "santi",
+     "texto": "¡Pues vámonos!",
+     "grito": 0.9,
+     "corte": [
+      "santi2",
+      8.8,
+      10.2,
+      1.221
+     ]
+    },
+    {
+     "id": "comi",
+     "voz": "meche",
+     "texto": "No. Aquí sí me preguntan si ya comí.",
+     "grito": 0,
+     "corte": [
+      "meche",
+      5.3,
+      8.9,
+      1.1
+     ]
+    },
+    {
+     "id": "novec",
+     "voz": "rey",
+     "texto": "¡Novecientos años intentando perder!",
+     "grito": 1,
+     "corte": [
+      "rey",
+      2.9,
+      6.8,
+      1.339
+     ]
+    },
+    {
+     "id": "ultima",
+     "voz": "rey",
+     "texto": "El que traiga la corona en la última campanada, se queda.",
+     "grito": 0.5,
+     "corte": [
+      "rey",
+      6.9,
+      10.3,
+      1.339
+     ]
+    },
+    {
+     "id": "playa",
+     "voz": "rey",
+     "texto": "¡Yo me voy a la playa!",
+     "grito": 1,
+     "corte": [
+      "rey",
+      10.38,
+      12.4,
+      1.175
+     ]
+    },
+    {
+     "id": "suelta",
+     "voz": "vale",
+     "texto": "¡Solo suelta a quien quiera volver a casa!",
+     "grito": 0.9,
+     "corte": [
+      "vale",
+      8.33,
+      10.85,
+      1.234
+     ]
+    },
+    {
+     "id": "dormida",
+     "voz": "meche",
+     "texto": "No estaba dormida, mijo. Cosa vieja. Estorba. Te oí.",
+     "grito": 0,
+     "corte": [
+      "meche",
+      9.3,
+      15.1,
+      1.06
+     ]
+    },
+    {
+     "id": "cama",
+     "voz": "santi",
+     "texto": "¡Era el sillón! Ya te compré una cama.",
+     "grito": 0.5,
+     "corte": [
+      "santi2",
+      10.4,
+      13.9,
+      1.156
+     ]
+    },
+    {
+     "id": "porque",
+     "voz": "meche",
+     "texto": "¿Y por qué no me dijiste?",
+     "grito": 0,
+     "corte": [
+      "meche",
+      15.3,
+      17.6,
+      1.04
+     ]
+    },
+    {
+     "id": "esperar",
+     "voz": "santi",
+     "texto": "Porque con cama... ya no me ibas a esperar.",
+     "grito": 0,
+     "corte": [
+      "santi2",
+      14.1,
+      17.3,
+      1
+     ]
+    },
+    {
+     "id": "reina",
+     "voz": "vale",
+     "texto": "Reina... ¿cuánto por el sillón?",
+     "grito": 0.1,
+     "corte": [
+      "vale",
+      10.98,
+      13.35,
+      1.208
+     ]
+    },
+    {
+     "id": "unpeso",
+     "voz": "meche",
+     "texto": "Un peso. Con todo lo que tenga encima.",
+     "grito": 0.2,
+     "corte": [
+      "meche",
+      17.95,
+      20.72,
+      1.268
+     ]
+    },
+    {
+     "id": "que",
+     "voz": "rey",
+     "texto": "¿Qué?",
+     "grito": 0.5,
+     "corte": [
+      "rey",
+      12.6,
+      13.24,
+      1.118
+     ]
+    },
+    {
+     "id": "sindev",
+     "voz": "vale",
+     "texto": "Sin devoluciones.",
+     "grito": 0.1,
+     "corte": [
+      "vale",
+      13.5,
+      14.83,
+      1.118
+     ]
+    },
+    {
+     "id": "vendido",
+     "voz": "meche",
+     "texto": "¡Vendido! Y sí, señora: con todo lo que tenga encima.",
+     "grito": 0.3,
+     "corte": [
+      "meche",
+      21.0,
+      25.39,
+      1.292
+     ]
+    },
+    {
+     "id": "nevando",
+     "voz": "santi",
+     "texto": "¿Por qué... está nevando?",
+     "grito": 0.1,
+     "corte": [
+      "santi2",
+      17.5,
+      19.72,
+      1.02
+     ]
+    }
+   ]
+  }
+ ]
+}

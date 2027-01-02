@@ -44,6 +44,7 @@ Haces miniaturas que se ven del mismo mundo que `canal-3d/marca/banner-youtube-2
 - `"objetos"` pone autos, cofres, ovnis o dinero en grande: `{"tipo": "auto", "modelo": "deportivo", "color": "#ff1f2e", "x": 0.72, "y": 1, "alto": 0.8, "atras": true}`.
 - Efectos fuertes: `velocidad`, `llamas`, `billetes`, `{"explosion": [x, y, tam]}`, `{"salpicon": [x, y, tam]}`. Colores de letra: oro, blanco, cian, rojo, verde, morado, rosa.
 - Los actores se dibujan en orden: el último queda enfrente. `"atras": true` lo manda detrás.
+- `"precios": [{"t": "$1", "x", "y", "tam", "giro"}]` cuelga una etiqueta de precio. El traje `reina` pone una corona y la imagen le deja aire arriba.
 - `"etiquetas"` pone una palabra chica con `"flecha": [x, y]`. Todos los campos están al inicio de `miniatura.py`.
 - Evita manos estiradas hacia la cámara: los personajes no tienen dedos y se ven como bloques.
 

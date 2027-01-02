@@ -20,6 +20,7 @@ Dibuja cada cuadro con three.js en el navegador de la máquina. Ejemplo completo
 ## Piezas
 - `motor.js`: luz, brillo, sombras, destello, zoom con desenfoque (`U.zoom`), color (`U.sat`, `U.tinte`, `U.vin`), `Obra` para construir con bloques (medidas en studs, 1 stud = .335 m).
 - `mundos.js`: `santilandia` (rueda, tren, globos y faroles que salen volando), `inframundo`, `galaxia`, `cuarto` (todo gigante), `mar` (olas con espuma; `ola(x, z, t)` da la altura para que algo flote), `tiburon` (gigante, con `boca` y `nada`) y `Carrusel`, que lleva gente encima. Un mundo de Roblox se convierte con `scripts/roblox_partes.luau`.
+- `mundos2.js` (del Short "Vendí a mi abuela por un peso", `canal-3d/episodios/abuela/`): `reino` (puente de cempasúchil y puerta gigante que se abre), `cascada` (río y caída de lava; con `baja` cerca de 1.3 sirve de caída libre), `trono` (sala del trono de huesos; `cae` la derrumba), `sala` (casa de la abuela, de día o `noche`, con un piso que se abre como boca), `hielo` (reino helado), `islita` (para poner dentro de `mar`). Cosas: `sillon`, `colchon`, `corona`, `moneda`, `trapeador`, `telefono`, `celular`, `pantufla`, `campana`, `sombrilla`, `etiqueta`, `recibo` (se quema) y `cerbero` (perro de tres cabezas con suéter). `demonios(gente)` le pone cuernos al público.
 - `actor.js`: `MOV` (correr, huir, salto, volando, empujar, lanzar, jalar, sostener, abrazar, caer, rodar, sentado, hincado, poder, temblar, señalar, saludito…), `mezcla`, `suma`, `sec` para encadenar, `oro(k)` para volverse de oro y `contorno`.
 - Acabado: las piezas llevan borde biselado y botones de juguete (`bisel`), los personajes contorno de tinta, mechones y tela (`actor.js`), y la imagen final se afila (`nit`).
 - `cara.js`: 22 emociones que se mezclan; `emo(t, 'susto', [.5, 'culpa'])` cambia en el segundo .5.
@@ -46,3 +47,8 @@ Dibuja cada cuadro con three.js en el navegador de la máquina. Ejemplo completo
 - 1,872 cuadros en 1080p (1:18): unos 20 minutos con 3 procesos a la vez. El borrador a un tercio: unos 5 minutos.
 - Entrega: recomprime con `-crf 20 -maxrate 9M`; el maestro pesa el doble y GitHub no acepta más de 100 MB.
 - Revisión final: `blackdetect`, `freezedetect`, `ebur128` (cerca de -14 LUFS), `oye.py` y una hoja con un cuadro por segundo.
+- Algo enorme frente a la cámara (el perro): súbela y que mire hacia abajo; desde el suelo solo se ve la panza y tapa a quien va montado.
+- Si la cámara mira al revés que de costumbre, pon `R.inv = true` en la toma: la luz principal cambia de lado y nadie queda a contraluz.
+- El humo (`polvo`) tapa caras: en las tomas de impacto usa pocas bolas chicas o chispas.
+- Si un personaje "no aparece" sobre un mueble que se mueve, falta `{ en: grupo }` en su `act`.
+- El resplandor detrás de una puerta nunca va en amarillo plano casi blanco: franjas de naranja a morado.

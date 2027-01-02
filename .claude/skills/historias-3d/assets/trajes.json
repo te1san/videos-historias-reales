@@ -7,5 +7,8 @@
  "superheroe": {"torso": "#1f55d6", "manga": "#1f55d6", "guantes": "#e02828", "pantalon": "#1f55d6", "zapato": "#e02828", "suela": "#a51818", "bota": true, "detalles": [["capa", "#e02828"], ["placa", "#ffcf2e"], ["cinturon", "#ffcf2e", "#ffe98a"]]},
  "obrero": {"torso": "#3a5a8c", "manga": "#3a5a8c", "pantalon": ["#3b4a66", "mezclilla"], "zapato": "#a8672c", "suela": "#3a2412", "bota": true, "sombrero": "casco", "sombreroColor": "#ffc21a", "sombreroColor2": "#ffd65c", "detalles": [["chaleco", "#ff6a13"], ["franja", "#fff36b", "#f4f4f4", 0.16, 0.15], ["franja", "#fff36b", "#f4f4f4", 0.16, -0.5]]},
  "escolar": {"torso": ["#1e4fb0", "punto"], "manga": "#ffffff", "puno": "#ffffff", "pantalon": "#8a909c", "zapato": "#15161b", "suela": "#0b0b0d", "detalles": [["pechera", "#ffffff"], ["cuello", "#ffffff"], ["corbata", "#f2b632"], ["franja", "#f2b632", "#f2b632", 0.12, -0.8]]},
- "elegante": {"torso": "#14161f", "manga": "#14161f", "pantalon": "#14161f", "zapato": "#0a0a0d", "suela": "#050506", "puno": "#ffffff", "detalles": [["pechera", "#ffffff"], ["cuello", "#ffffff"], ["corbata", "#a31621"], ["solapas", "#1e2230"]]}
+ "elegante": {"torso": "#14161f", "manga": "#14161f", "pantalon": "#14161f", "zapato": "#0a0a0d", "suela": "#050506", "puno": "#ffffff", "detalles": [["pechera", "#ffffff"], ["cuello", "#ffffff"], ["corbata", "#a31621"], ["solapas", "#1e2230"]]},
+ "mandil": {"torso": "#ffffff", "manga": "#ffffff", "antebrazo": "#d5303c", "pantalon": "#171320", "zapato": "#ffd23a", "suela": "#c98a1a", "bota": true, "guantes": "#ffd23a", "detalles": [["cuello", "#ffffff"], ["overol", "#ff8ac0", "#ffffff"], ["flores", "#ffffff", "#ffd23a"]]},
+ "playa": {"torso": "#ff8a1e", "manga": "#ff8a1e", "antebrazo": "#d5303c", "pantalon": "#12b5d8", "zapato": "#ffe27a", "suela": "#ff5a7a", "detalles": [["abierta", "#d5303c", "#ffb04a"], ["cuello", "#ff8a1e"], ["flores", "#ffffff", "#ffe04a"]]},
+ "reina": {"accesorios": [{"tipo": "corona", "color": "#ffb81f"}]}
 }

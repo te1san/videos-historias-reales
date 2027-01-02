@@ -1,0 +1,67 @@
+{
+ "fondo": "vendi-a-mi-abuela-fondo.jpg",
+ "acento": "#ffb02e",
+ "contra": "#d65cff",
+ "desenfoque": 1.2,
+ "tinteF": 0.06,
+ "oscuro": 1.15,
+ "centro": [
+  0.52,
+  0.3
+ ],
+ "efectos": [
+  "rayos",
+  "velocidad",
+  "chispas"
+ ],
+ "actores": [
+  {
+   "quien": "meche",
+   "traje": "reina",
+   "expr": "malvado",
+   "accion": "cadera",
+   "plano": "busto",
+   "x": 0.58,
+   "alto": 0.84,
+   "y": 0.9,
+   "giro": -10,
+   "inclina": 4,
+   "brillo": "#ffb02e"
+  },
+  {
+   "quien": "santi",
+   "expr": "terror",
+   "accion": "asustado",
+   "plano": "busto",
+   "x": 0.27,
+   "alto": 0.52,
+   "y": 1.1,
+   "giro": 14,
+   "inclina": -6,
+   "brillo": "#5affec"
+  }
+ ],
+ "texto": [
+  {
+   "t": "¡VENDIDA!",
+   "x": 0.5,
+   "y": 0.9,
+   "tam": 0.115,
+   "giro": 3,
+   "ancho": 0.84
+  }
+ ],
+ "tam_px": [
+  1080,
+  1920
+ ],
+ "precios": [
+  {
+   "t": "$1",
+   "x": 0.77,
+   "y": 0.615,
+   "tam": 0.34,
+   "giro": -10
+  }
+ ]
+}

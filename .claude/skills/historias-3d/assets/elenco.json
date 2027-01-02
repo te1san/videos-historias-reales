@@ -263,5 +263,155 @@
     ]
    ]
   }
+ },
+ "meche": {
+  "nombre": "Abuela Meche",
+  "escala": 0.86,
+  "piel": "#e9b48c",
+  "ojos": "#2f8f6a",
+  "ojos2": "#0e3326",
+  "cejas": "#f4eefc",
+  "cejaY": -26,
+  "arrugas": true,
+  "pestanas": true,
+  "rubor": 1.6,
+  "pelo": {
+   "estilo": "corto",
+   "color": "#cfc2e2",
+   "color2": "#ffffff",
+   "frente": 0.5
+  },
+  "accesorios": [
+   {
+    "tipo": "tubos",
+    "color": "#ff5fa8"
+   },
+   {
+    "tipo": "aros",
+    "color": "#ffc83a"
+   },
+   {
+    "tipo": "aretes",
+    "color": "#ffffff"
+   }
+  ],
+  "ropa": {
+   "torso": "#18b5ae",
+   "pantalon": "#18b5ae",
+   "zapato": "#ff6fb0",
+   "suela": "#fff1f7",
+   "puno": "#fff4dc",
+   "detalles": [
+    [
+     "cuello",
+     "#fff4dc"
+    ],
+    [
+     "abierta",
+     "#fff4dc",
+     "#ff6fb0"
+    ],
+    [
+     "flores",
+     "#ffd23a",
+     "#ff6fb0"
+    ],
+    [
+     "cinturon",
+     "#ff6fb0",
+     "#ffc83a"
+    ]
+   ]
+  }
+ },
+ "rey": {
+  "nombre": "Rey del inframundo",
+  "escala": 1.36,
+  "piel": "#d5303c",
+  "ojos": "#ffb81a",
+  "ojos2": "#7a1a00",
+  "cejas": "#1c0a18",
+  "cejaG": 32,
+  "bigote": "#1c0a18",
+  "pelo": {
+   "estilo": "copete",
+   "color": "#1c0c22",
+   "color2": "#7a2f9a"
+  },
+  "accesorios": [
+   {
+    "tipo": "cuernos",
+    "color": "#ffcf5a"
+   }
+  ],
+  "ropa": {
+   "torso": "#171320",
+   "manga": "#171320",
+   "pantalon": "#171320",
+   "zapato": "#0a0a0d",
+   "suela": "#050506",
+   "puno": "#ffffff",
+   "detalles": [
+    [
+     "pechera",
+     "#ffffff"
+    ],
+    [
+     "cuello",
+     "#ffffff"
+    ],
+    [
+     "corbata",
+     "#ff8a1e"
+    ],
+    [
+     "solapas",
+     "#5a1430"
+    ]
+   ]
+  }
+ },
+ "helada": {
+  "nombre": "Señora de hielo (gigante)",
+  "escala": 1.0,
+  "piel": "#a8dcff",
+  "ojos": "#3a6aff",
+  "ojos2": "#1a1a8a",
+  "cejas": "#ffffff",
+  "pestanas": true,
+  "rubor": 1.2,
+  "pelo": {
+   "estilo": "largo",
+   "color": "#e8f6ff",
+   "color2": "#8ac8ff"
+  },
+  "accesorios": [
+   {
+    "tipo": "aretes",
+    "color": "#8af4ff"
+   }
+  ],
+  "ropa": {
+   "torso": "#3a6ae8",
+   "pantalon": "#2a4ac0",
+   "zapato": "#dff6ff",
+   "suela": "#ffffff",
+   "puno": "#ffffff",
+   "detalles": [
+    [
+     "cuello",
+     "#ffffff"
+    ],
+    [
+     "botones",
+     "#8af4ff"
+    ],
+    [
+     "cinturon",
+     "#ffffff",
+     "#8af4ff"
+    ]
+   ]
+  }
  }
 }

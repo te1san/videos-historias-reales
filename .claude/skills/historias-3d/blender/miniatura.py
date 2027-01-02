@@ -36,6 +36,7 @@ def actor3d(a, n):
     X = Actor(a['quien'], a.get('traje'), (0, 0, 0), math.radians(a.get('giro', 0)), a.get('expr', 'feliz')); p, _ = acciones.accion(a.get('accion', 'quieto'), a.get('t', 1.0), 3, .2); p.update({k: tuple(v) if isinstance(v, list) else v for k, v in a.get('pose', {}).items()}); X.pose(**p); bpy.context.view_layer.update()
     c = X.cab.matrix_world.translation; u = 1.5 * X.cab.matrix_world.to_scale().x; pl = a.get('plano', 'busto'); al, cz = {'cara': (2.5 * u, c.z - .05 * u), 'busto': (3.2 * u, c.z - .5 * u), 'cuerpo': (c.z + 1.9 * u, (c.z + 1.3 * u) / 2)}[pl]
     if X.p.get('especie') and pl == 'busto': al, cz = 2.5 * u, c.z + .12 * u  # Taco es bajito: si no, se le ven los pies
+    if any(q['tipo'] == 'corona' for q in X.ropa.get('accesorios', [])): al += .95 * u; cz += .47 * u  # que quepa la corona
     L = 34; d = al * L / 36; esc.camara((c.x * .5, -d - .25, cz - .16 * al), (c.x * .5, 0, cz), L, f=0, rollo=a.get('inclina', 0)); F = lambda q, e, col, t: esc.foco(q, (c.x, 0, c.z - .2), e, col, t)
     F((-1.6, -2.6, c.z + 1.1), 58, '#ffe9d0', 1.1); F((2.2, -2.0, c.z - .2), 17, '#c79bff', 1.6); F((-1.7, 1.5, c.z + .9), 190, '#ff9a3c', .7); F((1.7, 1.5, c.z + .7), 230, M.get('contra', '#d65cff'), .7); F((0, -1.6, .15), 14, ACE, 1.2)
     q = 420 if RAP else 1000; esc.ajustes(q, q, 10 if RAP else 44, 4, .3); s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; f = f'{TMP}/a{n}.png'; esc.render(f); im = Image.open(f).convert('RGBA'); return mitad_oro(im, a, f, esc) if a.get('oro') else im
@@ -183,6 +184,13 @@ else:
     for n, a in enumerate(sorted(M.get('objetos', []) + M.get('actores', []), key=lambda q: not q.get('atras'))): im = poner(im, a, objeto3d(a, n) if 'tipo' in a else actor3d(a, n))
     im = acabado(efectos(im, True)).filter(ImageFilter.UnsharpMask(1.2, 60, 2))
 for t in M.get('texto', []): im = letras(im, t)
+def precio(im, t):
+    """Etiqueta de precio colgada: {t: '$1', x, y, tam (ancho de la imagen), giro}"""
+    w = int(W * t.get('tam', .3) * 2); h = int(w * .62); m = w // 8; c = Image.new('RGBA', (w + 2 * m, h + 2 * m)); d = ImageDraw.Draw(c); q = h * .32
+    P = [(m, m + h / 2), (m + q, m), (m + w, m), (m + w, m + h), (m + q, m + h)]; d.polygon(P, fill='#ffd81f'); d.line(P + [P[0], P[1]], fill='#2a0c4e', width=w // 26, joint='curve'); r = h * .09; d.ellipse((m + q - r, m + h / 2 - r, m + q + r, m + h / 2 + r), fill='#fff', outline='#2a0c4e', width=w // 60)
+    f = ImageFont.truetype(FT, int(h * .78)); d.text((m + w * .6, m + h * .5), t['t'], font=f, fill='#e0203a', anchor='mm', stroke_width=w // 70, stroke_fill='#fff'); c = c.resize((c.width // 2, c.height // 2), Image.LANCZOS).rotate(t.get('giro', 0), Image.BICUBIC, True)
+    s = Image.new('RGBA', im.size); p = (int(W * t['x'] - c.width / 2), int(H * t['y'] - c.height / 2)); s.paste(Image.new('RGBA', c.size, (20, 5, 40, 150)), (p[0] + 10, p[1] + 16), c.getchannel('A')); im = Image.alpha_composite(im.convert('RGBA'), s.filter(ImageFilter.GaussianBlur(10))); im.alpha_composite(c, (max(0, p[0]), max(0, p[1]))); return im.convert('RGB')
+for t in M.get('precios', []): im = precio(im, t)
 for t in M.get('etiquetas', []):
     if t.get('flecha'): im = flecha(im, (t['x'], t['y'] + .05), t['flecha'])
     im = letras(im, {'tam': .085, 'giro': 5, 'color': 'oro', **t})

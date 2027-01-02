@@ -70,6 +70,26 @@
     "similarity_boost": 0.8,
     "style": 0.45
    }
+  },
+  "meche": {
+   "voice_id": "wAYEahsBfCwardPsJGC0",
+   "nombre": "Amparo P",
+   "busca": "abuela pícara y tierna (Abuela Meche)",
+   "ajustes": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.45
+   }
+  },
+  "rey": {
+   "voice_id": "OLmSqlYzB06EIKJRy5b0",
+   "nombre": "Murdock",
+   "busca": "villano grave y teatral (Rey del Inframundo)",
+   "ajustes": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.5
+   }
   }
  },
  "como": "Se graban con el conector de ElevenLabs; ver references/motor-vivo.md, paso 2."

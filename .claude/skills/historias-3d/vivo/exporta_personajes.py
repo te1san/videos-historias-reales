@@ -20,7 +20,7 @@ A.metal = lambda c, rug=.22: m(f'metal{c}{rug}', c, max(.25, rug), .75)
 A.vidrio = lambda c='#9fd4ea', rug=.04: m(f'vidrio{c}', c, .08, .3)
 A.luz = lambda c, f=6: m(f'luz{c}', c, .5, 0, 2.)
 A.cabello = lambda c, c2=None: m(f'pelo{c}{c2 or c}', c, .38)
-A.cabeza_mat = lambda p, img: m('cabeza', p['piel'], .42)
+A.cabeza_mat = lambda p, img: m(f"cabeza{p['piel']}", p['piel'], .42)  # el color va en el nombre: si no, todos heredan la piel del primero
 A.ELENCO['mama'] = {**json.loads(json.dumps(A.ELENCO['taco'])), 'piel': '#c79bff', 'branquias': '#7a22e0', 'ojos': '#c8287a', 'ojos2': '#3a0a3a', 'cejas': '#4a1478', 'pestanas': True, 'rubor': 2.2, 'accesorios': [{'tipo': 'aretes', 'color': '#ffc83a'}],
     'ropa': {'torso': '#e0338a', 'pantalon': '#a81f6a', 'zapato': '#ffc83a', 'suela': '#e0338a', 'puno': '#ffc83a', 'detalles': [['cuello', '#fff1fa'], ['cadena', '#ffc83a']]}}
 

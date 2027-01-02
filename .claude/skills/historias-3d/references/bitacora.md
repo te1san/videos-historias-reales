@@ -40,6 +40,7 @@ Se lee al empezar y se actualiza al terminar cada trabajo. Lo más nuevo va arri
 
 - **Segundo video (1 ene 2027), "El carrusel que se arrancó del piso", 1:18 horizontal:** primero del motor con movimiento. Pidió guion "bien loco", "nada de bobo", voces "locas, no pasivas", escenas que "parezcan un juego nítido real" y mundos locos. Falta su calificación; el anterior sacó 5 de 10.
 - **Tercer video (1 ene 2027), versión larga del carrusel, 3:01, y su corte vertical de 1:01:** el del carrusel "me gustó", y pidió la misma historia con mejor guion, su propia voz (ElevenLabs, "Santiago"), más nitidez, más cortes y movimientos de cámara, más efectos y escenas más locas; "más videojuego, pero más real". Nueva referencia de calidad: youtu.be/a-9Ep3KGlEg (contorno oscuro, mechones, tela y luz cálida). Falta su calificación.
+- **Cuarto video (2 ene 2027), "Vendí a mi abuela por un peso", Short vertical de 1:19:** pidió que empiece con algo que impacte, mundos, muebles y abuela nuevos, mucho movimiento, sin ajolote abogado, y que los errores del guion se corrijan antes de enseñarle el video. 48 tomas. Falta su opinión.
 - Siempre que pida un video largo de una historia, conviene ofrecer también el corte vertical.
 - El gancho funciona mejor con culpa: no "pasó algo", sino "yo lo provoqué y lo escondí".
 
@@ -58,6 +59,7 @@ La primera vez que una idea los use, mira la foto con cuidado y corrige antes de
 | 1 ene 2027 | Tiburón de juguete gigante, carrusel volando, "¡NO SUBAS!" (horizontal y vertical) | cielo de día, sacada del motor con movimiento | **"no se ve tan bonita"** (pálida y plana) |
 | 1 ene 2027 | Cara de Vale partida: un lado llora y el otro es de oro; carrusel arrancándose del piso de noche, "¡NO SUBAS!" | dos mitades opuestas con corte de luz, hecha en Blender sobre un fondo del motor con movimiento | rehecha; falta su opinión |
 | 31 dic 2026 | Santi entre Taco y la gallina villana, "¡REGRÉSALO!" | villano enorme y reloj dorado | falta su opinión |
+| 2 ene 2027 | La abuela reina con corona sobre los tubos, etiqueta de $1 y Santi aterrado, "¡VENDIDA!" | vertical; trono de calavera de noche con rayos | falta su opinión |
 
 ## Ideas propuestas
 1 ene 2027: el piso es lava de verdad; las mentiras de Santi se hacen realidad; vendió a su abuela por un peso. **Eligió la de la abuela.** Guion en `canal-3d/guiones/vendi-a-mi-abuela.md`, pidió hacerla como Short vertical de 1:15.

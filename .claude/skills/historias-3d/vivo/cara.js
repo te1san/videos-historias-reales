@@ -32,6 +32,7 @@ export function pintaCara(g, p, e, habla = 0, parp = 0, t = 0) {
         if (e.l > .05) { const la = 330 * e.l; re(`M${x - 34} 560 q34 22 68 0 l10 ${la} q-44 40 -88 0Z`, '#7fd6ff', .85); const q = (t * 1.6 + (s + 1) * .2) % 1; el(x - 4, 590 + la * q, 9, 26, '#fff', .8); }
     }
     if (p.nariz !== 0) tr('M498 640 q14 12 28 0', 9, '#a8573f', .7);
+    if (p.bigote) { const bx = 512 + jx, by = 668 + 10 * e.a * (1 - e.s * .2) - 14 * e.a; for (const s of [-1, 1]) { const d = `M${bx} ${by - 14} C${bx + s * 50} ${by - 34} ${bx + s * 104} ${by - 12} ${bx + s * 150} ${by + 6} C${bx + s * 186} ${by + 16} ${bx + s * 196} ${by - 26} ${bx + s * 172} ${by - 40} C${bx + s * 232} ${by - 30} ${bx + s * 214} ${by + 50} ${bx + s * 140} ${by + 38} C${bx + s * 90} ${by + 32} ${bx + s * 40} ${by + 28} ${bx} ${by + 10}Z`; re(d, p.bigote); tr(d, 5, p.bigote); } }
     if (e.su > .05) { const q = (t * .5) % 1; re(`M868 ${300 + 90 * q} q44 74 0 92 q-44 -18 0 -92Z`, '#8fdcff', e.su * (1 - q * .6)); }
     const X = 512 + jx, Y = 735, a = e.a + habla * (1.05 - .3 * Math.min(1, e.a)), w = mez(e.w, mez(74, e.w, .5), Math.min(1, habla * 1.5)) * (1 - .1 * habla), s = e.s, cy = Y - 24 * s;
     if (a < .07) tr(`M${X - w} ${cy} Q${X} ${cy + 62 * s} ${X + w} ${cy}`, 15, '#3a1512');

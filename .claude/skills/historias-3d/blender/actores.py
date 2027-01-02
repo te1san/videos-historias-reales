@@ -218,6 +218,10 @@ def detalle(d, T, R, F=-.5):
             for j in range(A + 1): x = (j / A - .5) * 2; t = i / H; vs.append((x * (.95 + .5 * t), .58 + .5 * t + .09 * math.sin(j * 1.7) * t, 1.0 - 3.6 * t))
         fs = [(i * (A + 1) + j, i * (A + 1) + j + 1, (i + 1) * (A + 1) + j + 1, (i + 1) * (A + 1) + j) for i in range(H) for j in range(A)]; poli(vs, fs, tela(c), T, 'capa', True, grosor=.05)
     elif k == 'radio': B((.26, .16, .42), plastico('#14161c'), (-.55, F - .1, .72)); cil(.02, .02, .3, plastico('#14161c'), (-.62, F - .1, 1.02), padre=T, seg=10)
+    elif k == 'flores':
+        for x, z in ((-.74, .55), (.76, .18), (-.62, -.3), (.66, -.62), (-.8, .1), (.72, .72)):
+            for i in range(5): esfera(.075, tela(c), (x + .1 * math.cos(i * 1.257), F - .03, z + .1 * math.sin(i * 1.257)), (1, .5, 1), T, seg=10)
+            esfera(.055, tela(c2), (x, F - .06, z), (1, .6, 1), T, seg=10)
     elif k == 'cadena': toro(.42, .045, metal(c, .15), (0, F + .02, .72), (1.2, 0, 0), T, esc=(1, 1.1, 1))
     elif k == 'chaleco': caja((2.1, 1.1, 1.62), tela(c), (0, 0, -.1), r=.14, padre=T)
     elif k == 'texto': letra(d[2], plastico(c), T, (0, .57, .3), .42, rot=(1.5708, 0, math.pi)); letra(d[2], plastico(c), T, (0, F - .08, -.2), .3)
@@ -263,7 +267,7 @@ class Actor:
             cil(.34, .38, .3, piel(p['piel']), (0, 0, -HZ - .05), padre=C)
             for sg in (-1, 1): esfera(.17, piel(p['piel']), (sg * (HX + .01), .06, -.06), (.55, .8, 1.15), C)
             pelo(p, C, gorro)
-        for q in p.get('accesorios', []): s._acc(q, C, gorro)
+        for q in p.get('accesorios', []) + R.get('accesorios', []): s._acc(q, C, gorro)
         if gorro: sombrero(gorro, vacio('g', C, (0, 0, -.04 if aj else 0), esc=.98), R)
 
     def _branquias(s, C, p):
@@ -288,6 +292,22 @@ class Actor:
         elif t == 'lentes':
             for sg in (-1, 1): toro(.235, .05, plastico(c, .15), (sg * .3, -HY - .07, .02), (1.571, 0, 0), C); cil(.22, .22, .02, vidrio(q.get('vidrio', '#3a1830'), .05), (sg * .3, -HY - .07, .02), (1.571, 0, 0), C, 40); caja((.05, .8, .06), plastico(c, .15), (sg * .73, -.35, .04), padre=C)
             caja((.16, .06, .06), plastico(c, .15), (0, -HY - .08, .06), padre=C)
+        elif t == 'aros':  # lentes sin vidrio: dejan ver los ojos
+            for sg in (-1, 1): toro(.27, .032, metal(c, .2), (sg * .3, -HY - .06, .02), (1.571, 0, 0), C); caja((.04, .8, .05), metal(c, .2), (sg * .74, -.35, .04), padre=C)
+            caja((.1, .05, .05), metal(c, .2), (0, -HY - .07, .06), padre=C)
+        elif t == 'tubos':
+            for x in (-.5, 0, .5):
+                for th in (38, 66, 94, 122, 150):
+                    a = math.radians(th); v = Vector((x, -math.cos(a), math.sin(a))).normalized(); q = sup(math.atan2(v.x, -v.y), math.asin(v.z), .13)
+                    cil(.17, .17, .44, plastico(c, .3), q, (0, 1.571, 0), C, 20, bis=.03)
+                    for s_ in (-1, 1): cil(.11, .11, .46, cabello(s.p['pelo']['color2']), q, (0, 1.571, 0), C, 16, bis=.02)
+        elif t == 'cuernos':
+            for sg in (-1, 1): tubos([[(Vector((sg * (.5 + .34 * math.sin(i / 7 * 1.9)), -.34, HZ - .1 + .95 * i / 7)), .2 * (1 - i / 7.4)) for i in range(8)]], metal(c, .3), padre=C, seg=12)
+        elif t == 'corona':  # corona alta de huesos dorados con gemas
+            oro = metal(c, .16); cil(.8, .74, .34, oro, (0, .02, HZ + .34), (0, 0, 0), C, 40, bis=.04); toro(.8, .06, oro, (0, .02, HZ + .18), (0, 0, 0), C); toro(.78, .05, oro, (0, .02, HZ + .5), (0, 0, 0), C)
+            for i in range(9):
+                an = math.tau * i / 9 - math.pi / 2; x, y = .76 * math.cos(an), .02 + .76 * math.sin(an); h = .92 if not i else .66 if i % 2 else .46; g = ('#4affec', '#ff4fb0', '#8a5cff')[i % 3]
+                cil(.13, .05, h, oro, (x * 1.04, y * 1.04, HZ + .5 + h / 2), (0, 0, 0), C, 12, bis=.02); esfera(.13 if i else .2, plastico(g, .12), (x * 1.08, y * 1.08, HZ + .58 + h), None, C); esfera(.09, plastico(g, .1), (x * 1.06, y * 1.06, HZ + .34), None, C)
         elif t == 'aretes':
             for sg in (-1, 1): toro(.12, .03, metal(c, .15), (sg * .82, .04, -.36), (0, 0, .4), C)
 
