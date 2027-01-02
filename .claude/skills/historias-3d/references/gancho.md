@@ -39,3 +39,6 @@ Escribe cinco ganchos distintos para la misma idea, tacha los dos primeros y ens
 
 ## Ritmo del resto
 Ellos dicen de 180 a 255 palabras en el primer minuto; "Objeción" iba a 160 por minuto. Apunta a unas 210: un Short de 1:30 lleva unas 315 palabras. Quita pausas, no agregues relleno: cada frase trae un dato raro, un chiste o un problema nuevo.
+
+## Que se queden con la palabra
+El usuario lo pidió así (2 ene 2027): el gancho debe dejar a la gente "con la palabra y qué pasará". La última frase del gancho abre una pregunta y **se corta ahí**, sin contestarla: golpe de sonido, pantalla negra medio segundo y la pregunta escrita. Ejemplo: "Y anoche… algo le contestó." → negro → "¿QUÉ LE CONTESTÓ?". La respuesta llega después de la mitad del video, nunca en la escena siguiente.

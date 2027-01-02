@@ -1,96 +1,116 @@
 {
- "modelo": "eleven_v4",
- "tempo": 1.12,
- "voces": {
-  "santi": {
-   "voice_id": "E51qjmdLMqPkrDSNELl5",
-   "busca": "chico joven, latino, rápido y emocionado (es el narrador)",
-   "ajustes": {
-    "stability": 0.38,
-    "similarity_boost": 0.8,
-    "style": 0.45
-   },
-   "nombre": "Santiago (voz del dueño del canal)"
+  "modelo": "eleven_v4",
+  "tempo": 1.12,
+  "voces": {
+    "santi": {
+      "voice_id": "E51qjmdLMqPkrDSNELl5",
+      "busca": "chico joven, latino, rápido y emocionado (es el narrador)",
+      "ajustes": {
+        "stability": 0.38,
+        "similarity_boost": 0.8,
+        "style": 0.45
+      },
+      "nombre": "Santiago (voz del dueño del canal)"
+    },
+    "vale": {
+      "voice_id": "zJtOCbdQjTZt7YZtkRDP",
+      "busca": "chica joven, latina, lista y segura",
+      "ajustes": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.4
+      },
+      "nombre": "Natalia"
+    },
+    "taco": {
+      "voice_id": "cQIBhnciTWugZAxX52uW",
+      "busca": "voz seria y elegante, muy formal: el chiste es que es un ajolote",
+      "ajustes": {
+        "stability": 0.6,
+        "similarity_boost": 0.8,
+        "style": 0.25
+      },
+      "nombre": "Charlee"
+    },
+    "bruno": {
+      "voice_id": "HwKIa2KpFZgT3dBz6K2u",
+      "busca": "chico presumido, arrogante",
+      "ajustes": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      },
+      "nombre": "Carlos - energetic and confident"
+    },
+    "chelo": {
+      "voice_id": "aYQAm4rWuigkeuRA5i92",
+      "busca": "señora mayor, mexicana, regañona y cariñosa",
+      "ajustes": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      },
+      "nombre": "Grandma Aurora"
+    },
+    "cuadros": {
+      "voice_id": "",
+      "busca": "hombre maduro, voz grave, gruñón",
+      "ajustes": {
+        "stability": 0.45,
+        "similarity_boost": 0.8,
+        "style": 0.45
+      }
+    },
+    "mama": {
+      "voice_id": "4SvoAvHFF1wAZU7uCg9D",
+      "nombre": "Guadalupe",
+      "busca": "mamá dulce que da miedo (la mamá gigante de Taco)",
+      "ajustes": {
+        "stability": 0.45,
+        "similarity_boost": 0.8,
+        "style": 0.45
+      }
+    },
+    "meche": {
+      "voice_id": "wAYEahsBfCwardPsJGC0",
+      "nombre": "Amparo P",
+      "busca": "abuela pícara y tierna (Abuela Meche)",
+      "ajustes": {
+        "stability": 0.45,
+        "similarity_boost": 0.8,
+        "style": 0.45
+      }
+    },
+    "rey": {
+      "voice_id": "OLmSqlYzB06EIKJRy5b0",
+      "nombre": "Murdock",
+      "busca": "villano grave y teatral (Rey del Inframundo)",
+      "ajustes": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.5
+      }
+    },
+    "nico": {
+      "voice_id": "E51qjmdLMqPkrDSNELl5",
+      "busca": "hermano mayor, culpa y prisa (serie \"Al otro lado del flash\")",
+      "ajustes": {
+        "stability": 0.38,
+        "similarity_boost": 0.8,
+        "style": 0.45
+      },
+      "nombre": "Santiago (voz del dueño del canal)"
+    },
+    "lia": {
+      "voice_id": "JLjbyFxQ9y50fnjDTvoD",
+      "busca": "hermana menor, alegre y luego asustada (serie \"Al otro lado del flash\")",
+      "ajustes": {
+        "stability": 0.42,
+        "similarity_boost": 0.8,
+        "style": 0.4
+      },
+      "nombre": "Voz Denisse"
+    }
   },
-  "vale": {
-   "voice_id": "zJtOCbdQjTZt7YZtkRDP",
-   "busca": "chica joven, latina, lista y segura",
-   "ajustes": {
-    "stability": 0.42,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   },
-   "nombre": "Natalia"
-  },
-  "taco": {
-   "voice_id": "cQIBhnciTWugZAxX52uW",
-   "busca": "voz seria y elegante, muy formal: el chiste es que es un ajolote",
-   "ajustes": {
-    "stability": 0.6,
-    "similarity_boost": 0.8,
-    "style": 0.25
-   },
-   "nombre": "Charlee"
-  },
-  "bruno": {
-   "voice_id": "HwKIa2KpFZgT3dBz6K2u",
-   "busca": "chico presumido, arrogante",
-   "ajustes": {
-    "stability": 0.42,
-    "similarity_boost": 0.8,
-    "style": 0.5
-   },
-   "nombre": "Carlos - energetic and confident"
-  },
-  "chelo": {
-   "voice_id": "aYQAm4rWuigkeuRA5i92",
-   "busca": "señora mayor, mexicana, regañona y cariñosa",
-   "ajustes": {
-    "stability": 0.4,
-    "similarity_boost": 0.8,
-    "style": 0.5
-   },
-   "nombre": "Grandma Aurora"
-  },
-  "cuadros": {
-   "voice_id": "",
-   "busca": "hombre maduro, voz grave, gruñón",
-   "ajustes": {
-    "stability": 0.45,
-    "similarity_boost": 0.8,
-    "style": 0.45
-   }
-  },
-  "mama": {
-   "voice_id": "4SvoAvHFF1wAZU7uCg9D",
-   "nombre": "Guadalupe",
-   "busca": "mamá dulce que da miedo (la mamá gigante de Taco)",
-   "ajustes": {
-    "stability": 0.45,
-    "similarity_boost": 0.8,
-    "style": 0.45
-   }
-  },
-  "meche": {
-   "voice_id": "wAYEahsBfCwardPsJGC0",
-   "nombre": "Amparo P",
-   "busca": "abuela pícara y tierna (Abuela Meche)",
-   "ajustes": {
-    "stability": 0.45,
-    "similarity_boost": 0.8,
-    "style": 0.45
-   }
-  },
-  "rey": {
-   "voice_id": "OLmSqlYzB06EIKJRy5b0",
-   "nombre": "Murdock",
-   "busca": "villano grave y teatral (Rey del Inframundo)",
-   "ajustes": {
-    "stability": 0.42,
-    "similarity_boost": 0.8,
-    "style": 0.5
-   }
-  }
- },
- "como": "Se graban con el conector de ElevenLabs; ver references/motor-vivo.md, paso 2."
+  "como": "Se graban con el conector de ElevenLabs; ver references/motor-vivo.md, paso 2."
 }

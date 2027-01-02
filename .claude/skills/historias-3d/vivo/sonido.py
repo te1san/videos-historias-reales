@@ -65,6 +65,16 @@ def splash(d=1.5): x = ruido(d); return np.tanh(1.6 * fil(x, [300, 5200], 'band'
 def rugido(d=1.3): t = t_(d); f = 78 * (1 + .25 * np.sin(np.pi * t / d)); x = (np.cumsum(f * (1 + .03 * np.sin(PI2 * 27 * t))) / SR % 1) * 2 - 1; return np.tanh(2.5 * fil(x + .6 * ruido(d), [70, 1100], 'band')) * np.minimum(1, t / .08) * np.minimum(1, (d - t) / .3)
 def chancla(d=.5): return .9 * fil(ruido(d), [1100, 6500], 'band') * env(d, .0006, k=20) + .6 * bar(420, 160, d) * env(d, .001, k=16)
 def tension(d=2.): t = t_(d); return fil(sierra(73.4, d, 5, .01) + sierra(77.8, d, 5, .01), 900) * (t / d) ** 1.5
+def toque(d=.5): return np.tanh(1.5 * (bar(330, 190, d, .3) * env(d, .001, k=14) + .6 * bar(820, 610, d, .3) * env(d, .0006, k=28) + .45 * fil(ruido(d), [700, 3600], 'band') * env(d, .0004, k=55))) # nudillo en madera
+def cristal(d=.9): return .6 * golpe(d) + .5 * sum(np.sin(PI2 * f * t_(d)) * env(d, .001, k=5 + i) for i, f in enumerate((1180, 1770, 2630))) * .5 + .4 * fil(ruido(d), [900, 5000], 'band') * env(d, .001, k=24) # puño contra vidrio
+def obturador(d=.4): x = np.zeros(int(d * SR)); a = fil(ruido(.05), [1500, 9000], 'band') * env(.05, .0004, k=9); b = metal(.12, 900) * .5 + bar(210, 90, .12) * env(.12, .001, k=8); [x.__setitem__(slice(i, i + len(q)), x[i:i + len(q)] + q[:len(x) - i] * g) for i, q, g in ((0, a, 1.), (200, b, .8), (int(.13 * SR), a, .8), (int(.135 * SR), b, .5))]; return x
+def flashazo(d=1.5): t = t_(d); return np.tanh(1.4 * fil(ruido(d), [1800, 12000], 'band') * env(d, .002, k=9) + .25 * np.sin(PI2 * np.cumsum(6200 * np.exp(-1.5 * t)) / SR) * env(d, .01, k=3) + .8 * golpe(d))
+def canto(d=2.6): t = t_(d); f = 150 + 120 * np.sin(np.pi * t / d) ** 2 - 40 * t / d; p = PI2 * np.cumsum(f * (1 + .01 * np.sin(PI2 * 5 * t))) / SR; return (np.sin(p) + .5 * np.sin(2.01 * p) + .25 * np.sin(3.02 * p)) * np.sin(np.pi * t / d) ** .7 # ballena
+def impresora(d=.7): t = t_(d); return fil(sierra(96, d, 3, .02) * (.5 + .5 * np.sign(np.sin(PI2 * 11 * t))) + .5 * ruido(d) * (.5 + .5 * np.sign(np.sin(PI2 * 22 * t))), [180, 3200], 'band') * np.minimum(1, t / .02)
+def cortina(d=.5): t = t_(d); x = barrido(d, 900, 3800, .8, .5); [x.__setitem__(slice(i, i + 1500), x[i:i + 1500] + (metal(1500 / SR, 1900 + 90 * (i % 7)) * .25)[:len(x[i:i + 1500])]) for i in range(0, int(d * SR) - 1500, 2300)]; return x
+def quema(d=1.5): t = t_(d); x = .5 * fil(ruido(d), [2200, 9000], 'band') * np.minimum(1, t / .2); n = R.random(len(t)) > .9994; return x * .5 + fil(np.convolve(n * R.random(len(t)), np.exp(-np.arange(400) / 60), 'same'), 1200, 'high') * 2.2
+def papel(d=.45): t = t_(d); return fil(ruido(d), [1400, 9000], 'band') * (.4 + .6 * np.abs(np.sin(PI2 * 9 * t))) * np.sin(np.pi * t / d)
+def agua(d): t = t_(d); x = ruido(d); return 1.4 * fil(x, [60, 420], 'band') * (.7 + .3 * np.sin(PI2 * .5 * t)) + .1 * fil(x, [900, 2400], 'band') * np.abs(np.sin(PI2 * 1.7 * t)) ** 6
 def sum_(d, f, por_s):
     o = np.zeros(int(d * SR))
     for _ in range(int(d * por_s)): q = f(); i = int(R.random() * max(1, len(o) - len(q))); o[i:i + len(q)] += q[:len(o) - i]
@@ -83,7 +93,7 @@ def musica(estilo, d, t0=0):
     o = np.zeros((int((d + 3) * SR), 2))
     def pon(x, t, g=1., pan=0.):
         i = int(max(0, t) * SR); x = x[:max(0, len(o) - i)]; o[i:i + len(x), 0] += x * g * (1 - max(0, pan)); o[i:i + len(x), 1] += x * g * (1 + min(0, pan))
-    bpm, tono = dict(huida=(156, 50), recuerdo=(108, 50), lava=(164, 48), galaxia=(150, 52), triste=(76, 50), poder=(150, 50), cuarto=(92, 62), mama=(84, 38), mar=(168, 50), epico=(160, 50), nada=(100, 50))[estilo]; b = 60 / bpm; co = 8 * b; c = 0
+    bpm, tono = dict(huida=(156, 50), recuerdo=(108, 50), lava=(164, 48), galaxia=(150, 52), triste=(76, 50), poder=(150, 50), cuarto=(92, 62), mama=(84, 38), misterio=(104, 50), sueno=(96, 62), mar=(168, 50), epico=(160, 50), nada=(100, 50))[estilo]; b = 60 / bpm; co = 8 * b; c = 0
     while c * co < d and estilo != 'nada':
         T = c * co; q = lambda p: T + p * b; ok = lambda p: q(p) < d
         if estilo in ('huida', 'lava', 'galaxia', 'poder', 'mar', 'epico'):
@@ -116,6 +126,15 @@ def musica(estilo, d, t0=0):
         elif estilo == 'cuarto':
             for p, n in TEMA: ok(p) and pon(caja(1.6, n2f(tono + 12 + n)), q(p), .11, .3 * (-1) ** int(p * 2))
             for a in ACO: ok(a[0]) and pon(caja(2, n2f(tono + a[1])), q(a[0]), .12)
+        elif estilo == 'misterio': # pulso grave, tic-tac y una caja de música torcida
+            for p in np.arange(0, 8, .5):
+                if ok(p): pon(np.tanh(2 * fil(sierra(n2f(tono - 12 + [x for x in ACO if x[0] <= p][-1][1]), b * .4, 3), 420)) * env(b * .4, .004, k=3), q(p), .36 if p % 1 == 0 else .2); pon(PLATO, q(p), .2 if p % 1 else .3, .5 * (-1) ** int(p))
+            for p in (0, 2, 4, 6): ok(p) and pon(BOMBO, q(p), .8); ok(p + 1) and pon(TOM, q(p + 1), .3)
+            for a in ACO: ok(a[0]) and [pon(cuerdas(n2f(tono + x), b * 2.1), q(a[0]), .12, (x % 5 - 2) * .25) for x in a[1:]]
+            for p, n in TEMA: ok(p) and p % 1 == 0 and pon(caja(1.4, n2f(tono + 24 + n)), q(p), .1, .3 * (-1) ** int(p))
+        elif estilo == 'sueno': # descubrimiento: cuerdas grandes y campanas que suben
+            for a in ACO: ok(a[0]) and ([pon(cuerdas(n2f(tono - 12 + x + o_), b * 2.4), q(a[0]), .16 - .04 * (o_ > 0), (x % 5 - 2) * .25) for x in a[1:] for o_ in (0, 12)], pon(bar(n2f(tono - 24 + a[1]), n2f(tono - 24 + a[1]), b * 2) * env(b * 2, .02, k=1.5), q(a[0]), .5))
+            for p, n in TEMA: ok(p) and pon(campana(.9, n2f(tono + 12 + n)), q(p), .11, .5 * (-1) ** int(p * 2))
         elif estilo == 'mama':
             for a in ACO:
                 if ok(a[0]): [pon(metales(n2f(tono + a[1] + e), b * 1.7), q(a[0]), g) for e, g in ((0, .5), (12, .3), (-12, .4))]; pon(TOM, q(a[0]), .9); pon(TOM, q(a[0] + 1.5), .5)

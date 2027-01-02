@@ -25,6 +25,7 @@ Al empezar cualquier trabajo lee `references/bitacora.md`: son los gustos del us
 
 ## Dos motores: elige bien
 - **`vivo/` (el normal para videos):** dibuja como un videojuego. Todo se mueve: personajes que corren, saltan, empujan, lanzan y abrazan; caras que cambian poco a poco; cámara que persigue, gira y se mete a la cara; gente, juegos y efectos. Guía completa: `references/motor-vivo.md`.
+- **Foto viva (`vivo/foto/`):** cuando el usuario mande sus propias imágenes para un video. Las separa en capas con profundidad y las anima: caras que hablan, cámara que entra, agua, luz y efectos. Guía: `references/foto-viva.md`.
 - **`blender/`:** fondo quieto y luz de foto. Úsalo para miniaturas, fotos y lugares que solo existen ahí. Los pasos de abajo que dicen `PY` son de este motor.
 El guion, el gancho, los trajes, las voces y la publicación valen igual para los dos.
 
